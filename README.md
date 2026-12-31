@@ -1,10 +1,16 @@
 # <img src="mark.svg" width="36" height="36" alt="" align="absmiddle" /> Ferroelectric Atlas
 
+[![Ferroelectric Atlas feature map showing database search and local import, P–E Loop Analyzer, PFM Studio, export formats and original sources](docs/overview.svg)](https://tmm-group.github.io/Ferroelectric-Atlas/)
+
 [**Open Ferroelectric Atlas**](https://tmm-group.github.io/Ferroelectric-Atlas/) · [P–E Loop Analyzer](https://tmm-group.github.io/Ferroelectric-Atlas/#loops) · [PFM Studio](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm) · [Experimental Database](https://tmm-group.github.io/Ferroelectric-Atlas/#database) · [Sources & Credits](https://tmm-group.github.io/Ferroelectric-Atlas/#sources)
 
-**[TMM Group](https://tmm-group.github.io/) · v0.2.2**
+**[TMM Group](https://tmm-group.github.io/) · v0.3.0**
 
 Ferroelectric Atlas connects published electrical measurements with tools for analyzing polarization hysteresis, imaging contrast and local switching. Try the curated data or analyze a measurement from your lab. Your files are processed in the active browser tab and cleared when you reload.
+
+### New in v0.3.0
+
+Browse **1,995 measurement records**, compare **571 P–E sweeps** and inspect **780 microscopy channels**. The [study index](https://tmm-group.github.io/Ferroelectric-Atlas/#database/studies) connects sources to their measurements. A separate [digitized archive](https://tmm-group.github.io/Ferroelectric-Atlas/#database/archive) holds 348 curves whose polarization units need verification.
 
 ## Three ways to start
 
@@ -14,7 +20,7 @@ Ferroelectric Atlas connects published electrical measurements with tools for an
 
 **Inspect experimental records.** Search by composition, technique, author or DOI. Each record carries measurement conditions, source links, licensing and processing notes. Open a trace or map in its analysis tool. Download the filtered catalog as CSV, the structured records as JSON, or a ZIP with the selected data assets.
 
-## PFM Studio in v0.2.0
+## PFM Studio
 
 Compare the same PZT scan with [Physics-based](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm/mixed-phase), [Otsu](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm/mixed-phase/otsu), [Adaptive](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm/mixed-phase/adaptive), [Gaussian Mixture](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm/mixed-phase/gmm), [U-Net](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm/mixed-phase/unet) or [Ensemble ResHedNet](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm/mixed-phase/reshed). Links open the method with its default parameters.
 
@@ -38,9 +44,35 @@ The [analysis methods](METHODS.md) document interpolation, closure tolerances, u
 
 ## Data and attribution
 
-Open [Sources & Credits](https://tmm-group.github.io/Ferroelectric-Atlas/#sources) for the original downloads, links to each paper and dataset, and a [BibTeX file](references.bib) with platform, data and method references.
+Browse the [experimental database](https://tmm-group.github.io/Ferroelectric-Atlas/#database), [digitized archive](https://tmm-group.github.io/Ferroelectric-Atlas/#database/archive) and [study index](https://tmm-group.github.io/Ferroelectric-Atlas/#database/studies). The index lists **121 unique source DOIs**. Of those, 34 supply measurements, 55 supply archived digitizations and 32 link to external studies or repositories. Follow the source links for original files. The collection is selective and versioned.
 
-This snapshot contains **80 records**. Each temperature, frequency, cycle count or image channel may contribute a separate record. The spectroscopy grid counts once. The collection includes **55 P–E loops** with 10,927 points, 8 P–V traces, 2 I–E traces, 3 local amplitude/phase data sets, 11 PFM and topography maps and 1 grid of 3,600 local spectra.
+### Experimental database
+
+The **1,995 records** represent traces, individual map channels and one spectroscopy grid. A specimen can appear many times across frequencies, temperatures, voltage cycles, scan directions and channels. Counts refer to records, not independent specimens.
+
+| Measurement | Records | Example or scope |
+| --- | ---: | --- |
+| P–E sweeps | 571 | 340,946 ordered points. Includes 68 unipolar sweeps. [Energy storage](https://tmm-group.github.io/Ferroelectric-Atlas/#loops/nc-relaxor-uni-95) · [MgO:LiNbO₃](https://tmm-group.github.io/Ferroelectric-Atlas/#loops/mgo-ln-a1) |
+| PFM and AFM channels | 780 | 253 phase, 247 amplitude, 22 topography and 258 normalized contrast channels. [BaTiO₃ nanoisland](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm/bto-island-3-v-phase) |
+| Local PFM spectra | 315 | Includes [PZT and BiFeO₃ switching spectra](https://tmm-group.github.io/Ferroelectric-Atlas/#database/vec-pzt111-00-before) with four laser positions per location |
+| P–V sweeps | 291 | Includes 210 [Pb(Zr,Sn)O₃ scans](https://tmm-group.github.io/Ferroelectric-Atlas/#database/psn-000-175) over 10 compositions and 21 temperatures |
+| I–E traces | 17 | Absolute and normalized responses retain distinct units |
+| Remanent field sweeps | 14 | Aurivillius films in the authors’ original units |
+| Additional PUND traces | 5 | [La,Ta:HfO₂](https://tmm-group.github.io/Ferroelectric-Atlas/#database/nc-lt-pund-3) |
+| Normalized P–E | 1 | Relative polarization, excluded from absolute parameter extraction |
+| Spectroscopy grid | 1 | [3,600 PZT locations](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm/beps) with 96 steps each |
+
+The **348 additional digitized traces** in the archive retain their Starrydata coordinates. Their polarization scale needs confirmation against the original figures. They are searchable and downloadable separately and excluded from automatic P–E parameter extraction. The 34 digitizations already verified for the original collection remain in the analyzer.
+
+### Reuse and credits
+
+Retain each record’s source, creators, license and processing notes. The hosted data include [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) records. Cite the authors and identify changes. The terms apply to the selected data. Check the individual terms of linked articles, figures and external files before reuse.
+
+- [Sources & Credits](https://tmm-group.github.io/Ferroelectric-Atlas/#sources) · [BibTeX](references.bib) · [Source index](data/v3/sources.json).
+- [Expansion methods and file checksums](scripts/expansion/README.md) · [Laboratory sweeps](scripts/expansion/bath/README.md) · [Unipolar measurements](scripts/expansion/energy/README.md) · [Nature Communications Source Data](scripts/expansion/nc/README.md) · [PFM collections](scripts/expansion/maps/README.md).
+- The overview diagram shows the rescaled 22 °C doped PZT trace by [Bochenek and Niemiec](https://doi.org/10.1007/s00339-018-2203-3) via [Katsura et al., NIMS Starrydata](https://doi.org/10.1080/27660400.2025.2506976) and a colorized PZT vertical phase channel with estimated boundaries from [Agar et al.](https://doi.org/10.5281/zenodo.1482091). Both examples are adapted under CC BY 4.0. The two experiments used different specimens.
+
+### Original collections
 
 | Material | Included measurements | Credit and original data |
 | --- | --- | --- |
@@ -50,13 +82,13 @@ This snapshot contains **80 records**. Each temperature, frequency, cycle count 
 | DMAGeI₃ | 6 P–E, 8 P–V and 1 lateral PFM record | [Ding et al., Nature Communications (2023)](https://doi.org/10.1038/s41467-023-38590-7) |
 | PbZr₀.₂Ti₀.₈O₃ film | 11 maps and one switching spectroscopy grid | [Agar et al., Zenodo (2018)](https://doi.org/10.5281/zenodo.1482091) · [Nature Communications (2019)](https://doi.org/10.1038/s41467-019-12750-0) |
 
-The experimental data and their derivatives are supplied under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain citations, credit the original authors, link the license and describe changes. Credit [Katsura et al. and the Starrydata project](https://doi.org/10.1080/27660400.2025.2506976) when using digitized traces. The 34 plot digitizations have lower precision than author-supplied data. Source-specific axis conversions were checked against the papers. Read the [curve provenance and extraction notes](scripts/loops/README.md) and [PFM preparation and calibration notes](scripts/pfm/README.md) before reuse.
+The five original collections above are supplied under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain citations, credit the original authors, link the license and describe changes. Credit [Katsura et al. and the Starrydata project](https://doi.org/10.1080/27660400.2025.2506976) when using digitized traces. The 34 plot digitizations have lower precision than author-supplied data. Source-specific axis conversions were checked against the papers. Read the [curve provenance and extraction notes](scripts/loops/README.md) and [PFM preparation and calibration notes](scripts/pfm/README.md) before reuse.
 
 ## Platform acknowledgment and contact
 
 We thank the researchers and repositories listed above for sharing their experimental results. Please cite the original data you use alongside the software.
 
-> Tang Materials Modeling Group. Ferroelectric Atlas (v0.2.2) [software]. Beijing Institute of Technology. https://tmm-group.github.io/Ferroelectric-Atlas/
+> Tang Materials Modeling Group. Ferroelectric Atlas (v0.3.0) [software]. Beijing Institute of Technology. https://tmm-group.github.io/Ferroelectric-Atlas/
 
 [Group website](https://tmm-group.github.io/) · [gtang@bit.edu.cn](mailto:gtang@bit.edu.cn)
 

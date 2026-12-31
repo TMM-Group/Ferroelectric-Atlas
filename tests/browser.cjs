@@ -46,7 +46,7 @@ const origin = 'https://atlas.test/';
     await logo.evaluate((image) => image.decode());
     assert.equal(await logo.getAttribute('src'), await page.locator('link[rel="icon"]').getAttribute('href'));
     assert.match(await page.locator('[data-tab="loops"]').textContent(), /P–E Loop Analyzer/);
-    assert.equal(await page.locator('#series option').count(), 55);
+    assert.equal(await page.locator('#series option').count(), 571);
     assert.equal(await page.locator('#plot circle').count(), 4);
     await shot('wide');
     await go('#zoom');
@@ -187,11 +187,13 @@ const origin = 'https://atlas.test/';
     await page.waitForSelector('#stats dd');
     await go('a[data-tab="database"]');
     await page.fill('#query', 'PUND');
-    assert.match(await page.locator('#num').innerText(), /2 of 80/);
+    const nPund = parseInt(await page.locator('#num').innerText());
+    assert.ok(nPund >= 11);
+    assert.match(await page.locator('#num').innerText(), /of 1995 records/);
     await go('#outdb');
     const bytes = await download('[data-choice="0"]', /zip$/);
     let pkg = require('../vendor/fflate.js').unzipSync(bytes);
-    assert.equal(JSON.parse(new TextDecoder().decode(pkg['records.json'])).length, 2);
+    assert.equal(JSON.parse(new TextDecoder().decode(pkg['records.json'])).length, nPund);
     await go('#resetdb');
     await go('#view-hzo-2023-a-pfm');
     await page.waitForSelector('#phasechart path');
@@ -222,6 +224,81 @@ const origin = 'https://atlas.test/';
         await page.locator('#' + id).textContent(),
       );
     }
+    // Exercise records that require a point bundle or a PNG from a ZIP.
+    const visit = async (fragment, selector) => {
+      await page.goto(origin + '#' + fragment);
+      await page.waitForSelector(selector);
+    };
+    await visit('database', '#results td');
+    await go('#resetdb');
+    await page.waitForFunction(() => document.querySelector('img[data-preview]')?.naturalWidth > 0);
+    await shot('new-database');
+    await go('#view-bto-island-3-v-phase');
+    await page.waitForFunction(() => document.querySelector('.fullscan')?.naturalWidth === 215);
+    const mapPNG = await download('#getRecord', /\.png$/);
+    assert.equal(mapPNG[0], 137);
+    await go('#openRec');
+    await page.waitForSelector('#stats dd');
+    assert.equal(await page.isChecked('#useAmp'), true);
+    await shot('new-pfm');
+    await visit('pfm/bfo-be-phase', '#pfmmap[aria-label*="outline"]');
+    await page.waitForFunction(
+      () =>
+        document.querySelector('#scan')?.value === 'bfo-be-phase' && !!document.querySelector('#stats dd'),
+    );
+    assert.equal(await page.inputValue('#width'), '');
+    await visit('database/vec-pzt111-00-before', '#vectorSite');
+    assert.equal(await page.locator('#vectorSite option').count(), 36);
+    assert.equal(await page.locator('.vector-nav [data-rec]').count(), 4);
+    await go('[data-rec="vec-pzt111-00-left"]');
+    await page.waitForSelector('#phasechart path');
+    assert.match(await page.locator('#dialogTitle').innerText(), /Left/);
+    await shot('new-vector');
+    await go('#dismiss');
+    await visit('database/psn-000-175', '#mini path');
+    assert.match(await page.locator('#mini').innerText(), /source units/);
+    await go('#dismiss');
+    await visit('database/archive', '#results tr[data-id^="trace-"]');
+    await go('#results tr:first-child .name');
+    await page.waitForSelector('#mini path');
+    assert.equal(await page.locator('#openRec').count(), 0);
+    await go('#dismiss');
+    await go('.dbtabs a[href="#database/studies"]');
+    await page.waitForSelector('.studyrow');
+    await shot('new-studies');
+    await page.selectOption('#coverage', 'external');
+    assert.match(await page.locator('#num').innerText(), /^32 of 121/);
+    assert.equal(await page.locator('[data-doi]').count(), 0);
+    await go('#resetdb');
+    await page.fill('#query', '10.17632/pcc2c4d3rm.1');
+    await go('[data-doi="10.17632/pcc2c4d3rm.1"]');
+    await page.waitForSelector('#results td');
+    assert.match(await page.locator('#num').innerText(), /^210 of 1995/);
+    await page.fill('#query', 'psn-000-175');
+    await go('#outdb');
+    const one = JSON.parse((await download('[data-choice="2"]', /json$/)).toString());
+    assert.equal(one.length, 1);
+    assert.equal(one[0].points.length, 101);
+    assert.ok(!one[0].bundle && !one[0].preview && one[0].licenseUrl);
+    await page.fill('#query', 'bto-island-3-v-phase');
+    await go('#outdb');
+    const pngZip = require('../vendor/fflate.js').unzipSync(await download('[data-choice="0"]', /zip$/));
+    assert.deepEqual(Buffer.from(pngZip['pfm/bto-island-3-v-phase.png']), mapPNG);
+    await visit('loops/nc-relaxor-uni-95', '#plot path');
+    assert.match(await page.locator('.params').innerText(), /20\.711/);
+    await shot('new-storage');
+    await visit('loops/nc-knn-s13a-t-0bht-0p4', '#plot path');
+    await page.waitForFunction(() => document.querySelector('#series')?.value === 'nc-knn-s13a-t-0bht-0p4');
+    assert.equal(await page.locator('#plot circle').count(), 0);
+    await go('#compare');
+    await page.fill('#filterCompare', 'MgO:LiNbO3');
+    assert.equal(await page.locator('.picklist label:visible').count(), 4);
+    await go('.picklist input[value="mgo-ln-a1"]');
+    await go('#update');
+    await page.waitForSelector('.comparisons tbody tr');
+    await page.goto('about:blank');
+    await page.goto(origin);
+    await page.waitForSelector('#plot path');
     for (let [width, height] of [
       [1024, 600],
       [1280, 640],
@@ -258,16 +335,18 @@ const origin = 'https://atlas.test/';
         ['loops', '#plot path'],
         ['pfm', '#stats dd'],
         ['database', '#results td'],
+        ['database/studies', '.studyrow'],
+        ['database/archive', '#results td'],
         ['sources', '#contact'],
       ]) {
-        await go('a[data-tab="' + tab + '"]');
+        await go(tab.includes('/') ? '.dbtabs a[href="#' + tab + '"]' : 'a[data-tab="' + tab + '"]');
         await page.waitForSelector(marker);
         assert.equal(await page.locator('#view .heading, #view h1').count(), 0);
-        assert.equal(await page.locator('nav a[aria-current]').getAttribute('data-tab'), tab);
+        assert.equal(await page.locator('nav a[aria-current]').getAttribute('data-tab'), tab.split('/')[0]);
         let overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
         data.push([width, tab, overflow]);
         assert(overflow <= 1, JSON.stringify(data));
-        if (width === 390) await shot('mobile-' + tab);
+        if (width === 390) await shot('mobile-' + tab.replace('/', '-'));
       }
     }
     assert.deepEqual(errors, []);

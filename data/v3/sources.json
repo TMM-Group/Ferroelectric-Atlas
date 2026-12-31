@@ -1,0 +1,1091 @@
+[
+  {
+    "doi": "10.5061/dryad.5dv41nsjf",
+    "url": "https://datadryad.org/dataset/doi:10.5061/dryad.5dv41nsjf",
+    "title": "Data from: Strain-induced lead-free morphotropic phase boundary",
+    "source": "Dryad",
+    "year": 2025,
+    "license": "CC0",
+    "authors": "Reza Ghanbari, Harikrishnan K. P., Kinnary Patel, Hua Zhou, Tao Zhou, Rui Liu, Liyan Wu, Aarushi Khandelwal, Kevin Crust, Sankalpa Hazra, John Carroll, Cedric Meyers, Jiayue Wang, Sergey Prosandeev, Huimin Qiao, Young-Hoon kim, Yoji Nabei, Miaofang Chi, Dali Sun, Nina Balke, Martin Holt, Venkatraman Gopalan, Jonathan Spanier, David Muller, Laurent Bellaiche, Harold Hwang, Ruijuan Xu"
+  },
+  {
+    "doi": "10.17863/cam.117404",
+    "url": "https://www.repository.cam.ac.uk/items/1bcc02f7-a44e-4acd-a3a1-e06327142124",
+    "title": "Research data supporting \"Coercive field control in epitaxial ferroelectric Hf0.5Zr0.5O2 thin films by nanostructure engineering\"",
+    "source": "Cambridge · Apollo",
+    "year": 2025,
+    "license": "CC BY 4.0",
+    "authors": "Ji Soo Kim, Nives Strkalj, Alexandre Silva, Veniero Lenzi, Luis Marques, Megan Hill, Ziyi Yuan, Yixuan Liu, Maximilian Becker, Simon Fairclough, Caterina Ducati, Yizhi Zhang, Jianan Shen, Zedong Hu, Hongyi Dou, Haiyan Wang, Jose Silva, Judith Driscoll"
+  },
+  {
+    "doi": "10.17632/pcc2c4d3rm.1",
+    "url": "https://data.mendeley.com/datasets/pcc2c4d3rm/1",
+    "title": "Data and Code for “Mapping Phase Diagrams by Integrating High-Throughput Experiments with Machine Learning-Assisted Identification”",
+    "source": "Mendeley Data",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "authors": "Gaokuo Zhong, Yangchun Tan, Jinlin Peng, Juan Zou"
+  },
+  {
+    "doi": "10.15125/bath-01625",
+    "url": "https://researchdata.bath.ac.uk/1625/",
+    "title": "Dataset for \"High freeze-casting cooling rates enhance the piezoelectric responses and reproducibility of porous lead zirconate titanate for sensing and energy harvesting\"",
+    "source": "University of Bath Research Data Archive",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "authors": "Nguyen Vo-Bui, Neamu Khansur, Kyle Webber, Chris Bowen, James Roscow"
+  },
+  {
+    "doi": "10.15125/bath-01629",
+    "url": "https://researchdata.bath.ac.uk/1629/",
+    "title": "Dataset for \"Understanding the role of aligned porosity on the intrinsic and extrinsic contributions to the dielectric permittivity of freeze-cast ferroelectrics\"",
+    "source": "University of Bath Research Data Archive",
+    "year": 2025,
+    "license": "CC BY 4.0",
+    "authors": "Nguyen Vo-Bui, Hamideh Khanbareh, Chris Bowen, James Roscow"
+  },
+  {
+    "doi": "10.5281/zenodo.5529742",
+    "url": "https://zenodo.org/records/5529742",
+    "title": "In-plane, In-situ domain switching in BaTiO3 thin films. BE-PFM data and CV curve.",
+    "source": "Zenodo",
+    "year": 2021,
+    "license": "CC BY 4.0",
+    "authors": "Trygve Ræder"
+  },
+  {
+    "doi": "10.5281/zenodo.23988739",
+    "url": "https://zenodo.org/records/23988739",
+    "title": "Raw data: vector switching-spectroscopy PFM (3D PFM switching loop) maps of PZT [111] and BFO [001] thin films",
+    "source": "Zenodo · ORNL/CNMS",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "authors": "Martí Checa"
+  },
+  {
+    "doi": "10.5281/zenodo.18881435",
+    "url": "https://zenodo.org/records/18881435",
+    "title": "Quality-Controlled Active Learning via Gaussian Processes for Robust Structure–Property Learning in Autonomous Microscopy",
+    "source": "Zenodo · ActiveQC",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "authors": "Md Hasan Jawad Chowdhury, Ganesh Narasimha, Jan-Chi Yang, Hiroshi Funakubo, Yoshitaka Ehara, Yongtao Liu, Rama Vasudevan"
+  },
+  {
+    "doi": "10.57760/sciencedb.jim.00077",
+    "url": "https://www.scidb.cn/detail?dataSetId=15734106f8b940a2bbc5572a530bb36a",
+    "title": "The data of the article “Optical Transmittance and Electro-optic Properties of La-doped 80PMN-20PT Relaxor Ferroelectric Ceramics”",
+    "source": "ScienceDB",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "authors": "Zhao Shimeng, Ling Ziqiong, Wang Zhenwei, Zheng Liao wins, Zeng Huarong, Li Guorong"
+  },
+  {
+    "doi": "10.5281/zenodo.14809349",
+    "url": "https://zenodo.org/records/14809349",
+    "title": "Giant Strain Tunability in Polycrystalline Ceramic Films via Helium Implantation",
+    "source": "Zenodo",
+    "year": 2025,
+    "license": "CC BY 4.0",
+    "authors": "Constance Toulouse, Mael Guennou"
+  },
+  {
+    "doi": "10.5281/zenodo.23021327",
+    "url": "https://zenodo.org/records/23021327",
+    "title": "Structural and electrical characterization raw data of HZO-based ferroelectric devices",
+    "source": "Zenodo",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "authors": "Priscila Tapia Presas, Lautaro Galarregui, Wilson Román Acevedo, Myriam Aguirre, José Santiso, Sylvia Matzen, Beatriz Noheda, Diego Rubi"
+  },
+  {
+    "doi": "10.20350/digitalcsic/18372",
+    "url": "https://digital.csic.es/handle/10261/432482",
+    "title": "High-quality epitaxial five-layer Aurivillius films with in-plane ferroelectricity for electrocaloric cooling [Dataset]",
+    "source": "DIGITAL.CSIC",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "authors": "Sara Lafuerza, Javier Blasco, Marco Evangelisti, Gloria Subías, David Gracia, José A. Pardo, Eduardo Barriuso, Xavier Torrelles, Jessica Padilla-Pantoja, José Manuel Caicedo, José Santiso"
+  },
+  {
+    "doi": "10.11583/dtu.30579635.v1",
+    "url": "https://data.dtu.dk/articles/dataset/Hysteresis_ferroelectric_loops_of_KNN_TPMS_electroded_structure_and_bulk_samples/30579635/1",
+    "title": "Hysteresis ferroelectric loops of KNN TPMS electroded structure and bulk samples",
+    "source": "DTU Data",
+    "year": 2025,
+    "license": "CC BY 4.0",
+    "authors": "Guilherme Victor Selicani"
+  },
+  {
+    "doi": "10.5281/zenodo.13744934",
+    "url": "https://zenodo.org/records/13744934",
+    "title": "Synergistic homovalent and heterovalent substitution effects on piezoelectric and relaxor behavior in lead-free BaTiO3 ceramics",
+    "source": "Zenodo",
+    "year": 2024,
+    "license": "CC BY 4.0",
+    "authors": "Venkata Raveendra Nallagatla, Christian Maier, Jürgen Glettler, Antonio Feteira, Klaus Reichmann, Marco Deluca"
+  },
+  {
+    "doi": "10.5281/zenodo.23868415",
+    "url": "https://zenodo.org/records/23868415",
+    "title": "Dataset To Manuscript: Ferroelectric Switching in x-cut MgO-doped Thin-Film Lithium Niobate",
+    "source": "Zenodo",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "authors": "Michael Rüsing"
+  },
+  {
+    "doi": "10.57760/sciencedb.j00273.00024",
+    "url": "https://www.scidb.cn/detail?dataSetId=4ed496b7e8d6498a90eb90c4160f8bae",
+    "title": "Investigation of data retention in hafnium-based ferroelectric memory devices",
+    "source": "ScienceDB",
+    "year": 2026,
+    "license": "CC0",
+    "authors": "Lin Yunxue, Chen Lijian, Qi Jiabin, Weng Zeping, Qu Yiming"
+  },
+  {
+    "doi": "10.57760/sciencedb.26918",
+    "url": "https://doi.org/10.57760/sciencedb.26918",
+    "title": "A dataset of ferroelectricity-tuned Upconversion Luminescence in Yb3+/Er3+-Doped Bi4Ti3O12 Thin Films for Information Photonics Applications",
+    "source": "ScienceDB",
+    "year": 2025,
+    "license": "ODC-BY",
+    "authors": "Jianhai Fu"
+  },
+  {
+    "doi": "10.34863/ehb7-nm73",
+    "url": "https://data.paradim.org/doi/ehb7-nm73",
+    "title": "Dataset: Improper Ferroelectricity at the Monolayer Limit",
+    "source": "PARADIM",
+    "year": 2025,
+    "license": "License unverified",
+    "authors": "Yilin Evan Li, Harikrishnan KP, Haidong Lu, Rachel A. Steinhardt, Megan E. Holtz, Mario Brützam, Matthew M. Dykes"
+  },
+  {
+    "doi": "10.17632/hrvd6h32gw.1",
+    "url": "https://data.mendeley.com/datasets/hrvd6h32gw/1",
+    "title": "A strategy to achieve high energy storage performance under a relatively low electric field in NBT-based ceramics",
+    "source": "Mendeley Data",
+    "year": 2021,
+    "license": "CC BY 4.0",
+    "authors": "Wenwei Ge"
+  },
+  {
+    "doi": "10.17863/cam.122469",
+    "url": "https://www.repository.cam.ac.uk/items/f0c6bcf3-d0c1-44b4-bad5-f764ae2212d9",
+    "title": "Research data supporting \"Reducing coercive field and improving endurance in ferroelectric epitaxial HZO thin films via novel interface layer approach\"",
+    "source": "Cambridge · Apollo",
+    "year": 2025,
+    "license": "CC BY 4.0",
+    "authors": "Ji Soo Kim, Benedetta Gaggio, Babak Bakhit, Veniero Lenzi, Luis Marques, Simon Fairclough, Nives Strkalj, Duk-Hyun Choe, José Silva, Judith Driscoll"
+  },
+  {
+    "doi": "10.17863/cam.127881",
+    "url": "https://www.repository.cam.ac.uk/handle/1810/399302",
+    "title": "Research data supporting \"Achieving high ON state current through ferroelectric polarization-dependent interfacial resistance switching in undoped orthorhombic HfO2 films\"",
+    "source": "Cambridge · Apollo",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "authors": "Markus Hellenbrand, Nuno Estrócio, Ji Soo Kim, Babak Bakhit, Marian C Istrate, Corneliu Ghica, Tiago Rebelo, Nives Strkalj, Abin Varghese, Bernardo Almeida, Luís S Marques, Bipin Rajendran, Judith L MacManus-Driscoll, José PB Silva"
+  },
+  {
+    "doi": "10.5281/zenodo.23320090",
+    "url": "https://zenodo.org/records/23320090",
+    "title": "Time-Resolved PFM Images of Ferroelectric Domain Switching in PZT Ceramics",
+    "source": "Zenodo",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "authors": "Roger Proksch"
+  },
+  {
+    "doi": "10.13012/b2idb-1187822_v1",
+    "url": "https://databank.illinois.edu/datasets/IDB-1187822",
+    "title": "Data for Bend-induced ferroelectric domain walls in α-In2Se3",
+    "source": "Illinois Data Bank",
+    "year": 2023,
+    "license": "CC BY 4.0",
+    "authors": "Edmund Han, Shahriar Muhammad Nahid, Tawfiqur Rakib, Gillian Nolan, Paolo F. Ferrari, M. Abir Hossain, André Schleife, SungWoo Nam, Elif Ertekin, Arend van der Zande, Pinshane Huang"
+  },
+  {
+    "doi": "10.13012/b2idb-4015036_v2",
+    "url": "https://databank.illinois.edu/datasets/IDB-2181119",
+    "title": "Data for Field-Effect Transistors from Artificial Charged Domain Walls in Stacked van der Waals Ferroelectric α-In2Se3",
+    "source": "Illinois Data Bank",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "authors": "Shahriar Muhammad Nahid, Haiyue Dong, Gillian Nolan, Sungwoo Nam, Nadya Mason, Pinshane Huang, Arend van der Zande"
+  },
+  {
+    "doi": "10.5281/zenodo.3667000",
+    "url": "https://zenodo.org/records/3667000",
+    "title": "BE PFM of BiFeO3 film",
+    "source": "Zenodo",
+    "year": 2020,
+    "license": "CC BY 4.0",
+    "authors": "Maxim Ziatdinov, Dohyung Kim, Sabine Neumayer, Rama K. Vasudevan, Liam Collins, Stephen Jesse, Mahshid Ahmadi, Sergei V. Kalinin"
+  },
+  {
+    "doi": "10.5281/zenodo.7468009",
+    "url": "https://zenodo.org/records/7468009",
+    "title": "Mask or Enhance: Data Curation Aiding the Discovery of Piezoresponse Force Microscopy Contributors",
+    "source": "Zenodo",
+    "year": 2022,
+    "license": "CC BY 4.0",
+    "authors": "Gardy Kevin Ligonde, Kerisha Williams, Iaroslav Gaponenko, Nazanin Bassiri-Gharb"
+  },
+  {
+    "doi": "10.5281/zenodo.15777800",
+    "url": "https://zenodo.org/records/15777800",
+    "title": "Curiosity driven learning using band excitation piezo-response spectroscopy (BEPS) data on lead titanate (PTO) samples.",
+    "source": "Zenodo",
+    "year": 2025,
+    "license": "CC BY 4.0",
+    "authors": "Aditya Vatsavai, Yongtao Liu, Rama Vasudevan, Ganesh Narasimha"
+  },
+  {
+    "doi": "10.13139/ornlnccs/1782490",
+    "url": "https://doi.org/10.13139/ORNLNCCS/1782490",
+    "title": "Piezoresponse force spectroscopy on a ferroelectric PbTiO3 thin film",
+    "source": "ORNL · OSTI",
+    "year": 2021,
+    "license": "License unverified",
+    "authors": "Rama Vasudevan"
+  },
+  {
+    "doi": "10.13139/olcf/1464456",
+    "url": "https://doi.org/10.13139/OLCF/1464456",
+    "title": "Full information acquisition in piezoresponse force microscopy",
+    "source": "ORNL · OLCF",
+    "year": 2018,
+    "license": "License unverified",
+    "authors": "Suhas Somnath, Alexei Belianinov, Sergei Kalinin, Stephen Jesse"
+  },
+  {
+    "doi": "10.5281/zenodo.3471554",
+    "url": "https://zenodo.org/records/3471554",
+    "title": "jagar2/Data-for-Highly-mobile-ferroelastic-domain-walls-in-compositionally-graded-ferroelectric-thin_films: Update to initial release",
+    "source": "Zenodo",
+    "year": 2019,
+    "license": "License unverified",
+    "authors": "Joshua C Agar"
+  },
+  {
+    "doi": "10.34894/oyigpc",
+    "url": "https://dataverse.nl/citation?persistentId=doi:10.34894/OYIGPC",
+    "title": "Ferroelastic domain walls in BiFeO3 as memristive networks",
+    "source": "DataverseNL",
+    "year": 2022,
+    "license": "CC0 1.0",
+    "authors": "Jan Rieck, David Cipollini, Mart Salverda, Cynthia P. Quinteros, Lambert R. B. Schomaker, Beatriz Noheda"
+  },
+  {
+    "doi": "10.26037/yareta:pmummlrfbneihiwchlsejykinu",
+    "url": "https://yareta.unige.ch/archives/6d8b2a9a-b71c-4d54-9d3a-8d0fbe116743",
+    "title": "Dynamic response and roughening of ferroelectric domain walls driven at planar electrode edges",
+    "source": "UNIGE · Yareta",
+    "year": 2021,
+    "license": "License unverified",
+    "authors": "Guillaume Rapin, Sophia Ehrensperger, Cédric Blaser, Nirvana Belen Caballero, Patrycja Paruch"
+  },
+  {
+    "doi": "10.26037/yareta:jfoobi2x6rd2bkyt232yxfn7cu",
+    "url": "https://yareta.unige.ch/archives/2973611d-c070-4def-97eb-6b3f87d5b70f",
+    "title": "Local Probe Comparison of Ferroelectric Switching Event Statistics in the Creep and Depinning Regimes in Pb(Zr0.2Ti0.8)O3 Thin Films",
+    "source": "UNIGE · Yareta",
+    "year": 2021,
+    "license": "License unverified",
+    "authors": "Philippe Tueckmantel, Iaroslav Gaponenko, Nirvana Belen Caballero, Joshua C. Agar, Lane W. Martin, Thierry Giamarchi, Patrycja Paruch"
+  },
+  {
+    "doi": "10.26037/yareta:u5a3izh7j5fgfi7x4ij3uabnuy",
+    "url": "https://yareta.unige.ch/archives/302b2370-5fbc-48bc-b2aa-932c638eac4f",
+    "title": "Investigating domain structures and superdomains in ferroelectric PbTiO3 based heterostructures on DyScO3",
+    "source": "UNIGE · Yareta",
+    "year": 2024,
+    "license": "License unverified",
+    "authors": "Ludovica Tovaglieri, Marios Hadjimichael, Pau Torruella, Chih-Ying Hsu, Lukas Korosec, Duncan T.L. Alexander, Patrycja Paruch, Jean-Marc Triscone, Céline Lichtensteiger"
+  },
+  {
+    "doi": "10.5281/zenodo.23299973",
+    "url": "https://zenodo.org/records/23299973",
+    "title": "SPARC development and data archive: human-agent discovery of reconfigurable in-plane ferroelectric superdomain control",
+    "source": "Zenodo · SPARC",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "authors": "Yu Liu, Boris Slautin, Ching-Che Lin, Jaegyu Kim, Lane W. Martin, Sergei V. Kalinin"
+  },
+  {
+    "doi": "10.5281/zenodo.17599532",
+    "url": "https://zenodo.org/records/17599532",
+    "title": "Dataset for: Coexistence of Ferroelectricity and Metallicity in Weakly-coupled (SnSe)1.16(NbSe2) Crystal",
+    "source": "Zenodo",
+    "year": 2025,
+    "license": "CC BY 4.0",
+    "authors": "Hui Zhang"
+  },
+  {
+    "doi": "10.5281/zenodo.25823253",
+    "url": "https://zenodo.org/records/25823253",
+    "title": "Dataset for \"Ferroelectricity in atomic-scale titanium dioxide dielectric films\"",
+    "source": "Zenodo",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "authors": "Koushik Das"
+  },
+  {
+    "doi": "10.5061/dryad.g05350g",
+    "url": "https://datadryad.org/dataset/doi:10.5061/dryad.g05350g",
+    "title": "Data from: Epitaxial K0.5Na0.5NbO3 thin films by aqueous chemical solution deposition",
+    "source": "Dryad",
+    "year": 2018,
+    "license": "CC0",
+    "authors": "Ky-Nam Pham, Nikolai H. Gaukås, Maxim Morozov, Thomas Tybell, Per Erik Vullum, Tor Grande, Mari-Ann Einarsrud"
+  },
+  {
+    "doi": "10.34622/DATAREPOSITORIUM/WGPVIC",
+    "url": "https://doi.org/10.34622/DATAREPOSITORIUM/WGPVIC",
+    "title": "High Energy-Storage Density in Ferroelectric La:HfO₂-Based Thin-Film Capacitors",
+    "source": "University of Minho · DataRepositóriUM",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "authors": "Nuno Estrócio, Luis Marques, José Silva"
+  },
+  {
+    "doi": "10.5061/dryad.8w9ghx3v5",
+    "url": "https://datadryad.org/dataset/doi:10.5061/dryad.8w9ghx3v5",
+    "title": "Data from: Mapping ferroelectric fields reveals the origins of the coercivity distribution",
+    "source": "Dryad",
+    "year": 2024,
+    "license": "CC0",
+    "authors": "Ho Leung Chan, Shelby S. Fields, Yueyun Chen, Tristan P. O’Neill, Megan K. Lenox, William A. Hubbard, Jon F. Ihlefeld, Brian C. Regan"
+  },
+  {
+    "doi": "10.1038/s41467-026-77914-1",
+    "url": "https://doi.org/10.1038/s41467-026-77914-1",
+    "title": "Large strain and high reversible dielectric tunability in Sm-modified PMN-PT ceramics.",
+    "source": "Nature Communications",
+    "year": 2026,
+    "license": "CC BY 4.0 (Source Data)",
+    "authors": "Hangfeng Zhang, Theo Graves Saunders, Haixue Yan, Yang Hao"
+  },
+  {
+    "doi": "10.1038/s41467-026-78928-5",
+    "url": "https://doi.org/10.1038/s41467-026-78928-5",
+    "title": "Synthesis-by-design of ferroelectric Dion-Jacobson two-dimensional hybrid organic-inorganic perovskites.",
+    "source": "Nature Communications",
+    "year": 2026,
+    "license": "CC BY 4.0 (Source Data)",
+    "authors": "Lulu Wang, Weixin He, Shurong Yuan, Chao Yang, Nihang Fu, Xinnan Peng, Kian Ping Loh, Pengfei Ou"
+  },
+  {
+    "doi": "10.1038/s41467-024-53019-5",
+    "url": "https://doi.org/10.1038/s41467-024-53019-5",
+    "title": "Coexistence of ferroelectricity and antiferroelectricity in 2D van der Waals multiferroic.",
+    "source": "Nature Communications",
+    "year": 2024,
+    "license": "CC BY 4.0 (Source Data)",
+    "authors": "Yangliu Wu, Zhaozhuo Zeng, Haipeng Lu, Xiaocang Han, Chendi Yang, Nanshu Liu, Xiaoxu Zhao, Liang Qiao, Wei Ji, Renchao Che, Longjiang Deng, Peng Yan, Bo Peng"
+  },
+  {
+    "doi": "10.1038/s41467-026-71911-0",
+    "url": "https://doi.org/10.1038/s41467-026-71911-0",
+    "title": "Tunable electrocaloric effect in lead scandium tantalate through calcium doping.",
+    "source": "Nature Communications",
+    "year": 2026,
+    "license": "CC BY 4.0 (Source Data)",
+    "authors": "Youri Nouchokgwe, Natalya S. Fedorova, Veronika Kovacova, Pranab Biswas, Ivana Gorican, Nejc Suban, Silvo Drnovsek, Matej Sadl, Michele Melchiorre, Binayak Mukherjee, Uros Prah, Guillaume F. Nataf, Torsten Granzow, Mael Guennou, Hana Ursic, Jorge Iñiguez-González, Emmanuel Defay"
+  },
+  {
+    "doi": "10.1038/s41467-025-61756-4",
+    "url": "https://doi.org/10.1038/s41467-025-61756-4",
+    "title": "Emergence of sliding ferroelectricity in naturally parallel-stacked multilayer ReSe2 semiconductor.",
+    "source": "Nature Communications",
+    "year": 2025,
+    "license": "CC BY 4.0 (Source Data)",
+    "authors": "Wuhong Xue, Peng Wang, Wenjuan Ci, Ying Guo, Jingyuan Qu, Zeting Zeng, Tianqi Liu, Ri He, Shaobo Cheng, Xiaohong Xu"
+  },
+  {
+    "doi": "10.1038/s41467-026-79253-7",
+    "url": "https://doi.org/10.1038/s41467-026-79253-7",
+    "title": "High-performance annealing-free wurtzite ferroelectric field-effect transistors with ultrathin oxide semiconductors for neuromorphic computing.",
+    "source": "Nature Communications",
+    "year": 2026,
+    "license": "Article only · CC BY-NC-ND 4.0",
+    "authors": "Kai Wang, Tingting Gao, Kaisheng Hu, Suyuan Cai, Huibo Liu, Haotian Liang, Jianye Zhang, Jiayao Hao, Chenchen Ye, Zhiqiang Wang, Yang Chai, Xuefei Li"
+  },
+  {
+    "doi": "10.1038/s41467-025-58975-0",
+    "url": "https://doi.org/10.1038/s41467-025-58975-0",
+    "title": "Experimental determination of giant polarization in wurtzite III-nitride semiconductors.",
+    "source": "Nature Communications",
+    "year": 2025,
+    "license": "Article only · CC BY-NC-ND 4.0",
+    "authors": "Haotian Ye, Ping Wang, Rui Wang, Jinlin Wang, Xifan Xu, Ran Feng, Tao Wang, Wen-Yi Tong, Fang Liu, Bowen Sheng, Wenjie Ma, Bingxuan An, Hongjian Li, Zhaoying Chen, Chun-Gang Duan, Weikun Ge, Bo Shen, Xinqiang Wang"
+  },
+  {
+    "doi": "10.1038/s41467-025-61758-2",
+    "url": "https://doi.org/10.1038/s41467-025-61758-2",
+    "title": "Enhancing ferroelectric stability: wide-range of adaptive control in epitaxial HfO2/ZrO2 superlattices.",
+    "source": "Nature Communications",
+    "year": 2025,
+    "license": "Article only · CC BY-NC-ND 4.0",
+    "authors": "Jingxuan Li, Shiqing Deng, Liyang Ma, Yangyang Si, Chao Zhou, Kefan Wang, Sizhe Huang, Jiyuan Yang, Yunlong Tang, Yu-Chieh Ku, Chang-Yang Kuo, Yijie Li, Sujit Das, Shi Liu, Zuhuang Chen"
+  },
+  {
+    "doi": "10.1038/s41467-025-63048-3",
+    "url": "https://doi.org/10.1038/s41467-025-63048-3",
+    "title": "Fatigue-free ferroelectricity in Hf0.5Zr0.5O2 ultrathin films via interfacial design.",
+    "source": "Nature Communications",
+    "year": 2025,
+    "license": "Article only · CC BY-NC-ND 4.0",
+    "authors": "Chao Zhou, Yanpeng Feng, Liyang Ma, Haoliang Huang, Yangyang Si, Hailin Wang, Sizhe Huang, Jingxuan Li, Chang-Yang Kuo, Sujit Das, Yunlong Tang, Shi Liu, Zuhuang Chen"
+  },
+  {
+    "doi": "10.1038/s41467-025-61170-w",
+    "url": "https://doi.org/10.1038/s41467-025-61170-w",
+    "title": "Mn-atomic-layered antiphase boundary enhanced ferroelectricity in KNN-based lead-free films.",
+    "source": "Nature Communications",
+    "year": 2025,
+    "license": "Article only · CC BY-NC-ND 4.0",
+    "authors": "Liqiang Xu, Zhengyang Kong, Beibei Zhu, Xu Wang, Kun Han, Pingfan Chen, Chao Li, Wenbin Wu, Fang-Zhou Yao, Ke Wang, Zhen Huang, Feng Chen"
+  },
+  {
+    "doi": "10.1038/s41467-024-51024-2",
+    "url": "https://doi.org/10.1038/s41467-024-51024-2",
+    "title": "Mn-inlaid antiphase boundaries in perovskite structure.",
+    "source": "Nature Communications",
+    "year": 2024,
+    "license": "Article only · CC BY-NC-ND 4.0",
+    "authors": "Chao Li, Lingyan Wang, Liqiang Xu, Xuerong Ren, Fangzhou Yao, Jiangbo Lu, Dong Wang, Zhongshuai Liang, Ping Huang, Shengqiang Wu, Hongmei Jing, Yijun Zhang, Guohua Dong, Haixia Liu, Chuansheng Ma, Yinong Lyu, Xiaoyong Wei, Wei Ren, Ke Wang, Zuo-Guang Ye, Feng Chen"
+  },
+  {
+    "doi": "10.1038/s41467-025-56195-0",
+    "url": "https://doi.org/10.1038/s41467-025-56195-0",
+    "title": "High-entropy engineered BaTiO3-based ceramic capacitors with greatly enhanced high-temperature energy storage performance.",
+    "source": "Nature Communications",
+    "year": 2025,
+    "license": "Article only · CC BY-NC-ND 4.0",
+    "authors": "Xi Kong, Letao Yang, Fanqi Meng, Tao Zhang, Hejin Zhang, Yuan-Hua Lin, Houbing Huang, Shujun Zhang, Jinming Guo, Ce-Wen Nan"
+  },
+  {
+    "doi": "10.1038/s41467-025-63849-6",
+    "url": "https://doi.org/10.1038/s41467-025-63849-6",
+    "title": "Scalable solution-processed ferroelectric polymers exhibiting markedly enhanced piezoelectricity.",
+    "source": "Nature Communications",
+    "year": 2025,
+    "license": "Article only · CC BY-NC-ND 4.0",
+    "authors": "Ze Yuan, Hui Tong, Zekai Fei, Chenyi Li, Yang Liu"
+  },
+  {
+    "doi": "10.1038/s41467-025-61508-4",
+    "url": "https://doi.org/10.1038/s41467-025-61508-4",
+    "title": "Intrinsic ferroelectric CuVP2S6 for potential applications in neuromorphic recognition and translation.",
+    "source": "Nature Communications",
+    "year": 2025,
+    "license": "Article only · CC BY-NC-ND 4.0",
+    "authors": "Chunyu Zhao, Weikang Dong, Yang Yang, Hongbin Yu, Jingyi Duan, Denan Kong, Kangshu Li, Xiaocang Han, Chao Yun, Tingjun Wang, Ping Wang, Yang Zhao, Jijian Liu, Qingmei Hu, Lin Jia, Ying Zhang, Hui Ai, Shanshan Wang, Dian Li, Tianyu Zang, Yao Guo, Xueyun Wang, Xiaoxu Zhao, Yao Zhou, Jiadong Zhou"
+  },
+  {
+    "doi": "10.5281/zenodo.17377466",
+    "url": "https://doi.org/10.5281/zenodo.17377466",
+    "title": "Investigation of ceramic powders using piezoresponse force microscopy",
+    "source": "Zenodo",
+    "year": 2025,
+    "license": "CC BY 4.0",
+    "authors": "Hana Uršič, Nejc Suban"
+  },
+  {
+    "doi": "10.5281/zenodo.14007127",
+    "url": "https://doi.org/10.5281/zenodo.14007127",
+    "title": "PFM data for Switchable topological polar states in epitaxial BaTiO3 nanoislands on silicon",
+    "source": "Zenodo",
+    "year": 2024,
+    "license": "CC BY 4.0",
+    "authors": "Israel Ibukun Olaniyan"
+  },
+  {
+    "doi": "10.1038/s41467-022-33917-2",
+    "url": "https://doi.org/10.1038/s41467-022-33917-2",
+    "title": "Two-dimensional multiferroic material of metallic p-doped SnSe.",
+    "source": "Nature Communications",
+    "year": 2022,
+    "license": "CC BY 4.0 (Source Data)",
+    "authors": "Ruofan Du, Yuzhu Wang, Mo Cheng, Peng Wang, Hui Li, Wang Feng, Luying Song, Jianping Shi, Jun He"
+  },
+  {
+    "doi": "10.1038/s41467-023-38847-1",
+    "url": "https://doi.org/10.1038/s41467-023-38847-1",
+    "title": "Structure-evolution-designed amorphous oxides for dielectric energy storage.",
+    "source": "Nature Communications",
+    "year": 2023,
+    "license": "CC BY 4.0 (Source Data)",
+    "authors": "Yahui Yu, Qing Zhang, Zhiyu Xu, Weijie Zheng, Jibo Xu, Zhongnan Xi, Lin Zhu, Chunyan Ding, Yanqiang Cao, Chunyan Zheng, Yalin Qin, Shandong Li, Aidong Li, Di Wu, Karin M. Rabe, Xiaohui Liu, Zheng Wen"
+  },
+  {
+    "doi": "10.1038/s41467-024-46894-5",
+    "url": "https://doi.org/10.1038/s41467-024-46894-5",
+    "title": "Multiscale reconfiguration induced highly saturated poling in lead-free piezoceramics for giant energy conversion.",
+    "source": "Nature Communications",
+    "year": 2024,
+    "license": "CC BY 4.0 (Source Data)",
+    "authors": "Jinfeng Lin, Jin Qian, Guanglong Ge, Yuxuan Yang, Jiangfan Li, Xiao Wu, Guohui Li, Simin Wang, Yingchun Liu, Jialiang Zhang, Jiwei Zhai, Xiaoming Shi, Haijun Wu"
+  },
+  {
+    "doi": "10.1038/s41467-024-47194-8",
+    "url": "https://doi.org/10.1038/s41467-024-47194-8",
+    "title": "Enhanced polarization switching characteristics of HfO2 ultrathin films via acceptor-donor co-doping.",
+    "source": "Nature Communications",
+    "year": 2024,
+    "license": "CC BY 4.0 (Source Data)",
+    "authors": "Chao Zhou, Liyang Ma, Yanpeng Feng, Chang-Yang Kuo, Yu-Chieh Ku, Cheng-En Liu, Xianlong Cheng, Jingxuan Li, Yangyang Si, Haoliang Huang, Yan Huang, Hongjian Zhao, Chun-Fu Chang, Sujit Das, Shi Liu, Zuhuang Chen"
+  },
+  {
+    "doi": "10.1038/s41467-025-56443-3",
+    "url": "https://doi.org/10.1038/s41467-025-56443-3",
+    "title": "Machine learning assisted composition design of high-entropy Pb-free relaxors with giant energy-storage.",
+    "source": "Nature Communications",
+    "year": 2025,
+    "license": "CC BY 4.0 (Source Data)",
+    "authors": "Xingcheng Wang, Ji Zhang, Xingshuai Ma, Huajie Luo, Laijun Liu, Hui Liu, Jun Chen"
+  },
+  {
+    "doi": "10.1016/j.arabjc.2018.06.012",
+    "url": "https://doi.org/10.1016/j.arabjc.2018.06.012",
+    "title": "True-remanent, resistive-leakage and mechanical studies of flux grown 0.64PMN-0.36PT single crystals",
+    "source": "Arabian Journal of Chemistry",
+    "year": 2020,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Abhilash J. Joseph, Nidhi Sinha, Sahil Goel, Abid Hussain, Binay Kumar"
+  },
+  {
+    "doi": "10.1007/s00339-019-2952-7",
+    "url": "https://doi.org/10.1007/s00339-019-2952-7",
+    "title": "Investigations on the electrical properties, domain structure, and local piezoelectric response in 0.3Pb(In1/2Nb1/2)–0.4Pb(Mg1/3Nb2/3)–0.3PbTiO3 single crystal",
+    "source": "Applied Physics A",
+    "year": 2019,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Yuchun Wang, Qingxiu Xie, Yang Wu, Xiangyong Zhao, Yanxue Tang, Zhihua Duan, Wangzhou Shi, Haosu Luo, Feifei Wang, Tao Wang"
+  },
+  {
+    "doi": "10.1016/j.jeurceramsoc.2019.03.050",
+    "url": "https://doi.org/10.1016/j.jeurceramsoc.2019.03.050",
+    "title": "Electromechanical properties of flash sintered BNT-based piezoelectric ceramic",
+    "source": "Journal of the European Ceramic Society",
+    "year": 2019,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Elaheh Taghaddos, Harry Charalambous, Thomas Tsakalakos, Ahmed Safari"
+  },
+  {
+    "doi": "10.1007/s10854-019-01637-x",
+    "url": "https://doi.org/10.1007/s10854-019-01637-x",
+    "title": "New quaternary BNT–BT–PMN–PT ceramic: ferro-/piezo-/pyroelectric characterizations",
+    "source": "Journal of Materials Science: Materials in Electronics",
+    "year": 2019,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Abhilash J. Joseph, Nidhi Sinha, Sahil Goel, Abid Hussain, Harsh Yadav, Binay Kumar"
+  },
+  {
+    "doi": "10.1016/j.jallcom.2019.03.144",
+    "url": "https://doi.org/10.1016/j.jallcom.2019.03.144",
+    "title": "Y3+ doped 0.64PMN-0.36PT ceramic for energy scavenging applications: Excellent piezo-/ferro-response with the investigations of true-remanent polarization and resistive leakage",
+    "source": "Journal of Alloys and Compounds",
+    "year": 2019,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Abid Hussain, Nidhi Sinha, Sahil Goel, Abhilash J. Joseph, Binay Kumar"
+  },
+  {
+    "doi": "10.1007/s10854-018-0088-8",
+    "url": "https://doi.org/10.1007/s10854-018-0088-8",
+    "title": "Ferroelectric Sb-doped PMN-PT crystal: high electromechanical response with true-remanent polarization and resistive leakage analyses",
+    "source": "Journal of Materials Science: Materials in Electronics",
+    "year": 2018,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Abid Hussain, Nidhi Sinha, Abhilash J. Joseph, Sahil Goel, Binay Kumar"
+  },
+  {
+    "doi": "10.1016/j.ceramint.2018.07.089",
+    "url": "https://doi.org/10.1016/j.ceramint.2018.07.089",
+    "title": "0.37BF-0.31PMN-0.32PT: A superior piezo-/pyro-/ferro-electric ternary ceramic at MPB",
+    "source": "Ceramics International",
+    "year": 2018,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Abhilash J. Joseph, Nidhi Sinha, Sahil Goel, Abid Hussain, Binay Kumar"
+  },
+  {
+    "doi": "10.1016/j.scriptamat.2018.02.020",
+    "url": "https://doi.org/10.1016/j.scriptamat.2018.02.020",
+    "title": "Origin of enhanced piezoelectric properties and room temperature multiferroism in MnO2 added 0.90(Li0.12Na0.88NbO3)-0.10BaTiO3 ceramic",
+    "source": "Scripta Materialia",
+    "year": 2018,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Supratim Mitra, T. Karthik, Jayant Kolte, Ramesh Ade, N. Venkataramani, Ajit R. Kulkarni"
+  },
+  {
+    "doi": "10.1007/s10854-018-8620-4",
+    "url": "https://doi.org/10.1007/s10854-018-8620-4",
+    "title": "Giant piezoelectric behavior in relaxor ferroelectric environment friendly Na0.52K0.44Li0.04Nb0.84Ta0.10Sb0.06O3 ceramics for high temperature applications",
+    "source": "Journal of Materials Science: Materials in Electronics",
+    "year": 2018,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Abid Hussain, Nidhi Sinha, Komal Dhankhar, Abhilash J. Joseph, Binay Kumar"
+  },
+  {
+    "doi": "10.1016/j.ceramint.2017.11.210",
+    "url": "https://doi.org/10.1016/j.ceramint.2017.11.210",
+    "title": "Sol-gel processing and nanoscale characterization of (Bi0.5Na0.5)TiO3-SrTiO3 lead-free piezoelectric thin films",
+    "source": "Ceramics International",
+    "year": 2018,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Hyun-Young Lee, Wei Sun, Jin Luo, Zhen Zhou, Jing-Feng Li"
+  },
+  {
+    "doi": "10.1021/acs.cgd.7b01023",
+    "url": "https://doi.org/10.1021/acs.cgd.7b01023",
+    "title": "In Situ Di-, Piezo-, Ferroelectric Properties and Domain Configurations of Pb(Sc1/2Nb1/2)O3–Pb(Mg1/3Nb2/3)O3–PbTiO3 Ferroelectric Crystals",
+    "source": "Crystal Growth & Design",
+    "year": 2017,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Zujian Wang, Chao He, Huimin Qiao, Dongfang Pang, Xiaoming Yang, Sangen Zhao, Xiuzhi Li, Ying Liu, Xifa Long"
+  },
+  {
+    "doi": "10.1111/jace.15073",
+    "url": "https://doi.org/10.1111/jace.15073",
+    "title": "Ferroelectric, piezoelectric and electrostrictive properties of Sn4+ -modified Ba0.7 Ca0.3 TiO3 lead-free electroceramics",
+    "source": "Journal of the American Ceramic Society",
+    "year": 2017,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Bharat G. Baraskar, Rahul C. Kambale, Ajit R. James, Manepalli L. Mahesh, Chintalapalle V. Ramana, Yessappa D. Kolekar"
+  },
+  {
+    "doi": "10.1063/1.4994939",
+    "url": "https://doi.org/10.1063/1.4994939",
+    "title": "Piezoelectric response and electrical properties of Pb(Zr1-xTix)O3 thin films: The role of imprint and composition",
+    "source": "Journal of Applied Physics",
+    "year": 2017,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "T. W. Cornelius, C. Mocuta, S. Escoubas, A. Merabet, M. Texier, E. C. Lima, E. B. Araujo, A. L. Kholkin, O. Thomas"
+  },
+  {
+    "doi": "10.1007/s10854-017-7289-4",
+    "url": "https://doi.org/10.1007/s10854-017-7289-4",
+    "title": "Improvement in dielectric, piezoelectric and ferroelectric properties of 0.64PMN–0.36PT ceramics by Sb modification",
+    "source": "Journal of Materials Science: Materials in Electronics",
+    "year": 2017,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Abid Hussain, Nidhi Sinha, Abhilash J. Joseph, Komal Dhankhar, Sahil Goel, Binay Kumar"
+  },
+  {
+    "doi": "10.1007/s10854-017-6951-1",
+    "url": "https://doi.org/10.1007/s10854-017-6951-1",
+    "title": "Effects of oxide additives on structure and properties of bismuth ferrite-based ceramics",
+    "source": "Journal of Materials Science: Materials in Electronics",
+    "year": 2017,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Ting Zheng, Yi Ding, Jiagang Wu"
+  },
+  {
+    "doi": "10.1111/ijac.12688",
+    "url": "https://doi.org/10.1111/ijac.12688",
+    "title": "Effects of BiM O3 on dielectric, ferroelectric, and piezoelectric properties of perovskite lead-free piezoelectric BaTiO3 -(Bi0.5 Na0.5 )TiO3 ceramics",
+    "source": "International Journal of Applied Ceramic Technology",
+    "year": 2017,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Nopsiri Chaiyo, Rangson Muanghlua, Wanwilai Vittayakorn, Naratip Vittayakorn"
+  },
+  {
+    "doi": "10.1038/srep41957",
+    "url": "https://doi.org/10.1038/srep41957",
+    "title": "Lead-free piezoelectrics: V3+ to V5+ ion conversion promoting the performances of V-doped Zinc Oxide",
+    "source": "Scientific Reports",
+    "year": 2017,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "M. Laurenti, M. Castellino, D. Perrone, A. Asvarov, G. Canavese, A. Chiolerio"
+  },
+  {
+    "doi": "10.1080/19475411.2017.1278834",
+    "url": "https://doi.org/10.1080/19475411.2017.1278834",
+    "title": "Evaluation of dielectric and piezoelectric behavior of unpoled and poled barium titanate polycrystals with oxygen vacancies using phase field method",
+    "source": "International Journal of Smart and Nano Materials",
+    "year": 2016,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Fumio Narita, Takuya Kobayashi, Yasuhide Shindo"
+  },
+  {
+    "doi": "10.1007/s11664-015-4290-7",
+    "url": "https://doi.org/10.1007/s11664-015-4290-7",
+    "title": "Temperature Dependent Electrical Properties of PZT Wafer",
+    "source": "Journal of Electronic Materials",
+    "year": 2016,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "T. Basu, S. Sen, A. Seal, A. Sen"
+  },
+  {
+    "doi": "10.1016/j.jallcom.2016.07.329",
+    "url": "https://doi.org/10.1016/j.jallcom.2016.07.329",
+    "title": "Eu-doped ZnO nanoparticles for dielectric, ferroelectric and piezoelectric applications",
+    "source": "Journal of Alloys and Compounds",
+    "year": 2016,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Harsh Yadav, Nidhi Sinha, Sahil Goel, Binay Kumar"
+  },
+  {
+    "doi": "10.1063/1.4936353",
+    "url": "https://doi.org/10.1063/1.4936353",
+    "title": "Deformation in lead zirconate titanate ceramics under large signal electric field loading measured by digital image correlation",
+    "source": "Review of Scientific Instruments",
+    "year": 2015,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Di Chen, Marc Kamlah"
+  },
+  {
+    "doi": "10.1080/00150193.2015.1072037",
+    "url": "https://doi.org/10.1080/00150193.2015.1072037",
+    "title": "Dielectric, Polarization and Strain Response of Enhanced Complex Ceramics: The Study through Pb(Zr0.52Ti0.48)O3-SrBi2Ta2O9",
+    "source": "Ferroelectrics",
+    "year": 2015,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Orapim Namsar, Anucha Watcharapasorn, Mark Hoffman, Julia Glaum, Sukanda Jiansirisomboon"
+  },
+  {
+    "doi": "10.1109/ispts.2015.7220092",
+    "url": "https://doi.org/10.1109/ispts.2015.7220092",
+    "title": "Ferroelectric and piezoelectric properties of Fe doped lead free BaTiO3-CaTiO3 electroceramics",
+    "source": "2015 2nd International Symposium on Physics and Technology of Sensors (ISPTS)",
+    "year": 2015,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Bhavna C. Keswani, R. C. Kambale, Y. D. Kolekar"
+  },
+  {
+    "doi": "10.1109/ispts.2015.7220071",
+    "url": "https://doi.org/10.1109/ispts.2015.7220071",
+    "title": "Ferroelectric and piezoelectric properties of (Ba0.7Ca0.3)(Ti1−xSnx)O3 lead-free ceramics",
+    "source": "2015 2nd International Symposium on Physics and Technology of Sensors (ISPTS)",
+    "year": 2015,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Bharat G. Baraskar, S. P. Kharat, S. G. Kakade, R. C. Kambale, Y. D. Kolekar, Satoshi Wada"
+  },
+  {
+    "doi": "10.1063/1.4922720",
+    "url": "https://doi.org/10.1063/1.4922720",
+    "title": "Phase field simulation on the electromechanical response of poled barium titanate polycrystals with oxygen vacancies",
+    "source": "Journal of Applied Physics",
+    "year": 2015,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Yasuhide Shindo, Fumio Narita, Takuya Kobayashi"
+  },
+  {
+    "doi": "10.1063/1.4893542",
+    "url": "https://doi.org/10.1063/1.4893542",
+    "title": "Thickness dependence of magnetoelectric response for composites of Pb(Zr0.52Ti0.48)O3 films on CoFe2O4 ceramic substrates",
+    "source": "AIP Advances",
+    "year": 2014,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Jing Wang, Xia Wu, Renci Peng, Jianjun Wang, Chaoyong Deng, Kongjun Zhu"
+  },
+  {
+    "doi": "10.1016/j.jmmm.2014.05.050",
+    "url": "https://doi.org/10.1016/j.jmmm.2014.05.050",
+    "title": "Magnetoelectric coupling effect in transition metal modified polycrystalline BiFeO3 thin films",
+    "source": "Journal of Magnetism and Magnetic Materials",
+    "year": 2014,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Venkata Sreenivas Puli, Dhiren Kumar Pradhan, Sreenivasulu Gollapudi, Indrani Coondoo, Neeraj Panwar, Shiva Adireddy, Douglas B. Chrisey, Ram S. Katiyar"
+  },
+  {
+    "doi": "10.1007/s10832-013-9884-y",
+    "url": "https://doi.org/10.1007/s10832-013-9884-y",
+    "title": "Dielectric, ferroelectric and bipolar electric field induced strain properties of MPB composition of NBT-xKNN system",
+    "source": "Journal of Electroceramics",
+    "year": 2013,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Sridevi Swain, Pawan Kumar"
+  },
+  {
+    "doi": "10.1063/1.4801881",
+    "url": "https://doi.org/10.1063/1.4801881",
+    "title": "Enhanced dielectric, ferroelectric, and electrostrictive properties of Pb(Mg1/3Nb2/3)0.9Ti0.1O3 ceramics by ZnO modification",
+    "source": "Journal of Applied Physics",
+    "year": 2013,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Methee Promsawat, Anucha Watcharapasorn, Hamel N. Tailor, Sukanda Jiansirisomboon, Zuo-Guang Ye"
+  },
+  {
+    "doi": "10.1016/j.ceramint.2012.10.048",
+    "url": "https://doi.org/10.1016/j.ceramint.2012.10.048",
+    "title": "The effects of aliovalent cations doping on electric-field-induced strain and microstructures of (Bi0.5Na0.5)0.94Ba0.06TiO3 lead-free piezoceramics",
+    "source": "Ceramics International",
+    "year": 2013,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Pin-Yi Chen, Chen-Chia Chou, Cheng Nan Chen, Cheng-Sao Chen, Haydn Chen"
+  },
+  {
+    "doi": "10.1016/j.ceramint.2012.10.046",
+    "url": "https://doi.org/10.1016/j.ceramint.2012.10.046",
+    "title": "Lead-free Bi1/2(Na0.82K0.18)1/2TiO3 relaxor ferroelectrics with temperature insensitive electrostrictive coefficient",
+    "source": "Ceramics International",
+    "year": 2013,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Vu Diem Ngoc Tran, Thi Hinh Dinh, Hyoung-Su Han, Wook Jo, Jae-Shin Lee"
+  },
+  {
+    "doi": "10.1111/jace.12147",
+    "url": "https://doi.org/10.1111/jace.12147",
+    "title": "Preparation and Electric Properties of Bi0.5Na0.5TiO3-Bi(Mg0.5Ti0.5)O3Lead-Free Piezoceramics",
+    "source": "Journal of the American Ceramic Society",
+    "year": 2012,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Qi Wang, Jun Chen, Longlong Fan, Laijun Liu, Liang Fang, Xianran Xing"
+  },
+  {
+    "doi": "10.1016/j.jallcom.2012.06.071",
+    "url": "https://doi.org/10.1016/j.jallcom.2012.06.071",
+    "title": "Ferroelectric and piezoelectric properties of lead-free BaTiO3 doped Bi0.5Na0.5TiO3 thin films from metal-organic solution deposition",
+    "source": "Journal of Alloys and Compounds",
+    "year": 2012,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Susant Kumar Acharya, Sang-Kwon Lee, Jung-Hwan Hyung, Yun-Ho Yang, Bok-Hee Kim, Byung-Guk Ahn"
+  },
+  {
+    "doi": "10.1111/j.1551-2916.2011.04576.x",
+    "url": "https://doi.org/10.1111/j.1551-2916.2011.04576.x",
+    "title": "Effect of Mn Doping on Microstructure and Electrical Properties of the (Na0.85K0.15)0.5Bi0.5TiO3 Thin Films Prepared by Sol-Gel Method",
+    "source": "Journal of the American Ceramic Society",
+    "year": 2011,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Yunyi Wu, Xiaohui Wang, Caifu Zhong, Longtu Li"
+  },
+  {
+    "doi": "10.1111/j.1551-2916.2011.04665.x",
+    "url": "https://doi.org/10.1111/j.1551-2916.2011.04665.x",
+    "title": "Magneto-Electric Properties of Multiferroic Pb(Zr0.52Ti0.48)O3-NiFe2O4 Nanoceramic Composites",
+    "source": "Journal of the American Ceramic Society",
+    "year": 2011,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Qinghui Jiang, Futian Liu, Haixue Yan, Huanpo Ning, Zsuzsanna Libor, Qi Zhang, Markys Cain, Michael J. Reece"
+  },
+  {
+    "doi": "10.1143/jjap.48.09kd03",
+    "url": "https://doi.org/10.1143/jjap.48.09kd03",
+    "title": "Piezoelectric and Dielectric Properties of (Bi,Na,K,Ag)TiO3–BaTiO3Lead-Free Piezoelectric Ceramics",
+    "source": "Japanese Journal of Applied Physics",
+    "year": 2009,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Yuuki Isikawa, Yoshikazu Akiyama, Takashi Hayashi"
+  },
+  {
+    "doi": "10.1111/j.1551-2916.2008.02778.x",
+    "url": "https://doi.org/10.1111/j.1551-2916.2008.02778.x",
+    "title": "Temperature-Dependent Electrical Properties of 0.94Bi0.5Na0.5TiO3-0.06BaTiO3Ceramics",
+    "source": "Journal of the American Ceramic Society",
+    "year": 2008,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Shan-Tao Zhang, Alain B. Kounga, Emil Aulbach, Yu Deng"
+  },
+  {
+    "doi": "10.1177/0021998307086194",
+    "url": "https://doi.org/10.1177/0021998307086194",
+    "title": "Enhancement of Mechanical and Ferroelectric Properties by Adding Ag Nano-Particles to PZT Matrix",
+    "source": "Journal of Composite Materials",
+    "year": 2008,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Y.C. Song, A.K. Soh"
+  },
+  {
+    "doi": "10.1063/1.2903152",
+    "url": "https://doi.org/10.1063/1.2903152",
+    "title": "Cr-substitution-induced ferroelectric and improved piezoelectric properties of Zn1−xCrxO films",
+    "source": "Journal of Applied Physics",
+    "year": 2008,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Y. C. Yang, C. Song, X. H. Wang, F. Zeng, F. Pan"
+  },
+  {
+    "doi": "10.1007/s10853-006-6766-6",
+    "url": "https://doi.org/10.1007/s10853-006-6766-6",
+    "title": "Electromechanical coupling properties of [001], [011] and [111] poled Pb(Mg1/3Nb2/3)O3-0.32PbTiO3 single crystals",
+    "source": "Journal of Materials Science",
+    "year": 2006,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Q. Wan, C. Chen, Y. P. Shen"
+  },
+  {
+    "doi": "10.1016/j.jeurceramsoc.2004.01.016",
+    "url": "https://doi.org/10.1016/j.jeurceramsoc.2004.01.016",
+    "title": "Effects of uniaxial prestress on the ferroelectric hysteretic response of soft PZT",
+    "source": "Journal of the European Ceramic Society",
+    "year": 2005,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Dayu Zhou, Marc Kamlah, Dietrich Munz"
+  },
+  {
+    "doi": "10.1063/1.1611635",
+    "url": "https://doi.org/10.1063/1.1611635",
+    "title": "Strain behavior of thin film PbZr0.3Ti0.7O3 (30/70) examined through piezoforce microscopy",
+    "source": "Journal of Applied Physics",
+    "year": 2003,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "S. Dunn"
+  },
+  {
+    "doi": "10.1080/00150190108225965",
+    "url": "https://doi.org/10.1080/00150190108225965",
+    "title": "A self-consistent constitutive model for switching in polycrystalline barium titanate",
+    "source": "Ferroelectrics",
+    "year": 2001,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Chad M. Landis, Robert M. McMeeking"
+  },
+  {
+    "doi": "10.1103/physrevb.51.2651",
+    "url": "https://doi.org/10.1103/physrevb.51.2651",
+    "title": "Weak ferroelectricity in antiferroelectric lead zirconate",
+    "source": "Physical Review B",
+    "year": 1995,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Xunhu Dai, Jie-Fang Li, Dwight Viehland"
+  },
+  {
+    "doi": "10.1111/j.1151-2916.1994.tb07051.x",
+    "url": "https://doi.org/10.1111/j.1151-2916.1994.tb07051.x",
+    "title": "Electric‐Field‐Induced Fatigue Crack Growth in Piezoelectrics",
+    "source": "Journal of the American Ceramic Society",
+    "year": 1994,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Hengchu Cao, Anthony G. Evans"
+  },
+  {
+    "doi": "10.1021/acssuschemeng.7b03337",
+    "url": "https://doi.org/10.1021/acssuschemeng.7b03337",
+    "title": "Exalted Electric Output via Piezoelectric–Triboelectric Coupling/Sustainable Butterfly Wing Structure Type Multiunit Hybrid Nanogenerator",
+    "source": "ACS Sustainable Chemistry & Engineering",
+    "year": 2018,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Nagamalleswara Rao Alluri, Arunkumar Chandrasekhar, Sang-Jae Kim"
+  },
+  {
+    "doi": "10.1063/1.4948264",
+    "url": "https://doi.org/10.1063/1.4948264",
+    "title": "Electric field induced lattice strain in pseudocubic Bi(Mg1/2Ti1/2)O3-modified BaTiO3-BiFeO3 piezoelectric ceramics",
+    "source": "Applied Physics Letters",
+    "year": 2016,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Ichiro Fujii, Ryo Iizuka, Yuki Nakahira, Yuya Sunada, Shintaro Ueno, Kouichi Nakashima, Eisuke Magome, Chikako Moriyoshi, Yoshihiro Kuroiwa, Satoshi Wada"
+  },
+  {
+    "doi": "10.1063/1.4867881",
+    "url": "https://doi.org/10.1063/1.4867881",
+    "title": "Electric field controlled reversible magnetic anisotropy switching studied by spin rectification",
+    "source": "Applied Physics Letters",
+    "year": 2014,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Hengan Zhou, Xiaolong Fan, Fenglong Wang, Changjun Jiang, Jinwei Rao, Xiaobing Zhao, Y. S. Gui, C.-M. Hu, Desheng Xue"
+  },
+  {
+    "doi": "10.1016/j.ceramint.2012.10.164",
+    "url": "https://doi.org/10.1016/j.ceramint.2012.10.164",
+    "title": "Enhancement in the piezoelectric properties of BaTiO3–Bi(Mg1/2Ti1/2)O3–BiFeO3 system ceramics by nanodomain",
+    "source": "Ceramics International",
+    "year": 2013,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Ryuta Mitsui, Ichiro Fujii, Kouichi Nakashima, Nobuhiro Kumada, Yoshihiro Kuroiwa, Satoshi Wada"
+  },
+  {
+    "doi": "10.1016/j.jallcom.2010.05.069",
+    "url": "https://doi.org/10.1016/j.jallcom.2010.05.069",
+    "title": "Ferro-piezoelectric properties of 0.94(Na0.5Bi0.5)TiO3–0.06BaTiO3 thin film prepared by metal–organic decomposition",
+    "source": "Journal of Alloys and Compounds",
+    "year": 2010,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "D.Z. Zhang, X.J. Zheng, X. Feng, T. Zhang, J. Sun, S.H. Dai, L.J. Gong, Y.Q. Gong, L. He, Z. Zhu, J. Huang, X. Xu"
+  },
+  {
+    "doi": "10.1080/00150190802384369",
+    "url": "https://doi.org/10.1080/00150190802384369",
+    "title": "DC Electric Field Dependence of the Dielectric Constant of Pzt Thin Films Prepared by Polymeric Precursor Method",
+    "source": "Ferroelectrics",
+    "year": 2008,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "E. B. Araújo, J. A. Eiras"
+  },
+  {
+    "doi": "10.1016/s1359-6454(96)00062-6",
+    "url": "https://doi.org/10.1016/s1359-6454(96)00062-6",
+    "title": "The effect of uniaxial stress on the electro-mechanical response of 8/65/35 PLZT",
+    "source": "Acta Materialia",
+    "year": 1996,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "C.S. Lynch"
+  },
+  {
+    "doi": "10.1111/j.1551-2916.2005.00229.x",
+    "url": "https://doi.org/10.1111/j.1551-2916.2005.00229.x",
+    "title": "Processing and Piezoelectric Properties of Lead-Free (K,Na) (Nb,Ta) O3 Ceramics",
+    "source": "Journal of the American Ceramic Society",
+    "year": 2005,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Masato Matsubara, Toshiaki Yamaguchi, Wataru Sakamoto, Koichi Kikuta, Toshinobu Yogo, Shin-ichi Hirano"
+  },
+  {
+    "doi": "10.1146/annurev.matsci.28.1.563",
+    "url": "https://doi.org/10.1146/annurev.matsci.28.1.563",
+    "title": "PROCESSING AND CHARACTERIZATION OF PIEZOELECTRIC MATERIALS AND INTEGRATION INTO MICROELECTROMECHANICAL SYSTEMS",
+    "source": "Annual Review of Materials Science",
+    "year": 1998,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Dennis L. Polla, Lorraine F. Francis"
+  },
+  {
+    "doi": "10.1016/j.jallcom.2019.152128",
+    "url": "https://doi.org/10.1016/j.jallcom.2019.152128",
+    "title": "Particle-size-induced high piezoelectricity in (Ba0.88Ca0.12)(Ti0.94Sn0.06)O3 piezoceramics prepared from nanopowders",
+    "source": "Journal of Alloys and Compounds",
+    "year": 2020,
+    "license": "CC BY 4.0 (Starrydata digitization only)",
+    "authors": "Chitra, Radhapiyari Laishram, Sarita Rajput, K. Chandramani Singh"
+  },
+  {
+    "doi": "10.1007/s00339-018-2203-3",
+    "url": "https://doi.org/10.1007/s00339-018-2203-3",
+    "title": "Microstructure and physical properties of the multicomponent PZT-type ceramics doped by calcium, sodium, bismuth and cadmium",
+    "source": "NIMS Starrydata",
+    "authors": "Dariusz Bochenek, Przemysław Niemiec",
+    "year": 2018,
+    "license": "CC BY 4.0 (Starrydata digitization only)"
+  },
+  {
+    "doi": "10.2298/pac1602073c",
+    "url": "https://doi.org/10.2298/pac1602073c",
+    "title": "Processing and characterizations of BNT-KNN ceramics for actuator applications",
+    "source": "NIMS Starrydata",
+    "authors": "Mallam Chandrasekhar, Pawan Kumar",
+    "year": 2016,
+    "license": "CC BY 4.0 (Starrydata digitization only)"
+  },
+  {
+    "doi": "10.1038/s41467-023-37560-3",
+    "url": "https://doi.org/10.1038/s41467-023-37560-3",
+    "title": "Interface-engineered ferroelectricity of epitaxial Hf₀.₅Zr₀.₅O₂ thin films",
+    "source": "Nature Communications",
+    "authors": "Shu Shi, Haolong Xi, Tengfei Cao, Weinan Lin, Zhongran Liu, Jiangzhen Niu, Da Lan, Chenghang Zhou, Jing Cao, Hanxin Su, Tieyang Zhao, Ping Yang, Yao Zhu, Xiaobing Yan, Evgeny Y. Tsymbal, He Tian, Jingsheng Chen",
+    "year": 2023,
+    "license": "CC BY 4.0"
+  },
+  {
+    "doi": "10.1038/s41467-023-38590-7",
+    "url": "https://doi.org/10.1038/s41467-023-38590-7",
+    "title": "Superior ferroelectricity and nonlinear optical response in a hybrid germanium iodide hexagonal perovskite",
+    "source": "Nature Communications",
+    "authors": "Kun Ding, Haoshen Ye, Changyuan Su, Yu-An Xiong, Guowei Du, Yu-Meng You, Zhi-Xu Zhang, Shuai Dong, Yi Zhang, Da-Wei Fu",
+    "year": 2023,
+    "license": "CC BY 4.0"
+  },
+  {
+    "doi": "10.5281/zenodo.1482091",
+    "url": "https://doi.org/10.5281/zenodo.1482091",
+    "title": "Revealing Ferroelectric Switching Character Using Deep Recurrent Neural Networks",
+    "source": "Zenodo",
+    "authors": "Joshua C Agar, Brett Naul, Shishir Pandya, Stefan van der Walt, Ren Yao, Joshua Maher, Jeffery Neaton, Sergei Kalinin, Rama Vasudevan, Ye Cao, Joshua Bloom, Lane Martin",
+    "year": 2018,
+    "license": "CC BY 4.0"
+  }
+]

@@ -1,0 +1,274 @@
+{
+  "bath1625.zip": {
+    "url": "https://researchdata.bath.ac.uk/1625/5/PE%20loops.zip",
+    "sha256": "e3b3e718f401263133c20bec58aae5eabaf9f3112a87ecbc4e1ffc56ac4da136"
+  },
+  "bath1629.zip": {
+    "url": "https://researchdata.bath.ac.uk/1629/7/Hysteresis%20polarisation-field%20data.zip",
+    "sha256": "802b8fdccd1b731dd135868d78926e6da2a924896d11f771be5738d4ae6e9357"
+  },
+  "MIM_configuration.txt": {
+    "url": "https://zenodo.org/records/14809349/files/MIM_configuration.txt?download=1",
+    "sha256": "e89b56d8ada5e43f2886a0f5841e83f718196d71c060f20be657ec0cc47bef43"
+  },
+  "IDE_configuration.txt": {
+    "url": "https://zenodo.org/records/14809349/files/IDE_configuration.txt?download=1",
+    "sha256": "d14676df8a73efa36544fbd16ec52e5108a2b798ef8489b136c4b6c0cb99da2f"
+  },
+  "A231107_01_DHM_4.0V-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15119",
+    "sha256": "8f123d8736a531f1fb87f9638d9240e5f4a7be6bea3756e050a372959f601cd3"
+  },
+  "A231107_01_DHM_4.5V-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15026",
+    "sha256": "33c443e741f5c2d5237518843e286b7a8219f0bd3c2f3a406a9cf1a881ca5f29"
+  },
+  "A231107_01_DHM_5.0V-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14861",
+    "sha256": "df60b42a4c23ee499e00bca9421999886f05babaceee7f2975c9a139d5713151"
+  },
+  "A231114_03_DHM_4.5V-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14925",
+    "sha256": "bd44331050edacf10fd8f5a51595f325b1972c85c0c750c730c09d6ff2a09c40"
+  },
+  "A231114_03_DHM_5.0V-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14926",
+    "sha256": "d85ed9344fc04b26d7adcee4c17fb5867adfe6cca622d65d513eb7290c5d3ce6"
+  },
+  "A231114_03_DHM_5.5V-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15078",
+    "sha256": "20ae56b38d42cff94a74ec55853caca4523c75a72cdd49fdf408ab68160afac2"
+  },
+  "A231115_01_DHM_5.0V_100deg-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14953",
+    "sha256": "64d54dcaf2a6b9e050aacf34b504020630a0f908ea05b46d8caecad09035f076"
+  },
+  "A231115_01_DHM_5.0V_120deg-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15179",
+    "sha256": "0eff8cc4cc187a80bcbc51c9e8d045c082b7d17347a38f1bccdaac02f67c2d22"
+  },
+  "A231115_01_DHM_5.0V-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15062",
+    "sha256": "b162706c59d5686b153f34c2f331d70940281793e7109206a1b6c55d4c0f5196"
+  },
+  "A231115_01_DHM_5.0V_30deg-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14989",
+    "sha256": "597d495ff869df3d471e6759c2d73eec4a4b4f368bded3e57563e9c2a6f8657c"
+  },
+  "A231115_01_DHM_5.0V_40deg-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15158",
+    "sha256": "6227a46dbd8bade730165a2171888993f091f91ae6bab42950cd36ebb38ea734"
+  },
+  "A231115_01_DHM_5.0V_60deg-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15156",
+    "sha256": "960a6b4af959571865a8c1fcdf154196664e7ca4801bd7e92a0e98f9af13de5f"
+  },
+  "A231115_01_DHM_5.0V_80deg-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15004",
+    "sha256": "1f0a20a926cc4152e258290a3d45315b4363690f590e7666ec7deaf5e09c0681"
+  },
+  "A231115_01_DHM_5.5V-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14960",
+    "sha256": "e395ccef6d0b5655c4a2552149154a56a82e77425c9a3b83321273e89f6efca8"
+  },
+  "A231115_01_DHM_6.0V-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15140",
+    "sha256": "939f7e7835dc04e0667d765bc3c7d7d539bc167311a56c2202ddb5947e58f0a6"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement10-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15053",
+    "sha256": "9749007d8004de93b57d634e5a450eb4d4a9e8367b7808e6d2a1b7fa483f01c6"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement11-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15033",
+    "sha256": "04a7f96f8e917db18b8e49edb0ff24879eb72b071f08735b7508506fb02c4723"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement12-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15012",
+    "sha256": "387fe826bb0d7648e777330ff2fe7abd1a84ea348a58b27196038c019cb46f6a"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement13-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15015",
+    "sha256": "ae097403d41314563410e3bc3da764a26342bc352105734900cc7c226d4e3744"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement14-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14986",
+    "sha256": "6ca492bc1bf291deb96ba2a5318f65daf30212748186d5fd17fe1cf6d93388fe"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement15-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14979",
+    "sha256": "21c71d16bcfb8b80ba59a9c50ceb74842126c0059c190dbf22b6834beda5ec15"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement16-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15028",
+    "sha256": "6062aba917c2a63fcef98f6650294dc9415d2f3cc498f96dfea0e8ba9273087f"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement17-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14919",
+    "sha256": "1a1a7c707cce28e63eda1d79f152d9d815edb1acdeb5a4f3df5d9d5223aef98f"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement18-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15038",
+    "sha256": "1d5afabc91b875015c9f9c1ebab89718b1588691bf18b266b2ede7f3254f8a58"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement19-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15052",
+    "sha256": "070eaf316ec89ae3d47de448bc5182fa0b0d1a21ac859f47b8ed2879d2270672"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement20-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15135",
+    "sha256": "c279ac730838283e80b58e35b3dfd2214f1467a2322394a8c3c041bbf82a7eef"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement21-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14895",
+    "sha256": "fc4b91f9653b33c12f7658d05f164205c80235b2651510936581b15926a04456"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement22-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14901",
+    "sha256": "ca6869868daacebd7f161215d613b30db85146e1cb42428af2b61861ccb7d589"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement23-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15161",
+    "sha256": "63af0c5abc5196ac49d2eeed1376973708b412fe077f2705cab5733a924a4386"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement24-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14938",
+    "sha256": "40e4bed2adf14ba88f5c55bd5311b38b5c5b22bbf26eac78f10938a6843d3423"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement25-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15223",
+    "sha256": "81014603794d32fd2ba4f0b370af066abe94bdb2f3a9246f067aa1d029a9923a"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement26-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15152",
+    "sha256": "3d97cd039f7d02eb4155d1b737aa2a3144553e6915e8b82b8beeb5b11311b8c5"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement27-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14964",
+    "sha256": "516ba39224defba325ccaa1dab182649b1ee47fac2aaf09477a376a501b7a453"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement28-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14942",
+    "sha256": "7a3e6e478231ec84bfb2d2fe1b652ac549e6d5b0fded13d72547c224544ae730"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement29-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15009",
+    "sha256": "ac678e84855ee05bc6d6459e18d9427913c02b69186ba963eb3493197391136b"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement3-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14999",
+    "sha256": "47cdeeb42a467eac90cf776732984377eb429c2d4e3e544690ae847bc240bfd1"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement4-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15048",
+    "sha256": "acd3779ec01d401be3b73f90c7c177fb9fa305ebfd2eed706799defc68a27b50"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement5-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15093",
+    "sha256": "9528d1251390d3ace6d0be5bf2cadc78dd1bd2e6f33027c12531c72aae2077a7"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement6-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15019",
+    "sha256": "3c031bdc2395a9b4f6e2cfee8e9155e1f07fd57b56a4db72d9b1d1906f56f048"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement7-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14983",
+    "sha256": "b5650ed0afb68a5a1204f18ec42f99c595c7fb94ce1f6624fdd2b79a38c2be5a"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement8-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15256",
+    "sha256": "a408e2d07042c217f6b6b0e6ccfe88726a8aa0ea49974b02e253531fff2ba70c"
+  },
+  "A231115_01_Endurance_DHM_6V_Measurement9-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15090",
+    "sha256": "263a45281c8c02e35526ccef0c27fadc985da0e7ba4e469870bf2e3f91a72a2f"
+  },
+  "A231115_03_DHM_5.5V-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14870",
+    "sha256": "013b7ffab20104645cc099aa28c75e1decf6b694dd513cb9df52a041c66f347d"
+  },
+  "A231115_03_DHM_6.0V-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14945",
+    "sha256": "1608f2cba94ab8d84fdb2be35f06d9c7ecb8500eecd85c2058d3e6c5e9aee6e1"
+  },
+  "A231115_03_DHM_6.5V-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15002",
+    "sha256": "0dc3bbe917156b92cecfd904a89e88bdeb6b68118ae02cf559b02d2ba499df0f"
+  },
+  "A231115_03_DHM_7.0V-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15263",
+    "sha256": "81613e4dfa8096d8410d4b967230109ab1b66d057e92547d19ebb64c6482a0fe"
+  },
+  "A231115_03_Endurance_DHM_5.5V_Measurement10-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14874",
+    "sha256": "e56ae282911a8104acf42877f157f070a5d3259f3b9eb2742fabed220ed95111"
+  },
+  "A231115_03_Endurance_DHM_5.5V_Measurement11-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15265",
+    "sha256": "61fc2083cf06b9ce1370a9815d59c891d86ca0b19a1afed52217ccec52feae15"
+  },
+  "A231115_03_Endurance_DHM_5.5V_Measurement12-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14877",
+    "sha256": "d146487f7e8ffdf03f09747eaf7b0e6f2fe008733c8b4b14f7786a8257175b8b"
+  },
+  "A231115_03_Endurance_DHM_5.5V_Measurement14-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15221",
+    "sha256": "17f0fd64180d60de2384bd5f8587aac3a98a114bdb2ad4f73fcd8977dadd90fb"
+  },
+  "A231115_03_Endurance_DHM_5.5V_Measurement15-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14982",
+    "sha256": "5387f479dc17ccaec7f24134c5c69e0d0ec1c6ca6992cce91d9ba61d66a2d513"
+  },
+  "A231115_03_Endurance_DHM_5.5V_Measurement16-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14886",
+    "sha256": "2c1c54d58e558ac57a9eac6e39be9dc65c27a55d7faeb43f12433a47694ab0ee"
+  },
+  "A231115_03_Endurance_DHM_5.5V_Measurement17-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14890",
+    "sha256": "9606dbfce6016e6dc20d6855994a56598e04ec4f4f09611701e61c89c00fc91a"
+  },
+  "A231115_03_Endurance_DHM_5.5V_Measurement18-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15088",
+    "sha256": "906742f40ebf8c1735a532e49ca3096f227912f797a71883433b77ad34883b2c"
+  },
+  "A231115_03_Endurance_DHM_5.5V_Measurement19-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14956",
+    "sha256": "d5537d71209d7434e14e446e5274368b25c23dbeefbf5acbe0607aa3b2883cda"
+  },
+  "A231115_03_Endurance_DHM_5.5V_Measurement20-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14932",
+    "sha256": "18f4331fd6d1f7a70a6e500c080697f14a8927ac261fb3b676eda23145e278a4"
+  },
+  "A231115_03_Endurance_DHM_5.5V_Measurement21-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15287",
+    "sha256": "e0879870d7e9771e068f32a33311b33148c65e4b24a35b3040b6dc733707f271"
+  },
+  "A231115_03_Endurance_DHM_5.5V_Measurement3-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14993",
+    "sha256": "5197e310200213a4dbf92cf2b2ffe633c126f56c529ed110d9c18af60698a467"
+  },
+  "A231115_03_Endurance_DHM_5.5V_Measurement4-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/14984",
+    "sha256": "c0f10f78bde3c5f249364f2f0b1b491a5e0918c0e22f94fd8f98abf2ec278a05"
+  },
+  "A231115_03_Endurance_DHM_5.5V_Measurement5-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15073",
+    "sha256": "2ca08a38207cc5c40b6a379bbd4d544d2d6feb8974b3d2d945e0132183013588"
+  },
+  "A231115_03_Endurance_DHM_5.5V_Measurement6-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15020",
+    "sha256": "bd0dd985acb14121b90f74c17af0c710be228c922697488953d34010897dbb72"
+  },
+  "A231115_03_Endurance_DHM_5.5V_Measurement7-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15257",
+    "sha256": "aa421281d7ff03d1e327f4eecba4e72e39a69314e70d1d9329cdae1368241b47"
+  },
+  "A231115_03_Endurance_DHM_5.5V_Measurement8-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15163",
+    "sha256": "b228723d8bd3f32f4745d29250868ebefca0e132129a83349dbfa6fc9efa4d99"
+  },
+  "A231115_03_Endurance_DHM_5.5V_Measurement9-1.dat": {
+    "url": "https://datarepositorium.uminho.pt/api/access/datafile/15242",
+    "sha256": "15bceb75f5997cc50f58a7a22ae77ea716a9585becd9b964ddd64f3c736ff98e"
+  }
+}

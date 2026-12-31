@@ -11,7 +11,7 @@ function guide() {
  <p>Choose an experimental channel or import an unannotated image. For quantitative lengths enter the horizontal scan width. Square pixels are assumed. For a calibrated phase map, select Phase and specify its grayscale endpoints or import a matrix in degrees. Add a registered amplitude channel if available. Avoid color bars, labels and pseudocolored screenshots.</p>
  <p>Physics-based analysis uses circular phase and amplitude. Inspect the confidence map before interpreting weak signals. Classical methods segment grayscale contrast. AI-powered models were trained on synthetic data and require experimental validation. U-Net estimates bright regions and Ensemble ResHedNet locates candidate boundaries. Choose Methods to inspect each calculation. Boundaries measure horizontal and vertical pixel interfaces. Diameter is the diameter of a disk of equal area. These are contrast statistics. PFM contrast alone cannot establish ferroelectricity.</p>
  <p>Select Local spectroscopy to explore the 60 × 60 PZT grid. Click the map or use arrow keys, then move the bias slider. Static maps were recorded separately.</p>
- <h3>Experimental Database</h3><p>Select a record to see the paper, license, measurement conditions and processing notes. A series can include several measurements on related specimens. The record count does not count independent samples.</p>
+ <h3>Experimental Database</h3><p>Measurements include full-resolution sweeps and processed map channels. The digitized archive keeps unverified source axes separate. Browse the study index for external datasets and licensing. Select a record to see the paper, license, measurement conditions and processing notes. A series can include several measurements on related specimens. The record count does not count independent samples.</p>
  <h3>Local data</h3><p>Imported files and calculations stay in memory in this tab. Reload to clear them. Export your results before closing the page.</p>
  <div class="inline">${ext(baseUrl + '/blob/main/METHODS.md', 'Analysis methods')}<a href="#sources">Data sources and credits</a></div></div>`,
   );
@@ -38,10 +38,10 @@ function render() {
 async function boot() {
   $$('[data-icon]').forEach((el) => (el.outerHTML = icon(el.dataset.icon, 21)));
   $('#guide').onclick = guide;
-  const [a, b, c, d, e] = await Promise.all(
-    ['loops.json', 'pfm/index.json?v=0.2.0', 'current.json', 'spectra.json', 'voltage.json'].map((s) =>
-      getData(s),
-    ),
+  const [a, b, c, d, e, extension, refs] = await Promise.all(
+    ['loops.json', 'pfm/index.json?v=0.2.0', 'current.json', 'spectra.json', 'voltage.json']
+      .map((s) => getData(s))
+      .concat(compressedJSON('index.bin'), getData('v3/sources.json')),
   );
   loops = a;
   scans = b;
@@ -76,20 +76,46 @@ async function boot() {
   }
   images = b.images.map((r) => mapRecord(r, 'maps'));
   beps = mapRecord(b.spectra, 'grid');
+  const additions = (kind) => extension.filter((r) => r.kind === kind);
+  loops.push(...additions('loops'));
+  images.push(...additions('maps'));
+  currents.push(...additions('ie'));
+  localSpectra.push(...additions('spec'));
+  e.push(...additions('pv'));
+  const highlights = [];
+  for (const kind of ['loops', 'maps', 'pv', 'spec', 'ie', 'pr', 'relative', 'pund']) {
+    const seen = new Set();
+    for (const r of additions(kind)) {
+      if (seen.has(r.doi)) continue;
+      seen.add(r.doi);
+      highlights.push(r);
+    }
+  }
   allRecords = [
-    ...loops.slice(0, 4),
-    images[0],
-    beps,
-    d[0],
-    c[0],
-    e[0],
-    loops.find((r) => r.id === 'dma-303k'),
-    ...loops,
-    ...images,
-    ...d,
-    ...c,
-    ...e,
-  ].filter((r, i, arr) => r && arr.indexOf(r) === i);
+    ...new Set(
+      [
+        loops[0],
+        additions('maps').find((r) => r.channel === 'phase'),
+        loops.find((r) => r.id === 'nc-relaxor-uni-95'),
+        d[0],
+        additions('pv')[0],
+        additions('spec').find((r) => r.gridIndex),
+        loops.find((r) => r.id === 'mgo-ln-a1'),
+        images[0],
+        c[0],
+        beps,
+        ...highlights,
+        ...loops,
+        ...images,
+        ...d,
+        ...c,
+        ...e,
+        ...extension.filter((r) => r.kind !== 'archive'),
+      ].filter(Boolean),
+    ),
+  ];
+  registerStudies(extension, refs);
+  buildStudies();
   window.onhashchange = () => {
     if (dialog.open) dialog.close();
     render();

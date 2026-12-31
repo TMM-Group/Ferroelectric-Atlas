@@ -2553,3 +2553,171 @@ th small {
     font-size: 1.13rem;
   }
 }
+
+.dbtabs,
+.dbtabs a,
+.vector-nav,
+.studyrow,
+.expanded-sources .inline {
+  display: flex;
+  align-items: center;
+}
+.dbtabs {
+  border-bottom: 1px solid var(--line);
+  padding: 0 20px;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.dbtabs a {
+  color: var(--muted);
+  font-weight: 600;
+  gap: 8px;
+  padding: 17px 0 14px;
+  border-bottom: 3px solid transparent;
+  text-decoration: none;
+}
+.dbtabs a[aria-current],
+.dbtabs a:hover {
+  color: var(--blue);
+  border-color: currentColor;
+}
+.dbtabs span {
+  background: var(--soft);
+  border-radius: 5px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  padding: 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+.dbnote {
+  padding: 16px 20px 0;
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 0.93rem;
+}
+.vector-nav,
+.expanded-sources .inline {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.vector-nav .select {
+  width: 150px;
+}
+.studyrow {
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--line);
+  padding: 17px 22px;
+  font-size: 0.93rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.studyrow > div:last-child {
+  flex-shrink: 0;
+}
+.studyrow strong a {
+  color: var(--ink);
+}
+.studyrow strong a:hover {
+  color: var(--blue);
+}
+.studyrow small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+}
+.expanded-sources p {
+  margin-top: 6px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.expanded-sources h3:last-child {
+  margin-top: 24px;
+}
+.compare-search {
+  margin: 12px 0 4px;
+  width: 100%;
+}
+.dbtable td {
+  overflow-wrap: anywhere;
+}
+.dbtable td:nth-child(2) {
+  width: 28%;
+}
+.dbtable td:nth-child(4) {
+  width: 25%;
+}
+.dbtable td:nth-child(5) {
+  width: 21%;
+}
+.dbtable .tag {
+  white-space: normal;
+}
+.filters.studyfilters .select {
+  max-width: 240px;
+}
+@media (max-width: 760px) {
+  .dbtabs {
+    display: grid;
+    grid-template-columns: 1fr 1.18fr 0.8fr;
+    gap: 6px;
+    padding: 0 8px;
+  }
+  .dbtabs a {
+    padding: 12px 0 9px;
+    flex-direction: column;
+    font-size: clamp(10px, 2.8vw, 14px);
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .dbtabs span {
+    font-size: 0.74rem;
+  }
+  .dbnote {
+    padding: 12px 12px 0;
+    font-size: 0.83rem;
+  }
+  .studyrow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    font-size: 0.86rem;
+  }
+  .filters.studyfilters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .filters.studyfilters .search {
+    min-width: 100%;
+  }
+  .filters.studyfilters .select {
+    flex: 1;
+    min-width: 106px;
+  }
+  .filters.studyfilters .link {
+    padding: 0;
+  }
+  #studyCSV {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  .dbtable td:nth-child(2) {
+    width: auto;
+  }
+  .vector-nav .select {
+    width: 100%;
+  }
+}
+
+.picklist label[hidden] {
+  display: none;
+}
+.record .inside {
+  overflow-wrap: anywhere;
+}
+.record .inside .fullscan {
+  max-height: 44vh;
+}

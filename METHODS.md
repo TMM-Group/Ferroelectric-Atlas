@@ -16,7 +16,7 @@ conversion, before it can be used as a P–E trace.
 - **Peak magnitude** is the greatest absolute polarization observed. Saturation requires independent verification.
 - **Remanent polarization** is obtained at zero field. **Coercive field** is obtained at zero polarization. The two intercepts of each pair retain their signs. The plus label denotes the higher intercept and the minus label the lower one, even for a strongly shifted loop. The displayed imprint is the signed horizontal offset (Ec⁺ + Ec⁻)/2.
 - Intercepts use piecewise linear interpolation. On a closed bipolar cycle, the algorithm checks each branch between the two field extrema separately. Missing or multiple crossings, including extended zero plateaus, suppress the affected pair. On an open bipolar trace only a pair of measured sign changes can supply intercepts.
-- A cycle is treated as closed when both endpoint gaps are at most 2% of the corresponding full axis span. A straight segment joins accepted endpoints. Gaps above 0.1% of the span trigger a warning. Larger gaps than the 2% limit disable all energy calculations. The check tolerates small field noise within each sweep. A reversal above 2% or total backtracking above 15% of the field span invalidates the sweep.
+- A cycle is treated as closed when both endpoint gaps are at most 2% of the corresponding full axis span. A straight segment joins accepted endpoints. Gaps above 0.1% of the span trigger a warning. Larger gaps disable energy calculations for ordinary cycles and imports. The check tolerates small field noise within each sweep. A reversal above 2% or total backtracking above 15% of the field span invalidates the sweep.
 - **Apparent loop loss** is the absolute value of the closed integral ∮ E dP using trapezoids. One (kV/cm) × (µC/cm²) equals 0.001 J/cm³. A negative signed integral prompts a direction and polarity check. Leakage, offsets, dielectric currents and incomplete switching can affect the result.
 - **Recoverable density** and **efficiency** are only estimated for consistent unipolar scans starting and returning near zero field. A tolerance of 0.2% of the field span accommodates zero-field noise. The outward sweep gives Win = ∫ E dP. The return sweep gives Wrec = −∫ E dP. Efficiency is 100 × Wrec / Win. Each branch must include a sample at an intermediate field. A nonpositive input, negative recovery, recovery above input or a peak polarization mismatch exceeding 2% of the polarization span suppresses both figures. A bipolar cycle's full loss cannot be substituted for a unipolar charging loss.
 
@@ -24,6 +24,16 @@ These tolerances are implementation choices. A closed loop alone cannot establis
 switchable ferroelectric polarization. Use supporting current measurements, PUND
 or other controls as appropriate. See [Electrical Energy Storage From First
 Principles](https://doi.org/10.3389/femat.2022.869803) for energy conventions.
+
+### Curated unipolar measurements
+
+The 18 explicitly identified charge–discharge traces from [Wang et al., Fig. 3a](https://doi.org/10.1038/s41467-025-56443-3) and 50 unipolar sweeps from [Ge](https://doi.org/10.17632/hrvd6h32gw.1) use a separate protocol. The measured polarization can remain above its starting value when the field returns to zero. The analyzer splits at the maximum field magnitude, integrates only the acquired branches, and reports the loss as Win − Wrec. It never joins the final sample to the first. This protocol leaves remanence, coercivity and imprint blank. It requires an explicit `curatedUnipolar: true` flag. Ordinary imports retain the closure rule above.
+
+Both endpoints must be within 2% of the field span from zero. The field must stay on one side of zero within the 0.2% noise tolerance. Each branch needs an interior sample more than 2% of the span from both extrema. The 2% individual reversal limit still applies. The cumulative allowance is 25% of the field span per branch to accommodate many small reversals in the densely sampled, low-field series. The lowest drive has approximately 23.4% cumulative backtracking on discharge. All input, recovery and polarization peak checks still apply.
+
+The regression test compares all 18 Wang et al. sweeps with the authors’ Fig. 3b results. It allows 0.002 J/cm³ for recoverable density and 0.02 percentage points for efficiency. The workbook reverses the headings of columns C and D. The plot and the ratio of columns B and D identify C as the percentage efficiency.
+
+The Ge series retains the original centering filter. Two sweeps, `ge-nbst-x06-t180` and `ge-nbst-x08-e108`, fail the polarization peak criterion and their storage results stay blank. The 25 explicitly identified KNN minor loops also omit remanence, coercivity and imprint. A crossing on a limited excursion is insufficient to infer the saturation loop.
 
 ## Image analysis
 

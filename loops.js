@@ -52,9 +52,28 @@ function drawLoop() {
     title: `${labelOf(chosen)} · P–E loop`,
   });
 }
-function renderLoop(id) {
+let drawRequest = 0;
+async function renderLoop(id) {
+  const version = ++drawRequest;
   chosen = loopOptions().find((r) => r.id === id) || chosen || loops[0];
   overlays = overlays.filter((r) => r !== chosen);
+  if ([chosen, ...overlays].some((r) => !r.points)) {
+    view.innerHTML = '<section class="panel errorpage" role="status">Loading measurement…</section>';
+    try {
+      await Promise.all([chosen, ...overlays].map(hydrate));
+    } catch (e) {
+      if (version !== drawRequest || activeRoute !== 'loops') return;
+      view.innerHTML =
+        '<section class="panel errorpage">' +
+        esc(e.message) +
+        ' ' +
+        button('retryCurve', 'Retry', 'RotateCcw') +
+        '</section>';
+      $('#retryCurve').onclick = () => renderLoop(id);
+      return;
+    }
+    if (version !== drawRequest || activeRoute !== 'loops') return;
+  }
   const r = chosen,
     a = r.stats,
     compare = overlays.length,
@@ -74,7 +93,7 @@ function renderLoop(id) {
  <div id="plot" class="plot"></div><div class="plotbottom"><div class="legend">${legend}</div><label class="toggle">${compare ? 'Primary markers' : 'Show markers'}<input id="markers" type="checkbox" ${markers ? 'checked' : ''}><i></i></label></div>
  </section><section class="panel params">
  <h2>Loop parameters${ib('info', 'Calculation methods', 'Info')}</h2>
- ${a.eta == null ? `<h3>Remanent polarization</h3>${paramRows(a, 0, 2)}<h3>Coercive field</h3>${paramRows(a, 2, 4)}` : `<h3>Unipolar storage</h3>${paramRows(a, 7, 9)}`}
+ ${a.eta == null && r.quality !== 'Unipolar' ? `<h3>Remanent polarization</h3>${paramRows(a, 0, 2)}<h3>Coercive field</h3>${paramRows(a, 2, 4)}` : `<h3>Unipolar storage</h3>${paramRows(a, 7, 9)}`}
  <h3>Other parameters</h3>${paramRows(a, 4, 7)}</section></div>
  ${
    compare
@@ -160,12 +179,7 @@ function renderLoop(id) {
           ['Descending', coral],
         ];
     menu('Export measurement', [
-      [
-        'Curve data',
-        'Ordered E and P values with record IDs · CSV',
-        'FileSpreadsheet',
-        () => saveLoops(all),
-      ],
+      ['Curve data', 'Ordered E and P values with record IDs · CSV', 'FileSpreadsheet', () => saveLoops(all)],
       [
         'Loop parameters',
         'All measurements in the current plot · CSV',
@@ -201,15 +215,37 @@ function renderLoop(id) {
 }
 function saveLoops(rr) {
   csv(rr.length > 1 ? 'loop-comparison' : rr[0].id, [
-    ['Record ID', 'Electric field (kV/cm)', 'Polarization (μC/cm²)', 'DOI', 'Source'],
-    ...rr.flatMap((r) => r.points.map(([x, y]) => [r.id, x, y, r.doi, r.source])),
+    [
+      'Record ID',
+      'Electric field (kV/cm)',
+      'Polarization (μC/cm²)',
+      'DOI',
+      'Source',
+      'Citation',
+      'License',
+      'License URL',
+      'Processing',
+    ],
+    ...rr.flatMap((r) =>
+      r.points.map(([x, y]) => [
+        r.id,
+        x,
+        y,
+        r.doi,
+        r.source,
+        r.citation,
+        r.license,
+        r.licenseUrl,
+        r.description,
+      ]),
+    ),
   ]);
 }
 function compareDialog() {
   modal(
     'Compare loops',
     `<p>Overlay up to three more measurements. Axes use common units. Check the field range and measurement conditions before comparing.</p>
- <div class="spread inline">${button('morefile', 'Import data', 'Upload', 'sm')}<span id="selcount"></span></div><div class="picklist">${loopOptions()
+ <div class="spread inline">${button('morefile', 'Import data', 'Upload', 'sm')}<span id="selcount"></span></div><input id="filterCompare" class="compare-search" type="search" placeholder="Find a material or condition" aria-label="Filter comparison list"><div class="picklist">${loopOptions()
    .filter((l) => l !== chosen)
    .map(
      (l) =>
@@ -220,10 +256,16 @@ function compareDialog() {
   );
   const boxes = $$('.picklist input', dialog),
     picked = () => boxes.filter((el) => el.checked);
+  $('#filterCompare').oninput = (e) => {
+    const q = normalize(e.target.value);
+    for (const box of boxes)
+      box.closest('label').hidden = !normalize(box.closest('label').textContent).includes(q);
+  };
   const sync = () => {
-    $('#selcount').textContent = picked().length + ' / 3 selected';
-    boxes.forEach((el) => (el.disabled = !el.checked && picked().length >= 3));
-    $('#morefile').disabled = picked().length >= 3;
+    const n = picked().length;
+    $('#selcount').textContent = n + ' / 3 selected';
+    boxes.forEach((el) => (el.disabled = !el.checked && n >= 3));
+    $('#morefile').disabled = n >= 3;
   };
   boxes.forEach((el) => (el.onchange = sync));
   sync();
@@ -253,8 +295,7 @@ async function importLoop(compare, list = []) {
           return false;
         }
       });
-      if (idx < 0)
-        throw Error('No numeric pairs found. Use two or more columns with consistent delimiters.');
+      if (idx < 0) throw Error('No numeric pairs found. Use two or more columns with consistent delimiters.');
       mapping(file.name, sheets, idx, compare, list);
     },
     true,

@@ -27,7 +27,7 @@
     return values.length === 1 ? values[0] : null;
   }
 
-  function sweep(points, first, last, sign, eSpan) {
+  function sweep(points, first, last, sign, eSpan, maxBacktrack = 0.15) {
     const data = [points[first]];
     let extremum = sign * points[first][0],
       backtrack = 0,
@@ -44,10 +44,10 @@
       // 1 (kV/cm) (µC/cm²) = 0.001 J/cm³.
       area += 0.0005 * (a[0] + b[0]) * (b[1] - a[1]);
     }
-    return { data, area, valid: maxDrop <= 0.02 * eSpan && backtrack <= 0.15 * eSpan };
+    return { data, area, valid: maxDrop <= 0.02 * eSpan && backtrack <= maxBacktrack * eSpan };
   }
 
-  function analyze(points) {
+  function analyze(points, { curatedUnipolar = false } = {}) {
     if (!Array.isArray(points) || points.length < 2)
       throw new Error('Provide at least two field–polarization pairs.');
     const out = {
@@ -100,7 +100,16 @@
       gapP = Math.abs(first[1] - last[1]) / dP;
     const closed = gapE <= 0.02 && gapP <= 0.02;
     const bipolar = minE < -0.002 * dE && maxE > 0.002 * dE;
-    if (!closed) {
+    // A known charge–discharge protocol can finish with residual polarization.
+    // Start and stop at the recorded endpoints. Never integrate across their gap.
+    const measured = curatedUnipolar === true;
+    const positive = Math.abs(maxE) >= Math.abs(minE);
+    const turn = positive ? hi : lo;
+    if (measured && (bipolar || Math.max(Math.abs(first[0]), Math.abs(last[0])) > 0.02 * dE)) {
+      warn('Unipolar storage requires one field polarity and both endpoints near zero field.');
+      return out;
+    }
+    if (!closed && !measured) {
       warn('The trace is open. Select one complete cycle for energy analysis.');
       if (!bipolar) return out;
       // On an open bipolar trace, use only measured intersections, never the
@@ -126,18 +135,25 @@
       return out;
     }
 
-    const up = sweep(points, lo, hi, 1, dE),
-      down = sweep(points, hi, lo, -1, dE);
+    const end = points.length - 1;
+    const up = measured
+      ? sweep(points, positive ? 0 : turn, positive ? turn : end, 1, dE, 0.25)
+      : sweep(points, lo, hi, 1, dE);
+    const down = measured
+      ? sweep(points, positive ? turn : 0, positive ? end : turn, -1, dE, 0.25)
+      : sweep(points, hi, lo, -1, dE);
     if (!up.valid || !down.valid) {
       warn('Multiple cycles or field reversals detected. Select one monotonic sweep in each direction.');
       return out;
     }
-    if (Math.max(gapE, gapP) > 0.001) warn('A small endpoint gap was closed by a straight segment.');
-    const work = up.area + down.area;
     const energyTol = 1e-12 * 0.001 * dE * dP;
-    out.loss = Math.abs(work) <= energyTol ? 0 : Math.abs(work);
-    if (work < -energyTol)
-      warn('Negative signed loop area. Verify acquisition order and polarization polarity.');
+    if (!measured) {
+      if (Math.max(gapE, gapP) > 0.001) warn('A small endpoint gap was closed by a straight segment.');
+      const work = up.area + down.area;
+      out.loss = Math.abs(work) <= energyTol ? 0 : Math.abs(work);
+      if (work < -energyTol)
+        warn('Negative signed loop area. Verify acquisition order and polarization polarity.');
+    }
     if (bipolar) {
       // Use higher and lower signed intercepts for each axis, independent of
       // clockwise/counterclockwise storage in digitized curves.
@@ -160,18 +176,17 @@
     }
 
     // For a negative unipolar cycle the outward sweep runs toward lower E.
-    const positive = Math.abs(maxE) >= Math.abs(minE);
     const charge = positive ? up : down,
       release = positive ? down : up;
-    if (Math.min(Math.abs(minE), Math.abs(maxE)) > 0.002 * dE) {
+    if (!measured && Math.min(Math.abs(minE), Math.abs(maxE)) > 0.002 * dE) {
       warn('The sweep does not return to zero field. Storage metrics are unavailable.');
       return out;
     }
     const input = charge.area,
       recovered = -release.area;
-    const peak = positive ? points[hi][1] : points[lo][1];
-    const hasInterior = (branch) =>
-      branch.data.some(([e]) => e > minE + 0.002 * dE && e < maxE - 0.002 * dE);
+    const peak = points[turn][1];
+    const margin = (measured ? 0.02 : 0.002) * dE;
+    const hasInterior = (branch) => branch.data.some(([e]) => e > minE + margin && e < maxE - margin);
     if (!hasInterior(charge) || !hasInterior(release)) {
       warn('Each storage branch must include at least one intermediate field sample.');
       return out;
@@ -189,6 +204,10 @@
     }
     out.wrec = Math.max(0, Math.min(input, recovered));
     out.eta = 100 * (out.wrec / input);
+    if (measured) {
+      out.loss = input - out.wrec;
+      warn('Unipolar storage uses only the measured branches. Loss equals input minus recovered energy.');
+    }
     return out;
   }
 

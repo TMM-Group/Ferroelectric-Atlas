@@ -86,9 +86,10 @@ function renderSources() {
           <h2>${icon('Database', 21)}Original data</h2>
           <a class="btn sm" id="bibtex" href="references.bib" download="ferroelectric-atlas.bib">${icon('FileDown', 17)}BibTeX</a>
         </div>
-        <p>We thank the authors and data repositories for sharing their measurements. Cite the sources you use, link to ${ext('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')} and describe your changes.</p>
-        <p>These links open the source files. For the ${allRecords.length} records prepared by Atlas, export a selection from the <a href="#database">database</a>.</p>
+        <p>We thank the authors and data repositories for sharing their measurements. Cite the original sources and describe changes. Retain attribution and the license link for ${ext('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')} records. Some images carry a ${ext('https://creativecommons.org/publicdomain/zero/1.0/', 'CC0')} dedication.</p>
+        <p>Browse <a href="#database/studies">${studies.length} source DOIs</a> with access and license notes. Export <a href="#database">${allRecords.length.toLocaleString('en-US')} measurement records</a> or explore <a href="#database/archive">${collection.archive.length} digitized curves</a> with unverified polarization units.</p>
       </div>
+      <div class="source-notes expanded-sources"><h3>Expanded collections</h3><p>Includes field and voltage sweeps, PUND, switching spectroscopy and PFM channels. Select a study to see its available measurements and original files.</p><div class="inline refs"><a class="btn sm" href="#database/studies">Study index ${icon('ChevronRight', 16)}</a>${ext(baseUrl + '/tree/main/scripts/expansion', 'Processing and checksums')}</div><h3>Original collections</h3></div>
       ${dataSources().map(sourceRow).join('')}
       <div class="inline refs source-notes">${ext(baseUrl + '/tree/main/scripts/loops', 'Curve extraction')}${ext(baseUrl + '/tree/main/scripts/pfm', 'Map preparation')}</div>
     </section>

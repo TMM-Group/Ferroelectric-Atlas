@@ -32,6 +32,10 @@ const number = (x, n = 2) =>
 const baseUrl = 'https://github.com/TMM-Group/Ferroelectric-Atlas';
 const showFormula = (t) =>
   String(t || '')
+    .replace('BaTiO3', 'BaTiO₃')
+    .replace('BiFeO3', 'BiFeO₃')
+    .replace('PbI4', 'PbI₄')
+    .replace('HfO2', 'HfO₂')
     .replace('DMAGeI3', 'DMAGeI₃')
     .replace('Hf0.5Zr0.5O2', 'Hf₀.₅Zr₀.₅O₂');
 const labelOf = (r) =>

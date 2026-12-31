@@ -9,7 +9,7 @@ let scan,
   pfmRequest = 0,
   spf;
 const scansAll = () => [...ownImages, ...images, beps];
-const scanName = (r) => (r.local ? r.title : `PZT · ${r.title}`);
+const scanName = (r) => (r.local ? r.title : `${r.pack ? showFormula(r.material) : 'PZT'} · ${r.title}`);
 function pfmChooser(r) {
   return drop(
     'scan',
@@ -103,7 +103,7 @@ function mapLayout(r) {
     <div class="inline spread mapmeta"><span id="readout">${r.width} × ${r.height} px</span>
       <div class="inline maptools"><button class="link" id="quality" hidden>${icon('Layers', 16)}<span>Confidence</span></button>
       <button class="link" id="spreadView" hidden>Spread</button>
-      <button class="link" id="spectra">${icon('Activity')}Local spectroscopy</button></div>
+      <button class="link" id="spectra">${icon('Activity')}${r.pack ? 'PZT grid' : 'Local spectroscopy'}</button></div>
     </div>
   </section>
   <section class="panel params segmentation">
@@ -535,8 +535,7 @@ function imageMethods() {
 async function readMap(r) {
   if (r.gray) return r.gray;
   const im = new Image();
-  im.src = 'data/pfm/' + r.file;
-  await im.decode();
+  await populateImage(im, r);
   if (im.naturalWidth !== r.width || im.naturalHeight !== r.height)
     throw Error('The map dimensions do not match its record.');
   return getGray(im);
@@ -608,10 +607,10 @@ async function renderPFM(id, method) {
     r,
     [
       ['Material', r.material],
-      ['Source', r.local ? 'Local import' : 'Agar et al.'],
+      ['Source', r.local ? 'Local import' : r.source],
       ['Grid', r.width + ' × ' + r.height],
     ],
-    r.local ? '' : `<p>${esc(scans.notes)}</p>`,
+    r.local || r.pack ? '' : `<p>${esc(scans.notes)}</p>`,
   );
   phaseData = ampData = ampLabel = prediction = gray = pfmStats = null;
   pfmMode = 'outline';
@@ -626,6 +625,9 @@ async function renderPFM(id, method) {
       phase && !r.local
         ? images.find(
             (i) =>
+              i.channel === 'amplitude' &&
+              i.doi === r.doi &&
+              i.group === r.group &&
               i.id === r.id.replace(/phase$/, 'amplitude') &&
               i.min >= 0 &&
               i.width === r.width &&
@@ -653,10 +655,19 @@ async function renderPFM(id, method) {
               : 'Phase only';
       } else $('#pairTitle').textContent = 'Phase weighting';
     } else {
-      const alt = images.find((i) => i.id === r.id.replace(/(amplitude|topography)$/, 'phase')) || images[0];
+      const alt = images.find(
+        (i) =>
+          i.channel === 'phase' &&
+          i.doi === r.doi &&
+          i.group === r.group &&
+          i.id === r.id.replace(/(amplitude|topography)$/, 'phase'),
+      );
+      $('#pairPhase').hidden = !r.local && !alt;
       $('#pairPhase span').textContent = r.local
         ? 'Set phase calibration'
-        : 'Open ' + alt.title.toLowerCase();
+        : alt
+          ? 'Open ' + alt.title.toLowerCase()
+          : '';
       $('#pairPhase').onclick = () =>
         r.local
           ? configurePhase({

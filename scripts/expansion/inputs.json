@@ -1,0 +1,163 @@
+{
+  "17599532_fig2-Excel.xlsx": {
+    "doi": "10.5281/zenodo.17599532",
+    "sourceFile": "fig2-Excel.xlsx",
+    "url": "https://zenodo.org/api/records/17599532/files/fig2-Excel.xlsx/content",
+    "sha256": "587fc72daa178539ac9d033297268cf97bbeb828e61aa3ddcde6898bf34b0262",
+    "license": "CC BY 4.0"
+  },
+  "23868415_HysteresisPaper_RawData_Zenodo.zip": {
+    "doi": "10.5281/zenodo.23868415",
+    "sourceFile": "HysteresisPaper_RawData_Zenodo.zip",
+    "url": "https://zenodo.org/api/records/23868415/files/HysteresisPaper_RawData_Zenodo.zip/content",
+    "sha256": "51cce787f01f610dff90a3ffc8a9c6636644f217716d81bec957422ef4980989",
+    "license": "CC BY 4.0"
+  },
+  "23988739_BFO001_map2_2025-11-07.zip": {
+    "doi": "10.5281/zenodo.23988739",
+    "sourceFile": "BFO001_map2_2025-11-07.zip",
+    "url": "https://zenodo.org/api/records/23988739/files/BFO001_map2_2025-11-07.zip/content",
+    "sha256": "df3e75f6678d7aed986616bb7f3cc10b298bc641a47e40579713a08a91c78922",
+    "license": "CC BY 4.0"
+  },
+  "23988739_PZT111_map2_2025-11-06.zip": {
+    "doi": "10.5281/zenodo.23988739",
+    "sourceFile": "PZT111_map2_2025-11-06.zip",
+    "url": "https://zenodo.org/api/records/23988739/files/PZT111_map2_2025-11-06.zip/content",
+    "sha256": "86a6fcff0cd9adc1d6f0a8b7a9fbc60f3c6745db67f27941857c94717237a584",
+    "license": "CC BY 4.0"
+  },
+  "25823253_fig3E_1nm.csv": {
+    "doi": "10.5281/zenodo.25823253",
+    "sourceFile": "fig3E_1nm.csv",
+    "url": "https://zenodo.org/api/records/25823253/files/fig3E_1nm.csv/content",
+    "sha256": "618521d5431c6ff1582483cd207e299f122ea1f40df8e8e4293b382aa8c1c384",
+    "license": "CC BY 4.0"
+  },
+  "25823253_fig3E_1p6nm.csv": {
+    "doi": "10.5281/zenodo.25823253",
+    "sourceFile": "fig3E_1p6nm.csv",
+    "url": "https://zenodo.org/api/records/25823253/files/fig3E_1p6nm.csv/content",
+    "sha256": "dde93381d4056adfdd6c41c0f131716e99cd1e312858c96ba56181473887e34a",
+    "license": "CC BY 4.0"
+  },
+  "25823253_fig3F_10nm.csv": {
+    "doi": "10.5281/zenodo.25823253",
+    "sourceFile": "fig3F_10nm.csv",
+    "url": "https://zenodo.org/api/records/25823253/files/fig3F_10nm.csv/content",
+    "sha256": "eaa63fd4e45154d57bf5e7d41ccd09850b82171caa2f6b1b7a42319301d5f419",
+    "license": "CC BY 4.0"
+  },
+  "25823253_fig3F_5nm.csv": {
+    "doi": "10.5281/zenodo.25823253",
+    "sourceFile": "fig3F_5nm.csv",
+    "url": "https://zenodo.org/api/records/25823253/files/fig3F_5nm.csv/content",
+    "sha256": "0dcbf5b0325a9ee306579b8645913f66e0b863de758c4b42bddabee0ff84cb55",
+    "license": "CC BY 4.0"
+  },
+  "25823253_fig3G_1nm.csv": {
+    "doi": "10.5281/zenodo.25823253",
+    "sourceFile": "fig3G_1nm.csv",
+    "url": "https://zenodo.org/api/records/25823253/files/fig3G_1nm.csv/content",
+    "sha256": "c58d82b15ec64a0d4ea9b2f441ff2fa7592223d402d9df0de2be7de0984a8f45",
+    "license": "CC BY 4.0"
+  },
+  "25823253_fig3G_1p6nm.csv": {
+    "doi": "10.5281/zenodo.25823253",
+    "sourceFile": "fig3G_1p6nm.csv",
+    "url": "https://zenodo.org/api/records/25823253/files/fig3G_1p6nm.csv/content",
+    "sha256": "dbeb75f39c6a84ca71f690274c7215fb0197e154e88d59b5b9de9cfc1106cfde",
+    "license": "CC BY 4.0"
+  },
+  "25823253_fig3H_1.6nm.csv": {
+    "doi": "10.5281/zenodo.25823253",
+    "sourceFile": "fig3H_1.6nm.csv",
+    "url": "https://zenodo.org/api/records/25823253/files/fig3H_1.6nm.csv/content",
+    "sha256": "29e743c248863c759fbb6212c94687cdbdde7a0e675a66618b0c41430fa15c39",
+    "license": "CC BY 4.0"
+  },
+  "25823253_fig3H_S9C_1nm_pristine.csv": {
+    "doi": "10.5281/zenodo.25823253",
+    "sourceFile": "fig3H_S9C_1nm_pristine.csv",
+    "url": "https://zenodo.org/api/records/25823253/files/fig3H_S9C_1nm_pristine.csv/content",
+    "sha256": "aacf2d787a6619f2f9bb710998131cea33cc068500ff97eb3220018e0112349a",
+    "license": "CC BY 4.0"
+  },
+  "25823253_figS8B.csv": {
+    "doi": "10.5281/zenodo.25823253",
+    "sourceFile": "figS8B.csv",
+    "url": "https://zenodo.org/api/records/25823253/files/figS8B.csv/content",
+    "sha256": "c7d24e1dd9dc866c5f5497f0f2dc09f5c9ca0827a68e0a6447d6f8af889836cf",
+    "license": "CC BY 4.0"
+  },
+  "25823253_figS8C.csv": {
+    "doi": "10.5281/zenodo.25823253",
+    "sourceFile": "figS8C.csv",
+    "url": "https://zenodo.org/api/records/25823253/files/figS8C.csv/content",
+    "sha256": "98957a25c53cccaa59470b1fa93a6b2aaf1114141812cdefa5438e9bea5e2432",
+    "license": "CC BY 4.0"
+  },
+  "25823253_figS8D.csv": {
+    "doi": "10.5281/zenodo.25823253",
+    "sourceFile": "figS8D.csv",
+    "url": "https://zenodo.org/api/records/25823253/files/figS8D.csv/content",
+    "sha256": "c397af28635e0f0f25d277fc2c8d6e3de0751631e351c5dbf90680ac70ed86c7",
+    "license": "CC BY 4.0"
+  },
+  "25823253_figS8E.csv": {
+    "doi": "10.5281/zenodo.25823253",
+    "sourceFile": "figS8E.csv",
+    "url": "https://zenodo.org/api/records/25823253/files/figS8E.csv/content",
+    "sha256": "9556ba1e395510e78c33bf15c2b2a7dc0da7030e6245f4d8db94b2f769826b0c",
+    "license": "CC BY 4.0"
+  },
+  "25823253_figS9C_1e4cycles.csv": {
+    "doi": "10.5281/zenodo.25823253",
+    "sourceFile": "figS9C_1e4cycles.csv",
+    "url": "https://zenodo.org/api/records/25823253/files/figS9C_1e4cycles.csv/content",
+    "sha256": "7dd22f667e95e1ff1dcd5e354d60dcbf5e1c0430563c14f191e4fba7f90bfcd5",
+    "license": "CC BY 4.0"
+  },
+  "25823253_figS9C_1e6cycles.csv": {
+    "doi": "10.5281/zenodo.25823253",
+    "sourceFile": "figS9C_1e6cycles.csv",
+    "url": "https://zenodo.org/api/records/25823253/files/figS9C_1e6cycles.csv/content",
+    "sha256": "8c035d7d9d7a9537b8e03fca1a3bede7120fae8f0c8a5bd3da69aaab74daecd9",
+    "license": "CC BY 4.0"
+  },
+  "P-V_loops.csv": {
+    "doi": "10.5281/zenodo.23021327",
+    "sourceFile": "P-V_loops.csv",
+    "url": "https://zenodo.org/api/records/23021327/files/P-V_loops.csv/content",
+    "sha256": "db0c352b33fe1e31a7541e36e15f92062aaba6350bbc88e4f3a499c5f8bf176b",
+    "license": "CC BY 4.0"
+  },
+  "PSN.zip": {
+    "doi": "10.17632/pcc2c4d3rm.1",
+    "sourceFile": "Supplementary_Code_and_Data_PSN.zip",
+    "url": "https://data.mendeley.com/public-files/datasets/pcc2c4d3rm/files/7f6491f4-0cfd-4d05-ae46-634f7ad9dba5/file_downloaded",
+    "sha256": "6a50c72a9181c4e722871a35ffff41f4ad42262033dd6517aa53cf0f7e0fcff0",
+    "license": "CC BY 4.0"
+  },
+  "PiezoelectricMaterials_curves.csv.gz": {
+    "doi": "10.1080/27660400.2025.2506976",
+    "sourceFile": "PiezoelectricMaterials_curves.csv.gz",
+    "url": "https://github.com/starrydata/starrydata_datasets/releases/download/data-20261230/PiezoelectricMaterials_curves.csv.gz",
+    "sha256": "12a088bbf6ff5167a7905e9170172de9ef5c9e3b05f9c56ed518b442be55eeab",
+    "license": "CC BY 4.0"
+  },
+  "PiezoelectricMaterials_papers.csv.gz": {
+    "doi": "10.1080/27660400.2025.2506976",
+    "sourceFile": "PiezoelectricMaterials_papers.csv.gz",
+    "url": "https://github.com/starrydata/starrydata_datasets/releases/download/data-20261230/PiezoelectricMaterials_papers.csv.gz",
+    "sha256": "918bf2130ea7f84f04d86febbe075c670473b431982901eb0121d3964e2bf59b",
+    "license": "CC BY 4.0"
+  },
+  "spain.zip": {
+    "doi": "10.20350/digitalcsic/18372",
+    "sourceFile": "AEM_AurivFilmsECE_dataset.zip",
+    "url": "https://digital.csic.es/handle/10261/432482",
+    "sha256": "2a5d03c5f45d9621b5623358cc2c68c97d3b1f104bfa423fbb13e09901a08ec4",
+    "license": "CC BY 4.0"
+  }
+}

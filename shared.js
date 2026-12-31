@@ -16,8 +16,10 @@ const option = (id, name, choice) =>
   `<option value="${esc(id)}" ${String(id) === String(choice) ? 'selected' : ''}>${esc(name)}</option>`;
 const drop = (id, title, opts) =>
   `<span class="select"><select id="${id}" aria-label="${title}">${opts}</select>${icon('ChevronDown', 17)}</span>`;
-const heading = (title, intro, buttons) =>
-  `<div class="heading"><div><h1>${title}</h1><p>${intro}</p></div><div class="actions">${buttons}</div></div>`;
+const fileActions = (map = false) =>
+  `<div class="actions fileactions">
+    <button class="btn sm" type="button" id="${map ? 'outmap' : 'export'}" aria-label="Export" title="Export">${icon('Download')}<span>Export</span></button>
+    <button class="btn sm primary" type="button" id="${map ? 'inmap' : 'import'}" aria-label="Import ${map ? 'image' : 'data'}" title="Import ${map ? 'image' : 'data'}">${icon('Upload')}<span>Import${map ? ' image' : ' data'}</span></button></div>`;
 const ext = (url, label) =>
   `<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)} ${icon('ExternalLink', 14)}</a>`;
 const number = (x, n = 2) =>
@@ -59,7 +61,7 @@ function toast(message) {
 }
 function modal(title, content, cls = '') {
   dialog.className = cls;
-  dialog.innerHTML = `<div class="dialoghead"><h2>${esc(title)}</h2>${ib('dismiss', 'Close', 'X')}</div><div class="inside">${content}</div>`;
+  dialog.innerHTML = `<div class="dialoghead"><h2 id="dialogTitle">${esc(title)}</h2>${ib('dismiss', 'Close', 'X')}</div><div class="inside">${content}</div>`;
   $('#dismiss').onclick = () => dialog.close();
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
@@ -168,7 +170,7 @@ function showErr(e) {
 function details(r, summary, extra = '') {
   return `<section class="panel details"><div class="spread inline"><h2>${icon('Database', 21)}Measurement details</h2>${ib('expandDetails', 'Toggle measurement details', 'ChevronDown')}</div>
  <div class="meta">${summary.map(([k, v]) => `<span>${k} <strong>${esc(v)}</strong></span>`).join('')}${r.local ? '' : `<button id="record" class="link">View record ${icon('ExternalLink', 14)}</button>`}</div>
- <div id="more" hidden><p>${esc(r.description)}</p>${extra}${r.doi ? `<p>${ext(r.originalUrl || r.url, r.doi)} &nbsp; · &nbsp; ${ext(r.licenseUrl || 'https://creativecommons.org/licenses/by/4.0/', r.license)}</p>` : ''}</div></section>`;
+ <div id="more" hidden><p>${esc(r.description)}</p>${extra}${r.doi ? `<p>${ext('https://doi.org/' + r.doi, r.doi)} &nbsp; · &nbsp; ${ext(r.licenseUrl || 'https://creativecommons.org/licenses/by/4.0/', r.license)}</p>` : ''}</div></section>`;
 }
 function wireDetails(r) {
   if ($('#record')) $('#record').onclick = () => recordModal(r);

@@ -235,18 +235,46 @@ function exportPFM() {
     ],
   ]);
 }
+function imageMethods() {
+  const s = pfmStats;
+  const width = +$('#width').value;
+  const settings =
+    s && !$('#segerr').textContent
+      ? `<div class="settings" aria-label="Current segmentation settings">
+         <strong>${esc(scanName(scan))}</strong>
+         <span>${$('#auto').checked ? 'Otsu' : 'Manual'} · gray &gt; ${s.threshold}</span>
+         <span>Area ≥ ${+$('#minpix').value} px²</span>
+         <span>${width ? number((1000 * width) / scan.width, 3) + ' nm/px' : 'Pixel units'}</span>
+       </div>`
+      : '';
+  modal(
+    'Image processing methods',
+    `<div class="guide methods">
+   ${settings}
+   <h3>1. Prepare the image</h3>
+   <p>Use a single grayscale channel. Crop out captions, axes and scale bars. Each built-in map is scaled to 0–255 over its own range. RGB imports use rounded luminance (0.2126 R + 0.7152 G + 0.0722 B). False colors can distort contrast.</p>
+   <h3>2. Separate bright and dark pixels</h3>
+   <p>Otsu’s method selects the gray level that maximizes variance between the two classes. Turn off Auto to set the threshold manually. Only pixels strictly above it enter the bright class. The threshold is in gray levels, even for phase maps.</p>
+   <h3>3. Identify connected regions</h3>
+   <p>Four-connectivity joins bright pixels that share a side. Diagonal contact alone keeps regions separate. Regions smaller than the minimum area are removed. <b>Mask</b> shows the result. <b>Edges</b> highlights the bright side of each internal boundary.</p>
+   <h3>4. Measure area, size and boundaries</h3>
+   <p>Scan width divided by image width gives the pixel size, assuming square pixels. Leave width blank to work in pixels.</p>
+   <ul>
+    <li><b>Bright area</b> is the percentage of all pixels retained in the mask.</li>
+    <li><b>Mean diameter</b> averages 2√(A/π) across regions of area A. The histogram counts regions by diameter. Regions cut by the frame are included.</li>
+    <li><b>Boundary density</b> divides internal boundary length by total image area. Each side between unlike pixels counts once. This can overestimate diagonal lengths.</li>
+   </ul>
+   <h3>Interpretation</h3>
+   <p>These measurements describe contrast. They cannot establish polarization sign or identify physical domain walls by themselves. Check for phase wrapping and weak amplitude. The algorithm does not unwrap phase or mask low-amplitude pixels.</p>
+   <div class="inline refs">${ext('https://doi.org/10.1109/TSMC.1979.4310076', 'Otsu (1979)')}${ext('https://doi.org/10.1038/s41467-019-09650-8', 'PFM interpretation')}${ext(baseUrl + '/blob/main/METHODS.md', 'Full methods')}</div></div>`,
+    'methods-dialog',
+  );
+}
 async function renderPFM(id) {
   const seq = ++pfmRequest;
   scan = scansAll().find((s) => s.id === id) || scan || images[0];
   const r = scan,
     isGrid = scan === beps;
-  const hd = heading(
-    'PFM Studio',
-    isGrid
-      ? 'Select a pixel to inspect its local switching response.'
-      : 'Segment PFM contrast and measure the size and distribution of regions.',
-    button('outmap', 'Export', 'Download') + button('inmap', 'Import image', 'Upload', 'primary'),
-  );
   const summary = details(
     r,
     [
@@ -259,7 +287,6 @@ async function renderPFM(id) {
   gray = null;
   pfmStats = null;
   view.innerHTML =
-    hd +
     (isGrid
       ? spectraLayout()
       : `<div class="grid pfmgrid">
@@ -270,11 +297,11 @@ async function renderPFM(id) {
    ['mask', 'Mask'],
  ]
    .map(([k, l]) => `<button data-mode="${k}">${l}</button>`)
-   .join('')}</div></div>
+   .join('')}</div>${fileActions(true)}</div>
  <div class="mapstage"><div class="canvaswrap"><canvas id="pfmmap" aria-label="Selected PFM map"></canvas><div class="scalebar" hidden></div></div></div>
  <div id="range"></div>
  <div class="inline spread mapmeta"><span id="readout">${r.width} × ${r.height} px</span><button class="link" id="spectra">${icon('Activity')}Local spectroscopy</button></div></section>
- <section class="panel params"><h2>Segmentation ${ib('info', 'Segmentation methods', 'Info')}</h2>
+ <section class="panel params"><h2>Segmentation <button class="link" id="info" type="button" aria-haspopup="dialog">${icon('BookOpen', 17)}Methods</button></h2>
  <div class="inline spread"><label for="threshold">Threshold</label><label class="check"><input type="checkbox" id="auto" checked> Auto (Otsu)</label></div>
  <div class="inline spread slider"><input id="threshold" type="range" min="0" max="255" value="127"><output id="level"></output></div>
  <div class="formgrid"><label>Scan width (μm)<input id="width" value="${r.widthNm ? r.widthNm / 1000 : ''}" placeholder="Uncalibrated" type="number" step="any" min="0"></label><label>Min. area (px²)<input id="minpix" type="number" value="16" min="1"></label></div><div class="err" id="segerr"></div>
@@ -286,7 +313,7 @@ async function renderPFM(id) {
   $('#inmap').onclick = importPFM;
   $('#outmap').disabled = true;
   if (isGrid) return startSpectra(seq);
-  $('#info').onclick = guide;
+  $('#info').onclick = imageMethods;
   $('#spectra').onclick = () => route('pfm/' + beps.id);
   try {
     let arr = r.gray;
@@ -322,7 +349,7 @@ async function renderPFM(id) {
   }
 }
 function spectraLayout() {
-  return `<section class="panel spec"><div class="toolbar">${pfmChooser(beps)}<button class="link" id="backmap">${icon('Image')}Static maps</button></div>
+  return `<section class="panel spec"><div class="toolbar">${pfmChooser(beps)}<button class="link" id="backmap">${icon('Image')}Static maps</button>${fileActions(true)}</div>
  <div class="specgrid"><div><div class="canvaswrap specwrap"><canvas tabindex="0" id="specmap" width="60" height="60" aria-label="Select grid location by click or arrow keys"></canvas><span id="target"></span></div>
  <div id="range"><span>${number(beps.min * 1e4)}</span><i></i><span>${number(beps.max * 1e4)} × 10⁻⁴ a.u.</span></div>
  <label class="spread inline" for="frame"><span id="frameText">Bias step</span><b id="bias"></b></label><input type="range" id="frame" min="0" value="${frame}" max="95"></div>

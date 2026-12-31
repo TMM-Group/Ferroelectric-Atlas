@@ -7,7 +7,7 @@ from openpyxl import load_workbook
 
 HERE = Path(__file__).resolve().parent
 FILES = HERE / "upstream"
-BASE = "https://github.com/starrydata/starrydata_datasets/releases/download/latest/"
+BASE = "https://github.com/starrydata/starrydata_datasets/releases/download/data-20261230/"
 HZO_URL = "https://pmc-oa-opendata.s3.amazonaws.com/PMC10063548.1/41467_2023_37560_MOESM3_ESM.xlsx"
 DMA_URL = "https://pmc-oa-opendata.s3.amazonaws.com/PMC10199078.1/41467_2023_38590_MOESM3_ESM.zip"
 HZO_DOI = "10.1038/s41467-023-37560-3"

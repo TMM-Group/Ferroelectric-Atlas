@@ -19,7 +19,7 @@ const data = {
   doi:'10.5281/zenodo.1482091', sourceUrl:'https://doi.org/10.5281/zenodo.1482091',
   paperUrl:'https://doi.org/10.1038/s41467-019-12750-0',
   license:'CC BY 4.0', licenseUrl:'https://creativecommons.org/licenses/by/4.0/',
-  originalFile:ag+'/blob/'+rev+'/Raw_Data/Data.mat',sha256,
+  originalFile:ag.replace('github.com','raw.githubusercontent.com')+'/'+rev+'/Raw_Data/Data.mat',sha256,
   scaleReference:ag+'/blob/'+rev+'/codes/viz/plot.py',
   notes:'These data describe one experimental material system. The static scans and spectroscopy grid are not registered to one another.',
   images:[]

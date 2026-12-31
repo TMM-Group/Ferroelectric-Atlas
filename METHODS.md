@@ -27,7 +27,10 @@ Principles](https://doi.org/10.3389/femat.2022.869803) for energy conventions.
 
 ## Image analysis
 
-The image routine accepts a two-dimensional, 8-bit grayscale channel. Crop out
+Open **Methods** beside **Segmentation** in [PFM Studio](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm) to inspect the settings applied to the current map.
+
+The image routine uses a two-dimensional, 8-bit grayscale channel. Each built-in map is scaled linearly over its own range. Imported color pixels are converted using rounded 0.2126 R + 0.7152 G + 0.0722 B. The threshold operates on gray levels from 0 to 255 regardless of the display palette. The algorithm does not unwrap phase or exclude low-amplitude pixels.
+ Crop out
 color bars, axes, timestamps, text and scale bars. Use calibrated monochrome
 images where possible. Conversion from false color can merge or invert contrast.
 Wrapped phase and near-zero amplitude regions require special care.

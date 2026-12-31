@@ -88,11 +88,6 @@ h2,
 h3 {
   line-height: 1.22;
 }
-h1 {
-  font-size: clamp(1.9rem, 2.5vw, 2.4rem);
-  font-weight: 770;
-  letter-spacing: -0.043em;
-}
 h2 {
   font-size: 1.32rem;
   font-weight: 710;
@@ -149,7 +144,6 @@ nav,
 nav a,
 .endbar,
 .endbar > *,
-.heading,
 .actions,
 .inline,
 .btn,
@@ -176,9 +170,9 @@ footer span {
   align-items: center;
 }
 .topbar {
-  height: 73px;
+  height: 61px;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
 }
 .topbar a {
   color: var(--ink);
@@ -187,22 +181,24 @@ footer span {
 .brand {
   font-size: clamp(1.15rem, 1.88vw, 1.8rem);
   font-weight: 770;
-  gap: 12px;
+  gap: 0.21em;
   letter-spacing: -0.044em;
   white-space: nowrap;
 }
-.brand img {
-  width: 43px;
+main.wrap {
+  margin-top: clamp(12px, 2vh, 20px);
+}
+.brand span {
+  color: var(--blue);
 }
 nav {
   height: 100%;
-  gap: clamp(18px, 3vw, 46px);
-  margin-right: 3%;
+  gap: clamp(16px, 2.1vw, 34px);
 }
 nav a {
   font-size: 1rem;
   font-weight: 525;
-  gap: 10px;
+  gap: 7px;
   height: 100%;
   position: relative;
   white-space: nowrap;
@@ -225,7 +221,7 @@ nav a:hover,
   color: var(--blue);
 }
 .endbar {
-  gap: 23px;
+  gap: 18px;
 }
 .endbar > * {
   gap: 9px;
@@ -237,17 +233,6 @@ nav a:hover,
   height: 22px;
   width: 1px;
   background: #c7cfdd;
-}
-.heading {
-  margin: 31px 3px 24px;
-  justify-content: space-between;
-  gap: 18px;
-}
-.heading p {
-  color: var(--muted);
-  margin-top: 5px;
-  letter-spacing: -0.012em;
-  font-size: 1.035rem;
 }
 .actions {
   gap: 12px;
@@ -399,8 +384,8 @@ footer {
 }
 .graph .plot {
   flex: 1 1 auto;
-  height: clamp(394px, 33vw, 514px);
-  min-height: 330px;
+  height: clamp(290px, min(36vw, 100dvh - 246px), 568px);
+  min-height: 270px;
 }
 .plot > svg {
   display: block;
@@ -878,9 +863,31 @@ td small {
 .spec .select {
   max-width: 51%;
 }
-.mapbox .toolbar {
-  flex-wrap: wrap;
+.mapbox .toolbar .select,
+.selector {
+  flex: 1;
 }
+.mapbox .modes {
+  margin-left: auto;
+}
+.spec .toolbar {
+  justify-content: flex-start;
+}
+.spec .fileactions {
+  margin-left: auto;
+}
+.toolbar .actions,
+.toolbar .tools,
+.toolbar {
+  gap: 9px;
+}
+:is(.mapbox, .graph, .spec) {
+  container-type: inline-size;
+}
+.pfmgrid .params h2 {
+  justify-content: space-between;
+}
+
 .modes {
   gap: 2px;
   padding: 3px;
@@ -924,7 +931,7 @@ td small {
   cursor: crosshair;
 }
 .mapstage canvas {
-  max-height: clamp(355px, 34vw, 495px);
+  max-height: clamp(268px, min(35vw, 100dvh - 285px), 508px);
   width: auto;
   height: auto;
   object-fit: contain;
@@ -1015,7 +1022,7 @@ output {
 }
 .specgrid {
   display: grid;
-  grid-template-columns: 36% minmax(0, 1fr);
+  grid-template-columns: clamp(235px, min(36%, 100dvh - 334px), 510px) minmax(0, 1fr);
   gap: 42px;
   margin: 24px 5px 0;
 }
@@ -1078,7 +1085,7 @@ output {
   font-weight: 420;
 }
 .filters .select {
-  max-width: 21%;
+  max-width: 17%;
 }
 .filters .link {
   padding: 0 10px;
@@ -1258,13 +1265,10 @@ th small {
     flex-wrap: wrap;
   }
   .filters .search {
-    min-width: 240px;
+    min-width: 180px;
   }
   .filters .select {
-    max-width: 28%;
-  }
-  .heading p {
-    font-size: 0.97rem;
+    max-width: 18%;
   }
   .btn {
     padding: 0 14px;
@@ -1306,9 +1310,6 @@ th small {
   .brand {
     font-size: 1.34rem;
   }
-  .brand img {
-    width: 37px;
-  }
   .endbar span {
     display: block;
   }
@@ -1320,19 +1321,13 @@ th small {
     width: 100%;
     height: 44px;
     justify-content: flex-start;
-    gap: 37px;
+    gap: 19px;
   }
   nav a {
     font-size: 0.95rem;
   }
   .wrap {
     width: 93%;
-  }
-  .heading {
-    margin: 23px 0 19px;
-  }
-  .heading p {
-    max-width: 390px;
   }
   .params {
     display: grid;
@@ -1385,7 +1380,8 @@ th small {
     min-width: 100%;
   }
   .filters .select {
-    max-width: 31%;
+    flex: 1;
+    max-width: 32%;
   }
   .mapstage canvas {
     max-height: 410px;
@@ -1399,9 +1395,6 @@ th small {
     font-size: 1.17rem;
     gap: 7px;
     letter-spacing: -0.04em;
-  }
-  .brand img {
-    width: 33px;
   }
   .endbar span {
     display: none;
@@ -1437,22 +1430,6 @@ th small {
     left: 0;
     right: 0;
   }
-  .heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 15px;
-  }
-  .heading p {
-    font-size: 0.92rem;
-  }
-  .heading h1 {
-    font-size: 1.65rem;
-  }
-  .heading .actions {
-    width: 100%;
-    justify-content: flex-start;
-    gap: 9px;
-  }
   .btn {
     height: 39px;
     font-size: 0.9rem;
@@ -1471,7 +1448,8 @@ th small {
     padding: 12px 9px;
     gap: 9px;
   }
-  .graph .toolbar {
+  .graph .toolbar,
+  .mapbox .toolbar {
     flex-wrap: wrap;
   }
   .graph .plot {
@@ -1554,11 +1532,19 @@ th small {
     padding: 13px;
     gap: 8px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .filters .search {
     grid-column: 1/-1;
+    min-width: 0;
   }
+  .filters #outdb {
+    grid-column: 1/-1;
+  }
+  .filters .link {
+    justify-content: center;
+  }
+
   .filters .select {
     max-width: none;
   }
@@ -1591,7 +1577,7 @@ th small {
     font-size: 0.82rem;
   }
   .modes {
-    width: 100%;
+    flex: 1;
   }
   .modes button {
     flex: auto;
@@ -1680,9 +1666,6 @@ th small {
   .brand {
     font-size: 1.08rem;
   }
-  .heading h1 {
-    font-size: 1.53rem;
-  }
   .endbar {
     gap: 9px;
   }
@@ -1709,7 +1692,6 @@ th small {
   .measure b {
     font-size: 1.33rem;
   }
-  .heading p,
   nav a {
     font-size: 1.085rem;
   }
@@ -1734,17 +1716,427 @@ th small {
 
 /* In narrow views the full conditions and source remain in the record view. */
 @media (max-width: 640px) {
-  .dbtable { min-width: 0; table-layout: fixed; }
-  .dbtable :is(td,th):nth-child(4),
-  .dbtable :is(td,th):nth-child(5) { display: none; }
-  .dbtable :is(th,td):first-child { width: 74px; padding: 9px 5px; }
-  .dbtable :is(th,td):nth-child(3) { width: 74px; padding-inline: 4px; }
-  .dbtable :is(th,td):last-child { width: 29px; padding: 0 4px 0 0; }
-  .dbtable .iconbtn { width: 24px; }
-  .dbtable .tag { font-size: .74rem; padding: 4px 6px; }
-  .dbtable .name, .dbtable small { overflow-wrap: anywhere; }
-  .dbtable :is(th,td):nth-child(2) { padding-left: 4px; }
-  .dbtable th { font-size: .76rem; }
-  #stats .facts dt {max-width: 63%;}
-  .record .actions { flex-wrap: wrap; }
+  .dbtable {
+    min-width: 0;
+    table-layout: fixed;
+  }
+  .dbtable :is(td, th):nth-child(4),
+  .dbtable :is(td, th):nth-child(5) {
+    display: none;
+  }
+  .dbtable :is(th, td):first-child {
+    width: 74px;
+    padding: 9px 5px;
+  }
+  .dbtable :is(th, td):nth-child(3) {
+    width: 74px;
+    padding-inline: 4px;
+  }
+  .dbtable :is(th, td):last-child {
+    width: 29px;
+    padding: 0 4px 0 0;
+  }
+  .dbtable .iconbtn {
+    width: 24px;
+  }
+  .dbtable .tag {
+    font-size: 0.74rem;
+    padding: 4px 6px;
+  }
+  .dbtable .name,
+  .dbtable small {
+    overflow-wrap: anywhere;
+  }
+  .dbtable :is(th, td):nth-child(2) {
+    padding-left: 4px;
+  }
+  .dbtable th {
+    font-size: 0.76rem;
+  }
+  #stats .facts dt {
+    max-width: 63%;
+  }
+  .record .actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* Keep the chart, axes, legend and controls in one desktop viewport. */
+@media (min-width: 921px) and (max-height: 760px) {
+  .params {
+    padding-block: 16px 12px;
+  }
+  .params h2 {
+    font-size: 1.26rem;
+    margin-bottom: 13px;
+  }
+  .params h3 {
+    padding-block: 5px;
+  }
+  .measure,
+  .measure:has(+ h3),
+  .params h3 + .measure {
+    padding-block: 5px;
+    min-height: 37px;
+  }
+  .measure:has(+ h3) {
+    margin-bottom: 8px;
+  }
+  .pfmgrid .params {
+    padding-bottom: 14px;
+  }
+  .pfmgrid .slider {
+    margin: 5px 0 11px;
+  }
+  .pfmgrid .bars {
+    height: 50px;
+  }
+  .spec {
+    padding: 15px;
+  }
+  .specgrid {
+    margin-top: 15px;
+  }
+}
+@media (min-width: 921px) and (max-height: 650px) {
+  .topbar {
+    height: 52px;
+  }
+  .graph,
+  .mapbox {
+    gap: 9px;
+    padding-block: 12px;
+  }
+  .params {
+    padding-block: 11px;
+  }
+  .params h2 {
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+  }
+  .params h3 {
+    font-size: 0.92rem;
+  }
+  .measure,
+  .measure:has(+ h3),
+  .params h3 + .measure {
+    padding-block: 3px;
+    min-height: 31px;
+  }
+  .measure .symbol,
+  .measure b {
+    font-size: 1.1rem;
+  }
+  .pfmgrid .facts > div {
+    padding-block: 4px;
+  }
+  .pfmgrid .bars {
+    height: 37px;
+  }
+}
+@media (max-width: 1220px) and (min-width: 921px) {
+  .endbar span {
+    display: none;
+  }
+  .endbar {
+    gap: 13px;
+  }
+  .filters {
+    gap: 8px;
+    padding-inline: 14px;
+  }
+  .filters .select select,
+  .filters .btn,
+  .filters .link {
+    font-size: 0.85rem;
+  }
+  .filters .link {
+    padding-inline: 3px;
+  }
+}
+@media (min-width: 921px) and (max-width: 1020px), (min-width: 641px) and (max-width: 720px) {
+  nav a {
+    font-size: 0.9rem;
+    gap: 4px;
+  }
+  nav a svg {
+    width: 17px;
+  }
+  nav {
+    gap: 15px;
+  }
+}
+@media (max-width: 590px) {
+  nav a svg {
+    display: none;
+  }
+}
+@media (max-width: 495px) {
+  nav .longtab {
+    display: none;
+  }
+}
+@media (max-width: 355px) {
+  nav a {
+    font-size: 0.77rem;
+  }
+  .endbar b {
+    display: none;
+  }
+}
+@container (max-width:760px) {
+  .toolbar .btn.sm {
+    font-size: 0.88rem;
+    padding-inline: 10px;
+  }
+  .toolbar,
+  .toolbar .actions,
+  .toolbar .tools {
+    gap: 7px;
+  }
+  .toolbar .modes button {
+    padding-inline: 7px;
+  }
+  .toolbar .fileactions .btn:not(.primary) span {
+    display: none;
+  }
+  .toolbar .fileactions .btn:not(.primary) {
+    width: 39px;
+    padding: 0;
+  }
+}
+@container (max-width:650px) {
+  .toolbar .fileactions .primary span {
+    display: none;
+  }
+  .toolbar .fileactions .primary {
+    width: 39px;
+    padding: 0;
+  }
+  .toolbar .select select {
+    font-size: 0.85rem;
+  }
+}
+@container (max-width:550px) {
+  .toolbar {
+    flex-wrap: wrap;
+  }
+  .toolbar .selector,
+  .mapbox .toolbar > .select,
+  .spec .toolbar > .select {
+    max-width: 100%;
+    width: 100%;
+    flex: 0 0 100%;
+  }
+  .toolbar .modes {
+    margin-left: 0;
+    flex: 1;
+  }
+  .toolbar .modes button {
+    flex: 1;
+  }
+  .toolbar .actions .btn,
+  .toolbar .tools .iconbtn {
+    height: 36px;
+  }
+}
+@container (max-width:350px) {
+  .toolbar,
+  .toolbar .actions,
+  .toolbar .tools {
+    gap: 5px;
+  }
+  .toolbar .modes button {
+    font-size: 0.78rem;
+    padding-inline: 4px;
+  }
+  .toolbar #compare {
+    padding: 0 7px;
+    font-size: 0.79rem;
+  }
+  .toolbar #compare svg {
+    display: none;
+  }
+  .toolbar .fileactions .btn:not(.primary),
+  .toolbar .fileactions .primary {
+    width: 33px;
+  }
+}
+@container (max-width:283px) {
+  .toolbar .modes button {
+    padding-inline: 2px;
+    font-size: 0.72rem;
+  }
+}
+.methods-dialog {
+  max-width: min(94vw, 700px);
+}
+.methods ul {
+  margin: 0;
+  padding-left: 1.3em;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.methods li + li {
+  margin-top: 5px;
+}
+.methods p {
+  margin: 7px 0;
+}
+.methods b {
+  color: var(--ink);
+}
+.settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 19px;
+  background: var(--soft);
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+.settings strong {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.refs {
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 0.9rem;
+  margin-top: 17px;
+}
+.sources-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.15fr) minmax(310px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.sources-grid p {
+  font-size: 0.935rem;
+  color: var(--muted);
+  margin-top: 9px;
+  line-height: 1.53;
+}
+.sources-grid strong {
+  color: var(--ink);
+}
+.sources-grid h3 {
+  font-size: 1.07rem;
+}
+.sources-intro,
+.source-row,
+.source-aside section {
+  padding: 21px 24px;
+}
+.source-row,
+.source-notes {
+  border-top: 1px solid var(--line);
+}
+.source-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 175px;
+  gap: 24px;
+  align-items: center;
+}
+.source-row ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  font-size: 0.86rem;
+}
+.source-row li + li,
+.source-row small {
+  margin-top: 6px;
+}
+.source-row li a {
+  display: inline-block;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.source-row small {
+  display: block;
+}
+.source-files,
+.source-aside {
+  display: grid;
+  gap: 9px;
+}
+.sources-grid .btn.sm {
+  color: var(--blue);
+  font-size: 0.89rem;
+  gap: 7px;
+  padding: 0 10px;
+  height: 36px;
+  text-decoration: none;
+}
+.source-notes {
+  padding: 15px 24px;
+  margin: 0;
+}
+.source-aside {
+  gap: 18px;
+  min-width: 0;
+}
+.source-aside p {
+  overflow-wrap: anywhere;
+  margin: 12px 0;
+}
+.source-aside h3 {
+  margin-top: 21px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+#contact a {
+  display: block;
+  width: fit-content;
+  margin-top: 9px;
+  font-size: 0.94rem;
+}
+@media (max-width: 1120px) {
+  .source-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .source-files {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 920px) {
+  .sources-grid {
+    grid-template-columns: 1fr;
+  }
+  .source-aside {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: start;
+  }
+}
+@media (max-width: 640px) {
+  .source-aside {
+    grid-template-columns: 1fr;
+  }
+  .sources-grid,
+  .source-aside {
+    gap: 13px;
+  }
+  .sources-intro,
+  .source-row,
+  .source-aside section,
+  .source-notes {
+    padding: 16px;
+  }
+  .sources-grid h2 {
+    font-size: 1.1rem;
+    gap: 6px;
+  }
+  .sources-grid p {
+    font-size: 0.89rem;
+  }
+  .sources-grid .btn.sm {
+    font-size: 0.81rem;
+  }
+  .sources-grid .spread {
+    flex-wrap: wrap;
+  }
 }

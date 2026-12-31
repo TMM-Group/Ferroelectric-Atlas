@@ -67,16 +67,10 @@ function renderLoop(id) {
         )
         .join('')
     : `<span>${swatch(blue)}Ascending</span><span>${swatch(coral)}Descending</span>`;
-  view.innerHTML =
-    heading(
-      'P–E Loop Analyzer',
-      'Explore polarization hysteresis and extract switching parameters.',
-      button('export', 'Export', 'Download') + button('import', 'Import data', 'Upload', 'primary'),
-    ) +
-    `<div class="grid loopgrid"><section class="panel graph">
+  view.innerHTML = `<div class="grid loopgrid"><section class="panel graph">
  <div class="toolbar"><div class="selector">${swatch(blue)}${drop('series', 'Measurement', loopMenu(r.id))}</div>
  ${button('compare', compare ? 'Compare (' + compare + ')' : 'Compare', 'Plus', 'sm')}
- <div class="tools">${zoom > 1 ? ib('reset', 'Reset zoom', 'RotateCcw') : ''}${ib('zoom', zoom > 1 ? 'Zoom out' : 'Zoom in', zoom > 1 ? 'ZoomOut' : 'ZoomIn')}${ib('expand', 'Expand plot', 'Maximize2')}</div></div>
+ <div class="tools">${zoom > 1 ? ib('reset', 'Reset zoom', 'RotateCcw') : ''}${ib('zoom', zoom > 1 ? 'Zoom out' : 'Zoom in', zoom > 1 ? 'ZoomOut' : 'ZoomIn')}${ib('expand', 'Expand plot', 'Maximize2')}</div>${fileActions()}</div>
  <div id="plot" class="plot"></div><div class="plotbottom"><div class="legend">${legend}</div><label class="toggle">${compare ? 'Primary markers' : 'Show markers'}<input id="markers" type="checkbox" ${markers ? 'checked' : ''}><i></i></label></div>
  </section><section class="panel params">
  <h2>Loop parameters${ib('info', 'Calculation methods', 'Info')}</h2>

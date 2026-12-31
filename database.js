@@ -53,6 +53,7 @@ function recordModal(r) {
    ['Reference', ext(r.originalUrl || r.url, r.citation || r.doi)],
    ['Figure', esc(r.figure)],
    ['License', ext(r.licenseUrl, r.license)],
+   ['Original files', '<a href="#sources">Downloads and citations</a>'],
    ['Record ID', esc(r.id)],
  ])}
  ${extra.length ? `<h3>Related measurements</h3><small>Same study and material series. Measurement locations may differ.</small><div class="related">${extra.map((l) => `<button class="link" data-rec="${l.id}">${esc(l.title)} ${icon('ExternalLink', 14)}</button>`).join('')}</div>` : ''}
@@ -181,7 +182,9 @@ async function zipRecords() {
       data['pfm/' + r.file] = new Uint8Array(await getData('pfm/' + r.file, true));
     if (downloadable.length) data['pfm/index.json'] = fflate.strToU8(JSON.stringify(scans, null, 2));
     data['README.txt'] = fflate.strToU8(
-      'Ferroelectric Atlas v0.1.0\nSelected records only. Retain the credits in records.json. Data and derivatives licensed under CC BY 4.0. https://creativecommons.org/licenses/by/4.0/\nMethods and original source links: ' +
+      'Ferroelectric Atlas ' +
+        $('#version').textContent +
+        '\nSelected records only. Retain the credits in records.json. Data and derivatives licensed under CC BY 4.0. https://creativecommons.org/licenses/by/4.0/\nMethods and original source links: ' +
         baseUrl +
         '#data-and-attribution\nThe PFM manifest describes the full collection. Only the selected binary assets are included.\n',
     );
@@ -197,19 +200,13 @@ function renderDB(id) {
   const select = (key, all, opts) =>
     drop(key, all, option('', all, st[key]) + opts.map(([v, l]) => option(v, l, st[key])).join(''));
   const choices = (k) => [...new Set(allRecords.map((r) => r[k]))].map((s) => [s, showFormula(s)]);
-  view.innerHTML =
-    heading(
-      'Experimental Database',
-      'Find measurements by material, technique or publication.',
-      button('outdb', 'Export records', 'Download', 'primary'),
-    ) +
-    `<section class="panel database"><div class="filters">
+  view.innerHTML = `<section class="panel database"><div class="filters">
  <label class="search">${icon('Search')}<input type="search" id="query" aria-label="Search database" placeholder="Search material, DOI or author" value="${esc(st.q)}"></label>
  ${select('kind', 'All techniques', Object.entries(kindName))}${select('material', 'All materials', choices('material'))}${select('source', 'All sources', choices('provenance'))}
- <button class="link" id="resetdb">Reset</button></div>
+ <button class="link" id="resetdb">Reset</button>${button('outdb', 'Export records', 'Download', 'sm primary')}</div>
  <div class="inline spread resulthead"><b id="num"></b><small>Each row represents a measurement or a map.</small></div>
  <div class="scroll"><table class="dbtable"><thead><tr><th>Preview</th><th>Material &amp; series</th><th>Method</th><th>Conditions</th><th>Source</th><th></th></tr></thead><tbody id="results"></tbody></table></div>
- <div class="inline spread credits"><a href="${baseUrl}#data-and-attribution" target="_blank" rel="noopener">Sources &amp; licensing ${icon('ExternalLink', 15)}</a><div class="inline" id="pages"></div></div></section>`;
+ <div class="inline spread credits"><a href="#sources">Sources &amp; credits</a><div class="inline" id="pages"></div></div></section>`;
   $('#query').oninput = (e) => {
     st.q = e.target.value;
     st.page = 1;

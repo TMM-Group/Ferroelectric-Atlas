@@ -9,7 +9,7 @@
   "paperUrl": "https://doi.org/10.1038/s41467-019-12750-0",
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-  "originalFile": "https://github.com/jagar2/Revealing-Ferroelectric-Switching-Character-Using-Deep-Recurrent-Neural-Networks/blob/7c4a86f8b6b18a0eda53d2bcbd44ad29ef03aaf9/Raw_Data/Data.mat",
+  "originalFile": "https://raw.githubusercontent.com/jagar2/Revealing-Ferroelectric-Switching-Character-Using-Deep-Recurrent-Neural-Networks/7c4a86f8b6b18a0eda53d2bcbd44ad29ef03aaf9/Raw_Data/Data.mat",
   "sha256": "3fa59fe0b7a7881ac7d42b1f36c1f90aef6755fd634e4b576f81f59fedeccd34",
   "scaleReference": "https://github.com/jagar2/Revealing-Ferroelectric-Switching-Character-Using-Deep-Recurrent-Neural-Networks/blob/7c4a86f8b6b18a0eda53d2bcbd44ad29ef03aaf9/codes/viz/plot.py",
   "notes": "These data describe one experimental material system. The static scans and spectroscopy grid are not registered to one another.",

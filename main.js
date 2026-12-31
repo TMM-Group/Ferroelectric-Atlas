@@ -13,21 +13,24 @@ function guide() {
  <p>Select Local spectroscopy to explore the 60 × 60 PZT grid. Click the map or use arrow keys, then move the bias slider. Static maps were recorded separately.</p>
  <h3>Experimental Database</h3><p>Select a record to see the paper, license, measurement conditions and processing notes. A series can include several measurements on related specimens. The record count does not count independent samples.</p>
  <h3>Local data</h3><p>Imported files and calculations stay in memory in this tab. Reload to clear them. Export your results before closing the page.</p>
- <div class="inline">${ext(baseUrl + '/blob/main/METHODS.md', 'Analysis methods')}${ext(baseUrl + '#data-and-attribution', 'Data sources')}</div></div>`,
+ <div class="inline">${ext(baseUrl + '/blob/main/METHODS.md', 'Analysis methods')}<a href="#sources">Data sources and credits</a></div></div>`,
   );
 }
 function render() {
   plotObserver?.disconnect();
   $('#toast').classList.remove('on');
   const [name, id] = location.hash.slice(1).split('/');
-  activeRoute = ['pfm', 'database'].includes(name) ? name : 'loops';
+  activeRoute = ['pfm', 'database', 'sources'].includes(name) ? name : 'loops';
   $$('nav a').forEach((a) => {
     if (a.dataset.tab === activeRoute) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
-  document.title = $('nav [aria-current]').textContent + ' · Ferroelectric Atlas';
+  const label = $('nav [aria-current]').textContent;
+  view.setAttribute('aria-label', label);
+  document.title = label + ' · Ferroelectric Atlas';
   if (activeRoute === 'pfm') renderPFM(id).catch(showErr);
   else if (activeRoute === 'database') renderDB(id);
+  else if (activeRoute === 'sources') renderSources();
   else renderLoop(id);
   window.scrollTo(0, 0);
 }
@@ -35,7 +38,9 @@ async function boot() {
   $$('[data-icon]').forEach((el) => (el.outerHTML = icon(el.dataset.icon, 21)));
   $('#guide').onclick = guide;
   const [a, b, c, d, e] = await Promise.all(
-    ['loops.json', 'pfm/index.json', 'current.json', 'spectra.json', 'voltage.json'].map((s) => getData(s)),
+    ['loops.json', 'pfm/index.json?v=0.1.1', 'current.json', 'spectra.json', 'voltage.json'].map((s) =>
+      getData(s),
+    ),
   );
   loops = a;
   scans = b;

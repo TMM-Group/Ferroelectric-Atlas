@@ -19,7 +19,7 @@ const origin = 'https://atlas.test/';
         errors.push(url);
         return route.abort();
       }
-      const p = url.slice(origin.length) || 'index.html';
+      const p = new URL(url).pathname.slice(1) || 'index.html';
       const file = path.resolve(root, p);
       if (!file.startsWith(root + path.sep) || !fs.existsSync(file)) {
         errors.push('Missing asset ' + p);
@@ -45,6 +45,12 @@ const origin = 'https://atlas.test/';
     assert.equal(await page.locator('#series option').count(), 55);
     assert.equal(await page.locator('#plot circle').count(), 4);
     await shot('wide');
+    await go('#zoom');
+    assert.equal(await page.locator('#zoom').getAttribute('aria-label'), 'Zoom out');
+    await go('#zoom');
+    await go('#expand');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.expanded').count(), 0);
     await go('#compare');
     await page.locator('.picklist input').nth(3).check();
     await go('#update');
@@ -67,12 +73,26 @@ const origin = 'https://atlas.test/';
     await go('a[data-tab="pfm"]');
     await page.waitForSelector('#stats dd');
     await shot('studio');
+    await go('#expandDetails');
+    assert.equal(
+      await page.locator('#more a').first().getAttribute('href'),
+      'https://doi.org/10.5281/zenodo.1482091',
+    );
+    await go('#info');
+    assert.match(await page.locator('#dialogTitle').innerText(), /Image processing methods/);
+    assert.match(await page.locator('.settings').innerText(), /Otsu/);
+    assert.match(await page.locator('.settings').innerText(), /3.906 nm/);
+    await shot('methods');
+    await go('#dismiss');
     const n = await page.locator('#stats').innerText();
     await go('[data-mode="mask"]');
     await go('#auto');
     await page.focus('#threshold');
     await page.keyboard.press('End');
     assert.notEqual(await page.locator('#stats').innerText(), n);
+    await go('#info');
+    assert.match(await page.locator('.settings').innerText(), /Manual · gray > 255/);
+    await go('#dismiss');
     await go('#inmap');
     await page.setInputFiles('#uploadFile', path.join(root, 'data/pfm/mixed-phase.png'));
     await page.getByText('Local import', { exact: true }).waitFor({ state: 'visible' });
@@ -85,6 +105,9 @@ const origin = 'https://atlas.test/';
     await page.focus('#specmap');
     await page.keyboard.press('ArrowRight');
     assert.match(await page.locator('#pixel').innerText(), /x 31/);
+    await go('#outmap');
+    const spectrum = await download('[data-choice="0"]', /csv$/);
+    assert.equal(spectrum.toString().trim().split(/\r?\n/).length, 97);
     await go('#backmap');
     await page.waitForSelector('#stats dd');
     await go('a[data-tab="database"]');
@@ -101,15 +124,68 @@ const origin = 'https://atlas.test/';
     await go('#view-sd-23473-103721');
     await go('#openRec');
     await page.waitForSelector('#plot path');
-    for (let width of [390, 768, 1024, 1440]) {
+    await go('a[data-tab="sources"]');
+    await page.waitForSelector('#contact');
+    await shot('sources');
+    assert.equal(await page.locator('.source-row').count(), 4);
+    assert.equal(await page.locator('.source-files a').count(), 6);
+    assert.equal(await page.locator('.source-row li a[href^="https://doi.org/"]').count(), 7);
+    assert.equal(await page.locator('#contact a[href="https://tmm-group.github.io/"]').count(), 1);
+    assert.equal(await page.locator('#contact a[href="mailto:gtang@bit.edu.cn"]').count(), 1);
+    assert.equal(await page.locator('#bibtex').getAttribute('download'), 'ferroelectric-atlas.bib');
+    const bib = await page.locator('#bibtex').evaluate(async (a) => (await fetch(a.href)).text());
+    for (const url of await page
+      .locator('.source-row li a')
+      .evaluateAll((links) => links.map((a) => a.href))) {
+      assert(bib.toString().toLowerCase().includes(url.toLowerCase()), url);
+    }
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    for (const id of ['citation', 'thanks']) {
+      await go('[data-copy="' + id + '"]');
+      assert.equal(
+        await page.evaluate(() => navigator.clipboard.readText()),
+        await page.locator('#' + id).textContent(),
+      );
+    }
+    for (let [width, height] of [
+      [1024, 600],
+      [1280, 640],
+      [1280, 720],
+      [1366, 768],
+      [1440, 900],
+      [1536, 730],
+      [1920, 1080],
+    ]) {
+      await page.setViewportSize({ width, height });
+      for (let [tab, marker, panel] of [
+        ['loops', '#plot path', '.graph'],
+        ['pfm/mixed-phase', '#stats dd', '.mapbox'],
+        ['pfm/beps', '#pixelplot path', '.specgrid'],
+      ]) {
+        await page.evaluate((hash) => {
+          location.hash = hash;
+        }, tab);
+        await page.waitForSelector(marker);
+        const box = await page.locator(panel).boundingBox();
+        const bottom = Math.ceil(box.y + box.height);
+        if (width === 1280 && height === 720) await shot('laptop-' + tab.replace('/', '-'));
+        assert(bottom <= height, JSON.stringify({ width, height, tab, bottom }));
+      }
+    }
+    await go('#backmap');
+    await page.waitForSelector('#stats dd');
+    for (let width of [320, 390, 500, 641, 768, 930, 1024, 1121, 1280, 1440]) {
       await page.setViewportSize({ width, height: 844 });
       for (let [tab, marker] of [
         ['loops', '#plot path'],
         ['pfm', '#stats dd'],
         ['database', '#results td'],
+        ['sources', '#contact'],
       ]) {
         await go('a[data-tab="' + tab + '"]');
         await page.waitForSelector(marker);
+        assert.equal(await page.locator('#view .heading, #view h1').count(), 0);
+        assert.equal(await page.locator('nav a[aria-current]').getAttribute('data-tab'), tab);
         let overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
         data.push([width, tab, overflow]);
         assert(overflow <= 1, JSON.stringify(data));

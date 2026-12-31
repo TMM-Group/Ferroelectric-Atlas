@@ -15,28 +15,33 @@
     <title>Ferroelectric Atlas · TMM Group</title>
     <link rel="icon" type="image/svg+xml" href="mark.svg" />
     <link rel="preload" href="vendor/inter.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=0.1.1" />
     <script defer src="vendor/icons.js"></script>
     <script defer src="vendor/fflate.js"></script>
     <script defer src="core.js"></script>
     <script defer src="excel.js"></script>
-    <script defer src="shared.js"></script>
+    <script defer src="shared.js?v=0.1.1"></script>
     <script defer src="plot.js"></script>
-    <script defer src="loops.js"></script>
-    <script defer src="pfm.js"></script>
-    <script defer src="database.js"></script>
-    <script defer src="main.js"></script>
+    <script defer src="loops.js?v=0.1.1"></script>
+    <script defer src="pfm.js?v=0.1.1"></script>
+    <script defer src="database.js?v=0.1.1"></script>
+    <script defer src="sources.js?v=0.1.1"></script>
+    <script defer src="main.js?v=0.1.1"></script>
   </head>
   <body>
     <header>
       <div class="wrap topbar">
-        <a class="brand" href="#loops"
-          ><img src="mark.svg" alt="" width="45" height="36" />Ferroelectric Atlas</a
-        >
+        <a class="brand" href="#loops">Ferroelectric <span>Atlas</span></a>
         <nav aria-label="Workspace">
-          <a href="#loops" data-tab="loops"><i data-icon="Activity"></i>P–E Loop Analyzer</a>
+          <a href="#loops" data-tab="loops"
+            ><i data-icon="Activity"></i><span>P–E Loop<span class="longtab"> Analyzer</span></span></a
+          >
           <a href="#pfm" data-tab="pfm"><i data-icon="Microscope"></i>PFM Studio</a>
           <a href="#database" data-tab="database"><i data-icon="Database"></i>Database</a>
+          <a href="#sources" data-tab="sources"
+            ><i data-icon="BookMarked"></i
+            ><span><span class="longtab">Sources &amp; </span>Credits</span></a
+          >
         </nav>
         <div class="endbar">
           <button id="guide" aria-label="Guide"><i data-icon="BookOpen"></i><span>Guide</span></button
@@ -53,10 +58,10 @@
     </header>
     <main class="wrap" id="view"><p class="loading" role="status">Loading experimental records…</p></main>
     <footer class="wrap">
-      <span>Ferroelectric Atlas &nbsp;·&nbsp; TMM Group &nbsp;·&nbsp; v0.1.0</span
+      <span>Ferroelectric Atlas &nbsp;·&nbsp; TMM Group &nbsp;·&nbsp; <span id="version">v0.1.1</span></span
       ><span><i data-icon="LockKeyhole"></i> Your files stay in this browser</span>
     </footer>
-    <dialog id="dialog"></dialog>
+    <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
     <div id="toast" role="status"></div>
   </body>
 </html>

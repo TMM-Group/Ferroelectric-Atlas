@@ -42,6 +42,10 @@ const origin = 'https://atlas.test/';
     }
     await page.goto(origin);
     await page.waitForSelector('#plot path');
+    const logo = page.locator('.brand img');
+    await logo.evaluate((image) => image.decode());
+    assert.equal(await logo.getAttribute('src'), await page.locator('link[rel="icon"]').getAttribute('href'));
+    assert.match(await page.locator('[data-tab="loops"]').textContent(), /P–E Loop Analyzer/);
     assert.equal(await page.locator('#series option').count(), 55);
     assert.equal(await page.locator('#plot circle').count(), 4);
     await shot('wide');
@@ -247,6 +251,9 @@ const origin = 'https://atlas.test/';
     await page.waitForSelector('#stats dd');
     for (let width of [320, 390, 500, 641, 768, 930, 1024, 1121, 1280, 1440]) {
       await page.setViewportSize({ width, height: 844 });
+      const brand = await page.locator('.brand').boundingBox();
+      const next = await page.locator(width > 920 ? 'nav' : '.endbar').boundingBox();
+      assert(brand.x + brand.width < next.x, 'Header overlap at ' + width + ' px');
       for (let [tab, marker] of [
         ['loops', '#plot path'],
         ['pfm', '#stats dd'],

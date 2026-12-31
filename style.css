@@ -181,14 +181,21 @@ footer span {
 .brand {
   font-size: clamp(1.15rem, 1.88vw, 1.8rem);
   font-weight: 770;
-  gap: 0.21em;
+  gap: 0.34em;
+  flex: none;
   letter-spacing: -0.044em;
   white-space: nowrap;
 }
 main.wrap {
   margin-top: clamp(12px, 2vh, 20px);
 }
-.brand span {
+.brand img {
+  width: 1.39em;
+  height: 1.39em;
+  display: block;
+}
+.brand strong {
+  font-weight: inherit;
   color: var(--blue);
 }
 nav {
@@ -1664,7 +1671,7 @@ th small {
     font-size: 0.8rem;
   }
   .brand {
-    font-size: 1.08rem;
+    font-size: clamp(1rem, 5vw, 1.08rem);
   }
   .endbar {
     gap: 9px;

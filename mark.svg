@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 40" fill="none" stroke="#173fff" stroke-width="3.9"><ellipse cx="19" cy="16" rx="18.4" ry="8" transform="rotate(-41 19 16)"/><ellipse cx="33" cy="24" rx="18.4" ry="8" transform="rotate(-41 33 24)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <title>Ferroelectric Atlas</title>
+  <desc>Two switching branches of a polarization–electric field hysteresis loop.</desc>
+  <defs>
+    <linearGradient id="cobalt" x1="8" y1="2" x2="54" y2="63" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#285BFF"/>
+      <stop offset=".53" stop-color="#163EF3"/>
+      <stop offset="1" stop-color="#102CC5"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#cobalt)"/>
+  <g stroke-width="5.1" stroke-linecap="round">
+    <path stroke="#70F4F3" d="M9.5 48.5C36 47 38 50 43.5 32S50 17 54.5 15.5"/>
+    <path stroke="white" d="M54.5 15.5C28 17 26 14 20.5 32S14 47 9.5 48.5"/>
+  </g>
+</svg>

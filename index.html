@@ -13,9 +13,10 @@
       content="default-src 'self'; connect-src 'self'; script-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <title>Ferroelectric Atlas · TMM Group</title>
-    <link rel="icon" type="image/svg+xml" href="mark.svg" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="mark.svg?v=0.2.1" />
+    <link rel="apple-touch-icon" sizes="180x180" href="touch-icon.png?v=0.2.1" />
     <link rel="preload" href="vendor/inter.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=0.2.0" />
+    <link rel="stylesheet" href="style.css?v=0.2.1" />
     <script defer src="vendor/icons.js"></script>
     <script defer src="vendor/fflate.js"></script>
     <script defer src="core.js"></script>
@@ -33,10 +34,17 @@
   <body>
     <header>
       <div class="wrap topbar">
-        <a class="brand" href="#loops">Ferroelectric <span>Atlas</span></a>
+        <a class="brand" href="#loops" aria-label="Ferroelectric Atlas">
+          <img src="mark.svg?v=0.2.1" alt="" width="36" height="36" />
+          <span>Ferroelectric <strong>Atlas</strong></span>
+        </a>
         <nav aria-label="Workspace">
           <a href="#loops" data-tab="loops"
-            ><i data-icon="Activity"></i><span>P–E Loop<span class="longtab"> Analyzer</span></span></a
+            ><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M2 12h20" stroke-width="1.35" opacity=".68" />
+              <path d="M2 19C5 18.6 5.6 17 7.2 12S10.3 5.7 14.5 5.5L22 5C19 5.4 18.4 7 16.8 12S13.7 18.3 9.5 18.5L2 19Z" stroke-width="2" />
+            </svg><span>P–E Loop<span class="longtab"> Analyzer</span></span></a
           >
           <a href="#pfm" data-tab="pfm"><i data-icon="Microscope"></i>PFM Studio</a>
           <a href="#database" data-tab="database"><i data-icon="Database"></i>Database</a>
@@ -60,7 +68,7 @@
     </header>
     <main class="wrap" id="view"><p class="loading" role="status">Loading experimental records…</p></main>
     <footer class="wrap">
-      <span>Ferroelectric Atlas &nbsp;·&nbsp; TMM Group &nbsp;·&nbsp; <span id="version">v0.2.0</span></span
+      <span>Ferroelectric Atlas &nbsp;·&nbsp; TMM Group &nbsp;·&nbsp; <span id="version">v0.2.1</span></span
       ><span><i data-icon="LockKeyhole"></i> Your files stay in this browser</span>
     </footer>
     <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>

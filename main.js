@@ -4,11 +4,11 @@ function guide() {
     'User guide',
     `<div class="guide">
  <h3>P–E Loop Analyzer</h3>
- <p>Choose a published trace or import a table. Use one cycle in acquisition order. Select the field and polarization columns, verify units and set the row range. For voltage input, enter film thickness in nm. Charge input requires electrode area in mm².</p>
+ <p>Search the measurement selector by material, conditions or author. Choose a published trace or import a table. Use one cycle in acquisition order. Select the field and polarization columns, verify units and set the row range. For voltage input, enter film thickness in nm. Charge input requires electrode area in mm².</p>
  <p>Markers show interpolated axis crossings. The higher intercept is labeled + and the lower one −. Imprint is the mean of the two coercive fields. Pₘₐₓ is the largest observed magnitude.</p>
  <p>Loop loss uses |∮ E dP|. A small gap up to 2% of each axis span is closed for integration. Large gaps and ambiguous crossings leave affected parameters blank. Recoverable energy and efficiency require consistent unipolar charge and discharge branches.</p>
  <h3>PFM Studio</h3>
- <p>Choose an experimental channel or import an unannotated image. For quantitative lengths enter the horizontal scan width. Square pixels are assumed. For a calibrated phase map, select Phase and specify its grayscale endpoints or import a matrix in degrees. Add a registered amplitude channel if available. Avoid color bars, labels and pseudocolored screenshots.</p>
+ <p>Open the scan selector and type a material, series number or channel. Try “PZT HH 0032” to see both maps at that step. You can also import an unannotated image. For quantitative lengths enter the horizontal scan width. Square pixels are assumed. For a calibrated phase map, select Phase and specify its grayscale endpoints or import a matrix in degrees. Add a registered amplitude channel if available. Avoid color bars, labels and pseudocolored screenshots.</p>
  <p>Physics-based analysis uses circular phase and amplitude. Inspect the confidence map before interpreting weak signals. Classical methods segment grayscale contrast. AI-powered models were trained on synthetic data and require experimental validation. U-Net estimates bright regions and Ensemble ResHedNet locates candidate boundaries. Choose Methods to inspect each calculation. Boundaries measure horizontal and vertical pixel interfaces. Diameter is the diameter of a disk of equal area. These are contrast statistics. PFM contrast alone cannot establish ferroelectricity.</p>
  <p>Select Local spectroscopy to explore the 60 × 60 PZT grid. Click the map or use arrow keys, then move the bias slider. Static maps were recorded separately.</p>
  <h3>Experimental Database</h3><p>Measurements include full-resolution sweeps and processed map channels. The digitized archive keeps unverified source axes separate. Browse the study index for external datasets and licensing. Select a record to see the paper, license, measurement conditions and processing notes. A series can include several measurements on related specimens. The record count does not count independent samples.</p>
@@ -30,7 +30,7 @@ function render() {
   view.setAttribute('aria-label', label);
   document.title = label + ' · Ferroelectric Atlas';
   if (activeRoute === 'pfm') renderPFM(id, method).catch(showErr);
-  else if (activeRoute === 'database') renderDB(id);
+  else if (activeRoute === 'database') renderDB(id, method);
   else if (activeRoute === 'sources') renderSources();
   else renderLoop(id);
   window.scrollTo(0, 0);

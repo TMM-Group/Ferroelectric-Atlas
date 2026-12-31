@@ -256,10 +256,17 @@ function compareDialog() {
   );
   const boxes = $$('.picklist input', dialog),
     picked = () => boxes.filter((el) => el.checked);
+  const optionsById = new Map(loopOptions().map((r) => [r.id, r]));
+  const compareSearch = boxes.map((box) => {
+    const r = optionsById.get(box.value);
+    return [
+      box.closest('label'),
+      searchKey([labelOf(r), r.formula, r.conditions, r.method, r.source, r.doi, r.id].join(' ')),
+    ];
+  });
   $('#filterCompare').oninput = (e) => {
-    const q = normalize(e.target.value);
-    for (const box of boxes)
-      box.closest('label').hidden = !normalize(box.closest('label').textContent).includes(q);
+    const matches = searchTerms(e.target.value);
+    for (const [row, key] of compareSearch) row.hidden = !matches(key);
   };
   const sync = () => {
     const n = picked().length;

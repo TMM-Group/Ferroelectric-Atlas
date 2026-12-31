@@ -1,14 +1,20 @@
-# <img src="mark.svg" width="36" height="36" alt="" align="absmiddle" /> Ferroelectric Atlas
+# <img src="docs/wordmark.svg" width="324" alt="Ferroelectric Atlas" align="absmiddle" />
 
 [![Ferroelectric Atlas feature map showing database search and local import, P–E Loop Analyzer, PFM Studio, export formats and original sources](docs/overview.svg)](https://tmm-group.github.io/Ferroelectric-Atlas/)
 
 [**Open Ferroelectric Atlas**](https://tmm-group.github.io/Ferroelectric-Atlas/) · [P–E Loop Analyzer](https://tmm-group.github.io/Ferroelectric-Atlas/#loops) · [PFM Studio](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm) · [Experimental Database](https://tmm-group.github.io/Ferroelectric-Atlas/#database) · [Sources & Credits](https://tmm-group.github.io/Ferroelectric-Atlas/#sources)
 
-**[TMM Group](https://tmm-group.github.io/) · v0.3.0**
+**[TMM Group](https://tmm-group.github.io/) · v0.3.1**
 
 Ferroelectric Atlas connects published electrical measurements with tools for analyzing polarization hysteresis, imaging contrast and local switching. Try the curated data or analyze a measurement from your lab. Your files are processed in the active browser tab and cleared when you reload.
 
-### New in v0.3.0
+## Search the collections
+
+Open a long selector to search its options. Try **PZT HH 0032** in [PFM Studio](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm) to find the matching phase and amplitude channels. Search by material, conditions or author in the P–E analyzer. Arrow keys move through matches, Enter confirms and Escape keeps the original selection.
+
+[Sources & Credits](https://tmm-group.github.io/Ferroelectric-Atlas/#sources) groups all studies by data provider. Search for a contributor, material or DOI, then follow the record count to the corresponding measurements. External references and unverified digitizations are listed separately.
+
+## Data coverage
 
 Browse **1,995 measurement records**, compare **571 P–E sweeps** and inspect **780 microscopy channels**. The [study index](https://tmm-group.github.io/Ferroelectric-Atlas/#database/studies) connects sources to their measurements. A separate [digitized archive](https://tmm-group.github.io/Ferroelectric-Atlas/#database/archive) holds 348 curves whose polarization units need verification.
 
@@ -88,7 +94,7 @@ The five original collections above are supplied under [CC BY 4.0](https://creat
 
 We thank the researchers and repositories listed above for sharing their experimental results. Please cite the original data you use alongside the software.
 
-> Tang Materials Modeling Group. Ferroelectric Atlas (v0.3.0) [software]. Beijing Institute of Technology. https://tmm-group.github.io/Ferroelectric-Atlas/
+> Tang Materials Modeling Group. Ferroelectric Atlas (v0.3.1) [software]. Beijing Institute of Technology. https://tmm-group.github.io/Ferroelectric-Atlas/
 
 [Group website](https://tmm-group.github.io/) · [gtang@bit.edu.cn](mailto:gtang@bit.edu.cn)
 

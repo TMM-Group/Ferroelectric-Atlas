@@ -49,6 +49,17 @@ const origin = 'https://atlas.test/';
     assert.equal(await page.locator('#series option').count(), 571);
     assert.equal(await page.locator('#plot circle').count(), 4);
     await shot('wide');
+    const filterOptions = async (id, q) => {
+      await go('atlas-select:has(#' + id + ') .pick-trigger');
+      await page.fill('.picker input', q);
+      assert.equal(await page.locator('.picker input').evaluate((el) => el === document.activeElement), true);
+      return page.locator('.pick-list [role="option"]').count();
+    };
+    assert.equal(await filterOptions('series', 'MgO:LiNbO3'), 4);
+    await page.fill('.picker input', '___nomatch___');
+    assert.equal(await page.locator('.pick-list [role="option"]').count(), 0);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.picker').count(), 0);
     await go('#zoom');
     assert.equal(await page.locator('#zoom').getAttribute('aria-label'), 'Zoom out');
     await go('#zoom');
@@ -204,6 +215,15 @@ const origin = 'https://atlas.test/';
     await go('a[data-tab="sources"]');
     await page.waitForSelector('#contact');
     await shot('sources');
+    assert.equal(await page.locator('[data-credit]').count(), 121);
+    assert.equal(await page.locator('.credit-jump').count(), 89);
+    await page.fill('#searchCredits', '10.17632/pcc2c4d3rm.1');
+    assert.equal(await page.locator('.credit-jump').count(), 1);
+    await go('.credit-jump');
+    await page.waitForSelector('#num');
+    assert.match(await page.innerText('#num'), /^210 of 1995/);
+    await go('a[data-tab="sources"]');
+    await page.waitForSelector('#contact');
     assert.equal(await page.locator('.source-row').count(), 4);
     assert.equal(await page.locator('.source-files a').count(), 6);
     assert.equal(await page.locator('.source-row li a[href^="https://doi.org/"]').count(), 7);
@@ -231,6 +251,13 @@ const origin = 'https://atlas.test/';
     };
     await visit('database', '#results td');
     await go('#resetdb');
+    assert.equal(await filterOptions('source', 'Proksch'), 1);
+    await page.keyboard.press('Enter');
+    assert.match(await page.innerText('#num'), /^400 of/);
+    await go('#resetdb');
+    await page.fill('#query', 'PZT HH 0032');
+    assert.match(await page.innerText('#num'), /^2 of/);
+    await go('#resetdb');
     await page.waitForFunction(() => document.querySelector('img[data-preview]')?.naturalWidth > 0);
     await shot('new-database');
     await go('#view-bto-island-3-v-phase');
@@ -241,6 +268,14 @@ const origin = 'https://atlas.test/';
     await page.waitForSelector('#stats dd');
     assert.equal(await page.isChecked('#useAmp'), true);
     await shot('new-pfm');
+    assert.equal(await filterOptions('scan', 'PZT HH 32'), 2);
+    await page.fill('.picker input', 'HH 0032 amp');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(
+      () =>
+        document.querySelector('#scan')?.value === 'pzt-hh-0032-amplitude' &&
+        !!document.querySelector('#stats dd'),
+    );
     await visit('pfm/bfo-be-phase', '#pfmmap[aria-label*="outline"]');
     await page.waitForFunction(
       () =>
@@ -249,6 +284,9 @@ const origin = 'https://atlas.test/';
     assert.equal(await page.inputValue('#width'), '');
     await visit('database/vec-pzt111-00-before', '#vectorSite');
     assert.equal(await page.locator('#vectorSite option').count(), 36);
+    assert.equal(await filterOptions('vectorSite', '(5, 5)'), 1);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#dialog').isVisible(), true);
     assert.equal(await page.locator('.vector-nav [data-rec]').count(), 4);
     await go('[data-rec="vec-pzt111-00-left"]');
     await page.waitForSelector('#phasechart path');

@@ -15,7 +15,7 @@ const ib = (id, label, ic) =>
 const option = (id, name, choice) =>
   `<option value="${esc(id)}" ${String(id) === String(choice) ? 'selected' : ''}>${esc(name)}</option>`;
 const drop = (id, title, opts) =>
-  `<span class="select"><select id="${id}" aria-label="${title}">${opts}</select>${icon('ChevronDown', 17)}</span>`;
+  `<atlas-select class="select"><select id="${id}" aria-label="${title}">${opts}</select>${icon('ChevronDown', 17)}</atlas-select>`;
 const fileActions = (map = false) =>
   `<div class="actions fileactions">
     <button class="btn sm" type="button" id="${map ? 'outmap' : 'export'}" aria-label="Export" title="Export">${icon('Download')}<span>Export</span></button>

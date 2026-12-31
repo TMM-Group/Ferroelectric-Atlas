@@ -107,7 +107,7 @@ function recordModal(r) {
    ...(r.credit ? [['Credit', esc(r.credit)]] : []),
    ...(r.quality ? [['Scale / quality', esc(r.quality)]] : []),
    ...(r.pointCount ? [['Points', r.pointCount]] : []),
-   ['Citations', '<a href="references.bib" download>Download BibTeX</a>'],
+   ['Citations', '<a href="references.bib?v=0.3.1" download>Download BibTeX</a>'],
    ['Record ID', esc(r.id)],
  ])}
  ${extra.length ? `<h3>Related measurements</h3><small>Same study and material series. Measurement locations may differ.</small><div class="related">${extra.map((l) => `<button class="link" data-rec="${l.id}">${esc(l.title)} ${icon('ExternalLink', 14)}</button>`).join('')}</div>` : ''}
@@ -180,47 +180,50 @@ function thumbnail(r) {
     (v) => 32 - ((v - y) / (Y - y || 1)) * 30,
   )}"/></svg>`;
 }
-function normalize(s) {
-  return String(s)
-    .normalize('NFKC')
-    .toLowerCase()
-    .replace(/[₀-₉]/g, (i) => i.charCodeAt(0) - 8320)
-    .replace(/[–−\s-]/g, '');
+const searchIndex = new WeakMap();
+function recordKey(r) {
+  if (!searchIndex.has(r)) {
+    searchIndex.set(
+      r,
+      searchKey(
+        [
+          r.material,
+          r.formula,
+          r.source,
+          r.title,
+          r.id,
+          r.doi,
+          r.method,
+          r.conditions,
+          r.citation,
+          r.description,
+          r.material === 'Hf0.5Zr0.5O2' ? 'HZO hafnia' : '',
+          r.file && !r.pack ? 'PZT' : '',
+          r.channel,
+          r.provenance,
+          r.figure,
+          r.year,
+          r.quality,
+          r.loopType,
+          studyLookup.get(r.doi.toLowerCase()),
+          r.license,
+        ].join(' '),
+      ),
+    );
+  }
+  return searchIndex.get(r);
 }
 function filterTable() {
   const state = searchState,
-    q = normalize(state.q);
+    q = state.q.trim().toLowerCase(),
+    matches = searchTerms(q);
+  const exactDOI = collection.groups.has(q);
   filtered = dbRows.filter(
     (r) =>
       (!state.kind || r.kind === state.kind) &&
       (!state.material || r.material === state.material) &&
       (!state.source || state.source === r.source) &&
-      (!q ||
-        (q.startsWith('10.') && q.includes('/') && collection.groups.has(state.q.toLowerCase())
-          ? r.doi.toLowerCase() === state.q.toLowerCase()
-          : normalize(
-              [
-                r.material,
-                r.formula,
-                r.source,
-                r.title,
-                r.id,
-                r.doi,
-                r.method,
-                r.conditions,
-                r.citation,
-                r.description,
-                r.material === 'Hf0.5Zr0.5O2' ? 'HZO hafnia' : '',
-                r.file && !r.pack ? 'PZT' : '',
-                r.channel,
-                r.provenance,
-                r.figure,
-                r.year,
-                r.quality,
-                r.loopType,
-                studyLookup.get(r.doi.toLowerCase()),
-              ].join(' '),
-            ).includes(q))),
+      (!q || (exactDOI ? r.doi.toLowerCase() === q : matches(recordKey(r)))),
   );
   const size = 10,
     n = Math.max(1, Math.ceil(filtered.length / size)),
@@ -305,7 +308,15 @@ function dbTabs() {
     )
     .join('')}</div>`;
 }
-function renderDB(id) {
+function renderDB(id, encodedSource) {
+  if (id === 'doi' && encodedSource) {
+    const ref = studies.find((s) => encodeURIComponent(s.doi) === encodedSource && (s.records || s.archive));
+    if (ref) {
+      dbMode = ref.archive ? 'archive' : '';
+      searchState = { ...emptySearch(), q: ref.doi };
+      id = dbMode;
+    }
+  }
   const mode =
     id === 'studies'
       ? 'studies'
@@ -475,15 +486,12 @@ function renderStudies() {
  <div id="studylist"></div>
  <div class="inline spread credits"><a href="#sources">Sources &amp; credits</a><div class="inline" id="pages"></div></div></section>`;
   const refresh = () => {
-    const q = normalize(searchState.q),
+    const matches = searchTerms(searchState.q),
       kind = searchState.kind;
     const hits = studies.filter(
       (r) =>
         (!kind || (kind === 'external' ? !r.records && !r.archive : r[kind])) &&
-        (!q ||
-          normalize([r.title, r.authors, r.doi, r.source, r.year, r.materials, r.license].join(' ')).includes(
-            q,
-          )),
+        matches(searchKey([r.title, r.authors, r.doi, r.source, r.year, r.materials, r.license].join(' '))),
     );
     const n = Math.max(1, Math.ceil(hits.length / 10)),
       p = (searchState.page = Math.min(n, searchState.page));

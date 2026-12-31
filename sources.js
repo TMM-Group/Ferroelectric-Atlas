@@ -75,6 +75,99 @@ function sourceRow(source) {
     <div class="source-files">${source.files.map(([label, url]) => `<a class="btn sm" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="Download ${esc(label)} from ${esc(source.name)}">${icon('Download', 16)}${esc(label)}</a>`).join('')}</div>
   </article>`;
 }
+// The project credits refer to hosted measurements, digitizations and citations
+// separately. A digitization is credited to both the paper and Starrydata.
+function creditGroups() {
+  const groups = new Map();
+  for (const study of studies) {
+    const rows = collection.groups.get(study.doi.toLowerCase()) || [];
+    const provider = !rows.length
+      ? 'External references'
+      : rows[0].source === 'NIMS Starrydata'
+        ? 'NIMS Starrydata'
+        : study.source.split(' · ')[0];
+    if (!groups.has(provider)) groups.set(provider, []);
+    const kinds = [...new Set(rows.map((r) => kindName[r.kind]))];
+    const key = searchKey(
+      [
+        provider,
+        study.title,
+        study.source,
+        study.authors,
+        study.year,
+        study.materials,
+        study.doi,
+        study.license,
+        ...kinds,
+      ].join(' '),
+    );
+    groups.get(provider).push({ study, key, kinds });
+  }
+  return groups;
+}
+function creditEntry({ study: s, kinds }) {
+  const measure = s.records || s.archive;
+  const action = measure
+    ? `<a class="credit-jump" href="#database/doi/${encodeURIComponent(s.doi)}">${measure} ${s.archive ? 'digitized' : measure === 1 ? 'record' : 'records'} ${icon('ChevronRight', 14)}</a>`
+    : '';
+  const subtitle = measure
+    ? [showFormula(s.materials), kinds.join(', ')].filter(Boolean).join(' · ')
+    : s.source;
+  return `<article class="credit-entry" data-credit="${esc(s.doi)}">
+    <div class="credit-meta"><strong>${esc(subtitle)}</strong>${action}</div>
+    <div class="credit-title">${ext(s.url, s.title)}</div>
+    <small>${esc(s.authors)} (${esc(s.year)})</small>
+    <small>${ext('https://doi.org/' + s.doi, s.doi)} · ${esc(s.license)}</small>
+  </article>`;
+}
+function wireCredits() {
+  const groups = creditGroups(),
+    search = $('#searchCredits'),
+    container = $('#creditGroups');
+  const describe = {
+    Zenodo: 'PZT, BaTiO₃, BiFeO₃ and other PFM maps, local spectra and sweeps',
+    'University of Bath Research Data Archive': 'Porous PZT ceramics · field sweeps',
+    'Mendeley Data': 'Pb(Zr,Sn)O₃ voltage series and NBST–LMT storage',
+    'Nature Communications': 'Source Data workbooks · switching, storage and local spectra',
+    'University of Minho': 'La-doped HfO₂ · voltage sweeps',
+    'NIMS Starrydata': 'Digitized from published plots · cite Starrydata and the original paper',
+    DataverseNL: 'BiFeO₃ ferroelastic domains · CC0',
+    'DIGITAL.CSIC': 'Aurivillius films · remanent response',
+    'External references': 'Links only · no measurements hosted here',
+  };
+  const plural = (n, noun) => n.toLocaleString('en-US') + ' ' + noun + (n === 1 ? '' : 's');
+  function refresh() {
+    const q = search.value.trim(),
+      match = searchTerms(q);
+    let total = 0;
+    const sections = [];
+    for (const [name, items] of groups) {
+      const hits = q ? items.filter((item) => match(item.key)) : items;
+      if (!hits.length) continue;
+      total += hits.length;
+      const records = hits.reduce((n, { study }) => n + (study.records || 0), 0);
+      const archive = hits.reduce((n, { study }) => n + (study.archive || 0), 0);
+      const counts = [
+        records ? plural(records, 'record') : '',
+        archive ? archive + ' digitized' : '',
+        plural(hits.length, 'DOI'),
+      ]
+        .filter(Boolean)
+        .join(' · ');
+      sections.push(`<details class="credit-group"${q ? ' open' : ''}>
+        <summary><div><b>${esc(name)}</b><small>${esc(describe[name] || '')}</small></div>
+        <span>${counts}</span>${icon('ChevronDown', 18)}</summary>
+        ${hits.map(creditEntry).join('')}
+      </details>`);
+    }
+    $('#creditHits').textContent = total + ' / ' + studies.length;
+    container.innerHTML =
+      sections.join('') || '<p class="credit-empty">No matching studies. Try a material, author or DOI.</p>';
+  }
+  search.oninput = refresh;
+  refresh();
+}
+
 function renderSources() {
   const version = $('#version').textContent;
   const citation = `Tang Materials Modeling Group. Ferroelectric Atlas (${version}) [software]. Beijing Institute of Technology. ${atlasSite}`;
@@ -83,15 +176,17 @@ function renderSources() {
     <section class="panel source-list">
       <div class="sources-intro">
         <div class="inline spread">
-          <h2>${icon('Database', 21)}Original data</h2>
-          <a class="btn sm" id="bibtex" href="references.bib" download="ferroelectric-atlas.bib">${icon('FileDown', 17)}BibTeX</a>
+          <h2>${icon('Database', 21)}Data sources</h2>
+          <a class="btn sm" id="bibtex" href="references.bib?v=0.3.1" download="ferroelectric-atlas.bib">${icon('FileDown', 17)}BibTeX</a>
         </div>
-        <p>We thank the authors and data repositories for sharing their measurements. Cite the original sources and describe changes. Retain attribution and the license link for ${ext('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')} records. Some images carry a ${ext('https://creativecommons.org/publicdomain/zero/1.0/', 'CC0')} dedication.</p>
-        <p>Browse <a href="#database/studies">${studies.length} source DOIs</a> with access and license notes. Export <a href="#database">${allRecords.length.toLocaleString('en-US')} measurement records</a> or explore <a href="#database/archive">${collection.archive.length} digitized curves</a> with unverified polarization units.</p>
+        <p><a href="#database">${allRecords.length.toLocaleString('en-US')} measurements</a> · <a href="#database/archive">${collection.archive.length} digitized curves</a> · <a href="#database/studies">${studies.length} DOIs</a></p>
+        <label class="search credit-search">${icon('Search', 18)}<input id="searchCredits" type="search" aria-label="Search data sources" placeholder="Search source, material, author or DOI"><span id="creditHits" role="status"></span></label>
       </div>
-      <div class="source-notes expanded-sources"><h3>Expanded collections</h3><p>Includes field and voltage sweeps, PUND, switching spectroscopy and PFM channels. Select a study to see its available measurements and original files.</p><div class="inline refs"><a class="btn sm" href="#database/studies">Study index ${icon('ChevronRight', 16)}</a>${ext(baseUrl + '/tree/main/scripts/expansion', 'Processing and checksums')}</div><h3>Original collections</h3></div>
+      <div id="creditGroups"></div>
+      <details class="original-downloads"><summary>Original file downloads ${icon('ChevronDown', 18)}</summary>
       ${dataSources().map(sourceRow).join('')}
-      <div class="inline refs source-notes">${ext(baseUrl + '/tree/main/scripts/loops', 'Curve extraction')}${ext(baseUrl + '/tree/main/scripts/pfm', 'Map preparation')}</div>
+      </details>
+      <div class="inline refs source-notes">${ext(baseUrl + '/tree/main/scripts/loops', 'Curve extraction')}${ext(baseUrl + '/tree/main/scripts/pfm', 'Map preparation')}${ext(baseUrl + '/tree/main/scripts/expansion', 'Processing and checksums')}</div>
     </section>
     <aside class="source-aside">
       <section class="panel">
@@ -102,6 +197,11 @@ function renderSources() {
         <p id="thanks">${esc(thanks)}</p>
         <button class="link" data-copy="thanks">${icon('Copy', 16)}Copy acknowledgment</button>
       </section>
+      <section class="panel">
+        <h2>${icon('BookOpen', 21)}Cite the data</h2>
+        <p>Credit the original authors, link the license and describe your changes. Hosted records use ${ext('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')} or ${ext('https://creativecommons.org/publicdomain/zero/1.0/', 'CC0')}.</p>
+        <p>For digitized curves, cite both ${ext('https://doi.org/10.1080/27660400.2025.2506976', 'NIMS Starrydata')} and the original paper. The data license covers the digitization. Check the original figures before interpreting archive units.</p>
+      </section>
       <section class="panel" id="contact">
         <h2>${icon('Link2', 21)}Contact</h2>
         <p><strong>Tang Materials Modeling Group</strong><br>Beijing Institute of Technology</p>
@@ -111,6 +211,7 @@ function renderSources() {
       </section>
     </aside>
   </div>`;
+  wireCredits();
   $$('[data-copy]').forEach(
     (el) =>
       (el.onclick = async () => {

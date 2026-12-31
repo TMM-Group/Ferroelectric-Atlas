@@ -2,7 +2,7 @@
 
 [**Open Ferroelectric Atlas**](https://tmm-group.github.io/Ferroelectric-Atlas/) · [P–E Loop Analyzer](https://tmm-group.github.io/Ferroelectric-Atlas/#loops) · [PFM Studio](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm) · [Experimental Database](https://tmm-group.github.io/Ferroelectric-Atlas/#database) · [Sources & Credits](https://tmm-group.github.io/Ferroelectric-Atlas/#sources)
 
-**[TMM Group](https://tmm-group.github.io/) · v0.2.1**
+**[TMM Group](https://tmm-group.github.io/) · v0.2.2**
 
 Ferroelectric Atlas connects published electrical measurements with tools for analyzing polarization hysteresis, imaging contrast and local switching. Try the curated data or analyze a measurement from your lab. Your files are processed in the active browser tab and cleared when you reload.
 
@@ -56,7 +56,7 @@ The experimental data and their derivatives are supplied under [CC BY 4.0](https
 
 We thank the researchers and repositories listed above for sharing their experimental results. Please cite the original data you use alongside the software.
 
-> Tang Materials Modeling Group. Ferroelectric Atlas (v0.2.1) [software]. Beijing Institute of Technology. https://tmm-group.github.io/Ferroelectric-Atlas/
+> Tang Materials Modeling Group. Ferroelectric Atlas (v0.2.2) [software]. Beijing Institute of Technology. https://tmm-group.github.io/Ferroelectric-Atlas/
 
 [Group website](https://tmm-group.github.io/) · [gtang@bit.edu.cn](mailto:gtang@bit.edu.cn)
 

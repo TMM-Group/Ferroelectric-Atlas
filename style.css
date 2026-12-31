@@ -190,6 +190,7 @@ main.wrap {
   margin-top: clamp(12px, 2vh, 20px);
 }
 .brand img {
+  color-scheme: only light;
   width: 1.39em;
   height: 1.39em;
   display: block;

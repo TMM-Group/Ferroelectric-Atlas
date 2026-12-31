@@ -107,7 +107,7 @@ function recordModal(r) {
    ...(r.credit ? [['Credit', esc(r.credit)]] : []),
    ...(r.quality ? [['Scale / quality', esc(r.quality)]] : []),
    ...(r.pointCount ? [['Points', r.pointCount]] : []),
-   ['Citations', '<a href="references.bib?v=0.3.1" download>Download BibTeX</a>'],
+   ['Citations', '<a href="references.bib?v=0.4.0" download>Download BibTeX</a>'],
    ['Record ID', esc(r.id)],
  ])}
  ${extra.length ? `<h3>Related measurements</h3><small>Same study and material series. Measurement locations may differ.</small><div class="related">${extra.map((l) => `<button class="link" data-rec="${l.id}">${esc(l.title)} ${icon('ExternalLink', 14)}</button>`).join('')}</div>` : ''}
@@ -309,6 +309,16 @@ function dbTabs() {
     .join('')}</div>`;
 }
 function renderDB(id, encodedSource) {
+  // Overview links always open the complete category, independent of past filters.
+  if (
+    id === 'kind' &&
+    (['all', 'archive', 'studies'].includes(encodedSource) ||
+      allRecords.some((r) => r.kind === encodedSource))
+  ) {
+    dbMode = ['archive', 'studies'].includes(encodedSource) ? encodedSource : '';
+    searchState = { ...emptySearch(), kind: dbMode || encodedSource === 'all' ? '' : encodedSource };
+    id = dbMode;
+  }
   if (id === 'doi' && encodedSource) {
     const ref = studies.find((s) => encodeURIComponent(s.doi) === encodedSource && (s.records || s.archive));
     if (ref) {

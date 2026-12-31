@@ -2,11 +2,20 @@
 
 [![Ferroelectric Atlas feature map showing database search and local import, P–E Loop Analyzer, PFM Studio, export formats and original sources](docs/overview.svg)](https://tmm-group.github.io/Ferroelectric-Atlas/)
 
-[**Open Ferroelectric Atlas**](https://tmm-group.github.io/Ferroelectric-Atlas/) · [P–E Loop Analyzer](https://tmm-group.github.io/Ferroelectric-Atlas/#loops) · [PFM Studio](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm) · [Experimental Database](https://tmm-group.github.io/Ferroelectric-Atlas/#database) · [Sources & Credits](https://tmm-group.github.io/Ferroelectric-Atlas/#sources)
+[**Overview**](https://tmm-group.github.io/Ferroelectric-Atlas/#overview) · [P–E Loop Analyzer](https://tmm-group.github.io/Ferroelectric-Atlas/#loops) · [PFM Studio](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm) · [Experimental Database](https://tmm-group.github.io/Ferroelectric-Atlas/#database) · [Sources & Credits](https://tmm-group.github.io/Ferroelectric-Atlas/#sources)
 
-**[TMM Group](https://tmm-group.github.io/) · v0.3.1**
+**[TMM Group](https://tmm-group.github.io/) · v0.4.0**
 
 Ferroelectric Atlas connects published electrical measurements with tools for analyzing polarization hysteresis, imaging contrast and local switching. Try the curated data or analyze a measurement from your lab. Your files are processed in the active browser tab and cleared when you reload.
+
+## Read your first loop and image
+
+Start with [Overview](https://tmm-group.github.io/Ferroelectric-Atlas/#overview) or [中文总览](https://tmm-group.github.io/Ferroelectric-Atlas/#overview/zh). Select any measurement type to see its records. **How records are counted** explains which scans, channels and spectra contribute to the total and why the digitized archive is separate.
+
+- **P–E loop** — Switch between remanence, coercive field and energy loss. The dots and shading follow a published PZT ceramic measurement. Open the analyzer to inspect the original trace.
+- **PFM images** — Compare two locations on a different PZT film. Click the image or use the arrow keys to move point B. Switch channels to see the phase, amplitude and surface height at the same locations. The phase gap uses the shorter arc around the 360° scale.
+
+Both examples use the same analysis routines as the individual tools. The candidate wall overlay uses phase and amplitude with a confidence threshold of 0.10 and a minimum area of 16 pixels. The colored marks are enlarged for visibility and do not indicate wall thickness.
 
 ## Search the collections
 
@@ -94,7 +103,7 @@ The five original collections above are supplied under [CC BY 4.0](https://creat
 
 We thank the researchers and repositories listed above for sharing their experimental results. Please cite the original data you use alongside the software.
 
-> Tang Materials Modeling Group. Ferroelectric Atlas (v0.3.1) [software]. Beijing Institute of Technology. https://tmm-group.github.io/Ferroelectric-Atlas/
+> Tang Materials Modeling Group. Ferroelectric Atlas (v0.4.0) [software]. Beijing Institute of Technology. https://tmm-group.github.io/Ferroelectric-Atlas/
 
 [Group website](https://tmm-group.github.io/) · [gtang@bit.edu.cn](mailto:gtang@bit.edu.cn)
 

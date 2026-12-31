@@ -177,7 +177,7 @@ function renderSources() {
       <div class="sources-intro">
         <div class="inline spread">
           <h2>${icon('Database', 21)}Data sources</h2>
-          <a class="btn sm" id="bibtex" href="references.bib?v=0.3.1" download="ferroelectric-atlas.bib">${icon('FileDown', 17)}BibTeX</a>
+          <a class="btn sm" id="bibtex" href="references.bib?v=0.4.0" download="ferroelectric-atlas.bib">${icon('FileDown', 17)}BibTeX</a>
         </div>
         <p><a href="#database">${allRecords.length.toLocaleString('en-US')} measurements</a> · <a href="#database/archive">${collection.archive.length} digitized curves</a> · <a href="#database/studies">${studies.length} DOIs</a></p>
         <label class="search credit-search">${icon('Search', 18)}<input id="searchCredits" type="search" aria-label="Search data sources" placeholder="Search source, material, author or DOI"><span id="creditHits" role="status"></span></label>

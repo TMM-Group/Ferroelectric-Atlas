@@ -3,6 +3,8 @@ function guide() {
   modal(
     'User guide',
     `<div class="guide">
+ <h3>Overview</h3>
+ <p>Open <a href="#overview">Overview</a> for a map of the collection. Choose a measurement type to browse the matching records. The two interactive examples use different PZT specimens. Select a loop feature to locate it on the plot. Switch microscopy channels to compare the same two locations. The <a href="#overview/zh">Chinese guide</a> covers the same examples.</p>
  <h3>P–E Loop Analyzer</h3>
  <p>Search the measurement selector by material, conditions or author. Choose a published trace or import a table. Use one cycle in acquisition order. Select the field and polarization columns, verify units and set the row range. For voltage input, enter film thickness in nm. Charge input requires electrode area in mm².</p>
  <p>Markers show interpolated axis crossings. The higher intercept is labeled + and the lower one −. Imprint is the mean of the two coercive fields. Pₘₐₓ is the largest observed magnitude.</p>
@@ -21,7 +23,7 @@ function render() {
   plotObserver?.disconnect();
   $('#toast').classList.remove('on');
   const [name, id, method] = location.hash.slice(1).split('/');
-  activeRoute = ['pfm', 'database', 'sources'].includes(name) ? name : 'loops';
+  activeRoute = ['loops', 'pfm', 'database', 'sources'].includes(name) ? name : 'overview';
   $$('nav a').forEach((a) => {
     if (a.dataset.tab === activeRoute) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
@@ -29,7 +31,8 @@ function render() {
   const label = $('nav [aria-current]').textContent;
   view.setAttribute('aria-label', label);
   document.title = label + ' · Ferroelectric Atlas';
-  if (activeRoute === 'pfm') renderPFM(id, method).catch(showErr);
+  if (activeRoute === 'overview') renderOverview(id);
+  else if (activeRoute === 'pfm') renderPFM(id, method).catch(showErr);
   else if (activeRoute === 'database') renderDB(id, method);
   else if (activeRoute === 'sources') renderSources();
   else renderLoop(id);

@@ -41,6 +41,93 @@ const origin = 'https://atlas.test/';
       return blob;
     }
     await page.goto(origin);
+    await page.waitForSelector('#primerPlot .trace');
+    assert.equal(await page.getAttribute('nav [aria-current]', 'data-tab'), 'overview');
+    assert.match(await page.innerText('#overview-title'), /Experimental records/i);
+    assert.equal(await page.innerText('.inv-head strong'), '1,995');
+    assert.match(await page.innerText('.inv-foot'), /348.*digitized.*121.*DOI/s);
+    await go('#countGuide');
+    assert.match(await page.innerText('.overview-guide'), /3,600 locations.*96 bias steps/s);
+    await go('#dismiss');
+    const topic = async (id, key) => {
+      await go('#' + id + ' [data-topic="' + key + '"]');
+      assert.equal(await page.getAttribute('#' + id + ' [aria-pressed="true"]', 'data-topic'), key);
+    };
+    const loopLabels = () => page.locator('#primerPlot .callout').allTextContents();
+    assert.match((await loopLabels()).join(' '), /43\.4.*42\.9/);
+    await topic('loopTopics', 'ec');
+    assert.match((await loopLabels()).join(' '), /11\.9.*10\.7/);
+    await topic('loopTopics', 'loss');
+    assert.match((await loopLabels()).join(' '), /2\.06 J\/cm³/);
+    await topic('loopTopics', 'pr');
+    await page.waitForSelector('#pointReadings:has-text("179.3")');
+    const initialPair = await page.innerText('#pointReadings');
+    await shot('overview');
+    await page.locator('#primerMap').click({ position: { x: 31, y: 42 } });
+    assert.notEqual(await page.innerText('#pointReadings'), initialPair);
+    await go('#resetPoint');
+    assert.equal(await page.innerText('#pointReadings'), initialPair);
+    const xB = () => page.locator('#pointB').evaluate((el) => el.style.left);
+    const initialX = await xB();
+    await page.press('#primerMap', 'ArrowRight');
+    assert.notEqual(await xB(), initialX);
+    await go('#resetPoint');
+    for (const [key, unit, id] of [
+      ['amp', 'a.u.', 'amplitude'],
+      ['height', 'nm', 'topography'],
+      ['edges', '179.3°', 'phase'],
+      ['phase', '179.3°', 'phase'],
+    ]) {
+      await topic('pfmTopics', key);
+      await page.waitForSelector('#pointReadings:has-text("' + unit + '")');
+      assert.equal(await page.getAttribute('#tryPFM', 'href'), '#pfm/mixed-' + id);
+      assert.equal(await xB(), initialX);
+      if (key === 'edges' || key === 'phase') {
+        const hasOverlay = await page.locator('#primerMap').evaluate((canvas) => {
+          const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+          return pixels.some(
+            (v, i) => i % 4 === 1 && v === 255 && pixels[i - 1] === 25 && pixels[i + 1] === 221,
+          );
+        });
+        assert.equal(hasOverlay, key === 'edges');
+      }
+    }
+    await page.goto(origin + '#overview/zh');
+    await page.waitForSelector('#overview-title:has-text("实验")');
+    assert.match(await page.innerText('#loopNote'), /极化/);
+    await go('a[data-tab="overview"]');
+    await page.waitForSelector('#overview-title:has-text("Experimental")');
+    const counts = {
+      loops: 571,
+      pv: 291,
+      ie: 17,
+      maps: 780,
+      spec: 315,
+      grid: 1,
+      pr: 14,
+      pund: 5,
+      relative: 1,
+    };
+    assert.equal(await page.locator('.inv-group [data-kind]').count(), Object.keys(counts).length);
+    for (const [kind, n] of Object.entries(counts)) {
+      const link = '.inv-group [data-kind="' + kind + '"]';
+      assert.equal(await page.innerText(link + ' b'), String(n));
+      await go(link);
+      assert.equal(await page.inputValue('#kind'), kind);
+      assert.equal(await page.innerText('#num'), n + ' of 1995 records');
+      await go('a[data-tab="overview"]');
+    }
+    for (const [key, total] of [
+      ['archive', '348 of 348 records'],
+      ['studies', '121 of 121 studies'],
+    ]) {
+      await go('a[href="#database/kind/' + key + '"]');
+      await page.waitForSelector('#num:has-text("' + total + '")');
+      await go('a[data-tab="overview"]');
+    }
+    await go('a[href="#database/kind/all"]');
+    assert.equal(await page.innerText('#num'), '1995 of 1995 records');
+    await go('a[data-tab="loops"]');
     await page.waitForSelector('#plot path');
     const logo = page.locator('.brand img');
     await logo.evaluate((image) => image.decode());
@@ -335,7 +422,7 @@ const origin = 'https://atlas.test/';
     await go('#update');
     await page.waitForSelector('.comparisons tbody tr');
     await page.goto('about:blank');
-    await page.goto(origin);
+    await page.goto(origin + '#loops');
     await page.waitForSelector('#plot path');
     for (let [width, height] of [
       [1024, 600],
@@ -370,6 +457,7 @@ const origin = 'https://atlas.test/';
       const next = await page.locator(width > 920 ? 'nav' : '.endbar').boundingBox();
       assert(brand.x + brand.width < next.x, 'Header overlap at ' + width + ' px');
       for (let [tab, marker] of [
+        ['overview', '#primerPlot .trace'],
         ['loops', '#plot path'],
         ['pfm', '#stats dd'],
         ['database', '#results td'],
@@ -379,7 +467,7 @@ const origin = 'https://atlas.test/';
       ]) {
         await go(tab.includes('/') ? '.dbtabs a[href="#' + tab + '"]' : 'a[data-tab="' + tab + '"]');
         await page.waitForSelector(marker);
-        assert.equal(await page.locator('#view .heading, #view h1').count(), 0);
+        assert.equal(await page.locator('#view .heading, #view h1').count(), tab === 'overview' ? 1 : 0);
         assert.equal(await page.locator('nav a[aria-current]').getAttribute('data-tab'), tab.split('/')[0]);
         let overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
         data.push([width, tab, overflow]);

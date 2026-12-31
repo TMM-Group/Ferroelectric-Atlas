@@ -2,7 +2,7 @@
 
 [**Open Ferroelectric Atlas**](https://tmm-group.github.io/Ferroelectric-Atlas/) · [P–E Loop Analyzer](https://tmm-group.github.io/Ferroelectric-Atlas/#loops) · [PFM Studio](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm) · [Experimental Database](https://tmm-group.github.io/Ferroelectric-Atlas/#database) · [Sources & Credits](https://tmm-group.github.io/Ferroelectric-Atlas/#sources)
 
-**[TMM Group](https://tmm-group.github.io/) · v0.1.1**
+**[TMM Group](https://tmm-group.github.io/) · v0.2.0**
 
 Ferroelectric Atlas connects published electrical measurements with tools for analyzing polarization hysteresis, imaging contrast and local switching. Try the curated data or analyze a measurement from your lab. Your files are processed in the active browser tab and cleared when you reload.
 
@@ -10,9 +10,21 @@ Ferroelectric Atlas connects published electrical measurements with tools for an
 
 **Compare P–E loops.** Open the [22 °C doped PZT trace](https://tmm-group.github.io/Ferroelectric-Atlas/#loops/sd-23473-103721), choose **Compare** and add a higher temperature from the same series. Read interpolated remanence, coercive fields, imprint, peak magnitude and apparent energy loss. Compare up to four measurements, inspect individual points and export CSV, SVG or high-resolution PNG.
 
-**Measure image contrast.** Open the [PZT phase map](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm/mixed-phase), compare the grayscale, edge and mask views, and adjust the threshold or minimum region area. Choose **Methods** beside **Segmentation** to see the current settings, processing steps and limitations. Download the binary mask, individual region measurements and summary. In [Local spectroscopy](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm/beps), select a pixel and move the bias slider to explore 96 steps on a 60 × 60 grid.
+**Measure image contrast.** Open the [PZT phase map](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm/mixed-phase), compare the three segmentation modes and inspect the edges, mask and confidence or score map. Choose **Methods** beside **Segmentation** to see the current settings, processing steps and limitations. Download the binary mask, individual region measurements and summary. In [Local spectroscopy](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm/beps), select a pixel and move the bias slider to explore 96 steps on a 60 × 60 grid.
 
 **Inspect experimental records.** Search by composition, technique, author or DOI. Each record carries measurement conditions, source links, licensing and processing notes. Open a trace or map in its analysis tool. Download the filtered catalog as CSV, the structured records as JSON, or a ZIP with the selected data assets.
+
+## PFM Studio in v0.2.0
+
+Compare the same PZT scan with [Physics-based](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm/mixed-phase), [Otsu](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm/mixed-phase/otsu), [Adaptive](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm/mixed-phase/adaptive), [Gaussian Mixture](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm/mixed-phase/gmm), [U-Net](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm/mixed-phase/unet) or [Ensemble ResHedNet](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm/mixed-phase/reshed). Links open the method with its default parameters.
+
+| Mode | Use it for | What to check |
+| --- | --- | --- |
+| **Physics-based** | Calibrated phase maps with two approximately opposite states. This is the default for phase records. The app automatically pairs nonnegative amplitude when available. | Check the reference and the valid pixel fraction. Lowering the confidence limit can recover faint signals and include more noise. The selected class has a negative projected response. |
+| **Classical** | A quick contrast measurement on images, using Otsu, an adaptive local threshold, a Gaussian mixture or a manual cutoff. | Check the mask and gray range. These algorithms treat phase as a linear intensity. |
+| **AI-powered** | U-Net for bright regions or Ensemble ResHedNet for candidate boundaries. Both run locally in a browser worker. | Inspect scores and ensemble spread. These compact networks were trained on synthetic patterns only. Accuracy on experimental scans has not been established. |
+
+The [training scripts and evaluation](scripts/models/README.md) describe the two tasks, model architectures and test sets. Model weights load on demand from this site. No image leaves the browser. Save the analysis CSV alongside the binary mask and, in physics mode, the validity mask to distinguish weak signals from the opposite class.
 
 ## Bring your own measurements
 
@@ -20,6 +32,7 @@ Ferroelectric Atlas connects published electrical measurements with tools for an
 | --- | --- |
 | P–E or P–V data | Import CSV, TSV, DAT, TXT, XLSX or paste a numeric table. Retain acquisition order. Select the sheet, columns, units and rows for one cycle. Voltage requires film thickness and charge requires electrode area. |
 | PFM images | Import PNG, JPG, WebP or BMP. Use unannotated grayscale images with square pixels. Enter the horizontal scan width in μm to convert pixel lengths to physical units. |
+| Phase and amplitude | In **Import image**, choose **Phase + optional amplitude**. Provide a rectangular CSV, TSV, DAT or TXT matrix in degrees without headers, or calibrate the black and white endpoints of a linear grayscale phase image. Add an aligned nonnegative amplitude matrix or a grayscale amplitude image with black at zero. |
 
 The [analysis methods](METHODS.md) document interpolation, closure tolerances, unit conversion, segmentation, limitations and file size limits. Recoverable energy and efficiency require a consistent unipolar cycle. Invalid or ambiguous quantities remain blank. Segmentation identifies contrast regions and does not establish polarization direction or prove ferroelectricity. Static maps and the local spectroscopy grid were acquired separately.
 
@@ -43,7 +56,7 @@ The experimental data and their derivatives are supplied under [CC BY 4.0](https
 
 We thank the researchers and repositories listed above for sharing their experimental results. Please cite the original data you use alongside the software.
 
-> Tang Materials Modeling Group. Ferroelectric Atlas (v0.1.1) [software]. Beijing Institute of Technology. https://tmm-group.github.io/Ferroelectric-Atlas/
+> Tang Materials Modeling Group. Ferroelectric Atlas (v0.2.0) [software]. Beijing Institute of Technology. https://tmm-group.github.io/Ferroelectric-Atlas/
 
 [Group website](https://tmm-group.github.io/) · [gtang@bit.edu.cn](mailto:gtang@bit.edu.cn)
 

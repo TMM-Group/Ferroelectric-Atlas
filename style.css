@@ -2140,3 +2140,408 @@ th small {
     flex-wrap: wrap;
   }
 }
+
+/* PFM Studio controls and map inspection */
+.mapstage {
+  position: relative;
+}
+#mapBusy {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #0c1b3be8;
+  color: white;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+.pfmgrid .segmentation {
+  padding: 18px 20px;
+  display: flex;
+  gap: 0;
+  min-width: 0;
+}
+.pfmgrid .segmentation h2 {
+  margin-bottom: 14px;
+}
+.seg-modes {
+  display: flex;
+  align-items: stretch;
+  background: var(--soft);
+  border-radius: 9px;
+  padding: 4px;
+  gap: 3px;
+  margin-bottom: 12px;
+}
+.seg-modes button {
+  flex: 1 1 auto;
+  white-space: nowrap;
+  min-width: 0;
+  padding: 9px 5px;
+  border-radius: 6px;
+  font-weight: 590;
+  font-size: 0.855rem;
+  color: var(--muted);
+  letter-spacing: -0.018em;
+}
+.seg-modes button:hover {
+  color: var(--blue);
+}
+.seg-modes button[aria-pressed='true'] {
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 1px 3px #193cac30;
+}
+.method-line,
+.ref-row,
+.seg-control {
+  margin-bottom: 10px;
+  font-size: 0.895rem;
+  color: #384761;
+  font-weight: 520;
+}
+.seg-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 26px;
+}
+.seg-control label {
+  white-space: nowrap;
+}
+.seg-control input {
+  flex: 1;
+  min-width: 40px;
+}
+.seg-control output {
+  font-size: 0.84rem;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+  font-weight: 640;
+}
+.method-line .select {
+  flex: 1;
+  max-width: 75%;
+}
+.method-line .select select {
+  height: 35px;
+  font-size: 0.9rem;
+}
+.segmentation .formgrid label {
+  gap: 4px;
+  margin-bottom: 7px;
+}
+.segmentation .formgrid input,
+.segmentation #reference {
+  font-size: 0.89rem;
+  padding: 7px 10px;
+  height: 35px;
+}
+.segmentation #reference {
+  width: 100%;
+  min-width: 56px;
+  flex: 1;
+}
+.segmentation #reference:disabled {
+  color: #384761;
+  background: #f6f9fe;
+  opacity: 1;
+}
+#phaseControls .method-line {
+  padding: 2px 0;
+}
+#phaseControls .check {
+  font-size: 0.87rem;
+  color: var(--ink);
+}
+.segmentation .formgrid {
+  gap: 12px;
+}
+.segmentation #stats .facts > div {
+  padding: 7px 3px;
+  gap: 9px;
+  font-variant-numeric: tabular-nums;
+}
+.segmentation #stats dd {
+  font-weight: 650;
+}
+.segmentation #stats dt {
+  flex-shrink: 1;
+}
+.segmentation #hist .bars {
+  height: clamp(45px, 7vh, 85px);
+}
+.segmentation #distribution {
+  margin-top: 5px;
+}
+.segmentation #statistics {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.segmentation #stats,
+.segmentation .facts {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.segmentation #stats .facts > div {
+  flex: 1;
+  align-items: center;
+}
+.mapstage .canvaswrap {
+  width: min(100%, calc(410px * var(--aspect, 1)));
+}
+.mapstage .canvaswrap #pfmmap {
+  width: 100%;
+  max-height: none;
+}
+.pfmgrid .mapmeta #readout {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (max-width: 780px) {
+  .pfmgrid .mapmeta #readout {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+.segmentation #statistics h3 {
+  margin: 7px 0 1px;
+}
+#needPhase {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+#needPhase button {
+  margin-top: 10px;
+}
+#modelNote,
+#gmmInfo {
+  display: block;
+  font-size: 0.825rem;
+  margin: -2px 0 10px;
+}
+#modelNote {
+  color: #87551b;
+}
+.maptools .link {
+  font-size: 0.86rem;
+  white-space: nowrap;
+  gap: 5px;
+}
+.maptools .link[aria-pressed='true'] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pfmgrid .mapmeta {
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+.maptools {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#range .key {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.key::before {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  content: '';
+}
+.edge-key::before {
+  background: #19ffdd;
+  border: 1px solid #06bfa4;
+}
+.bg-key::before {
+  background: #161e3c;
+}
+.fg-key::before {
+  background: #fafaff;
+  border: 1px solid #94a3b8;
+}
+.na-key::before {
+  background: #8d99af;
+}
+.pfmgrid #range i {
+  flex: 0 1 46%;
+  min-width: 36px;
+}
+.pfmgrid #range span {
+  white-space: nowrap;
+}
+.pfm-kind {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.pfm-kind .select {
+  flex: 1;
+}
+.file-note,
+.phase-form p,
+.phase-form small {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin: 10px 0 14px;
+}
+.phase-form {
+  overflow-wrap: anywhere;
+}
+.phase-form small,
+.phase-form input[type='file'] {
+  display: block;
+}
+.phase-form input[type='file'] {
+  max-width: 100%;
+  margin-top: 8px;
+  font-size: 0.88rem;
+}
+.phase-form input::file-selector-button {
+  border: 1px solid var(--line);
+  background: var(--soft);
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+@media (min-width: 921px) {
+  .pfmgrid .mapstage .canvaswrap {
+    width: min(100%, calc(clamp(235px, min(42vw, 100dvh - 270px), 625px) * var(--aspect, 1)));
+  }
+  .pfmgrid .mapbox {
+    align-self: start;
+    min-height: 100%;
+  }
+}
+@media (min-width: 921px) and (max-height: 830px) {
+  .pfmgrid .segmentation {
+    padding: 13px 16px;
+  }
+  .pfmgrid .segmentation h2 {
+    margin-bottom: 9px;
+    font-size: 1.24rem;
+  }
+  .seg-modes {
+    margin-bottom: 8px;
+  }
+  .seg-modes button {
+    padding-block: 7px;
+  }
+  .method-line,
+  .ref-row,
+  .seg-control {
+    margin-bottom: 6px;
+  }
+  .segmentation #stats .facts > div {
+    padding-block: 5px;
+  }
+  .segmentation #hist .bars {
+    height: 43px;
+  }
+  .segmentation h3 {
+    font-size: 0.93rem;
+    padding-block: 5px;
+  }
+  .segmentation .formgrid label {
+    margin-bottom: 3px;
+  }
+}
+@media (min-width: 921px) and (max-height: 680px) {
+  .pfmgrid .segmentation {
+    padding-block: 10px;
+  }
+  .segmentation #stats .facts > div {
+    padding-block: 3px;
+    font-size: 0.84rem;
+  }
+  .segmentation #hist .bars {
+    height: 30px;
+    margin-block: 5px 0;
+  }
+  .segmentation .formgrid input,
+  .segmentation #reference {
+    height: 29px;
+  }
+  .segmentation .formgrid label {
+    gap: 2px;
+  }
+  .segmentation h3 {
+    padding-block: 4px;
+  }
+  .seg-modes button {
+    padding-block: 5px;
+  }
+  .pfmgrid .mapbox {
+    gap: 8px;
+  }
+}
+@media (max-width: 1120px) and (min-width: 921px), (max-width: 430px) {
+  .pfmgrid .segmentation {
+    padding-inline: 12px;
+  }
+  .seg-modes {
+    gap: 1px;
+  }
+  .seg-modes button {
+    font-size: 0.79rem;
+    padding-inline: 2px;
+  }
+  .pfmgrid .segmentation .formgrid label,
+  .segmentation .method-line,
+  .segmentation label {
+    font-size: 0.83rem;
+  }
+  .maptools .link {
+    font-size: 0.8rem;
+  }
+}
+@media (max-width: 920px) {
+  .pfmgrid .segmentation {
+    padding-block: 14px;
+  }
+  .pfmgrid .mapbox {
+    gap: 10px;
+  }
+  .pfmgrid .mapstage {
+    min-height: 200px;
+  }
+}
+@media (max-width: 390px) {
+  .seg-modes button {
+    font-size: 0.735rem;
+    letter-spacing: -0.03em;
+  }
+  .pfmgrid .segmentation {
+    padding-inline: 10px;
+  }
+  .segmentation .method-line,
+  .maptools,
+  .pfmgrid #range {
+    gap: 6px;
+  }
+  .segmentation .method-line .select select {
+    font-size: 0.8rem;
+    padding-left: 7px;
+  }
+  .maptools .link svg {
+    display: none;
+  }
+  .pfmgrid #range,
+  .maptools .link {
+    font-size: 0.73rem;
+  }
+  .pfmgrid .segmentation h2 {
+    font-size: 1.13rem;
+  }
+}

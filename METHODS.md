@@ -27,25 +27,55 @@ Principles](https://doi.org/10.3389/femat.2022.869803) for energy conventions.
 
 ## Image analysis
 
-Open **Methods** beside **Segmentation** in [PFM Studio](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm) to inspect the settings applied to the current map.
+Open **Methods** beside **Segmentation** in [PFM Studio](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm) to review the active settings. Calibrated phase maps open in **Physics-based** mode. Other static maps open in **Classical** mode. The local spectroscopy grid is a separate measurement.
 
-The image routine uses a two-dimensional, 8-bit grayscale channel. Each built-in map is scaled linearly over its own range. Imported color pixels are converted using rounded 0.2126 R + 0.7152 G + 0.0722 B. The threshold operates on gray levels from 0 to 255 regardless of the display palette. The algorithm does not unwrap phase or exclude low-amplitude pixels.
- Crop out
-color bars, axes, timestamps, text and scale bars. Use calibrated monochrome
-images where possible. Conversion from false color can merge or invert contrast.
-Wrapped phase and near-zero amplitude regions require special care.
+### Prepare a scan
 
-1. Select a threshold manually or use Otsu's criterion, which maximizes the between-class variance of the intensity histogram. Values strictly above the threshold belong to the bright class.
-2. Label bright regions connected horizontally or vertically. Discard regions with fewer than the selected minimum number of pixels. Bright area fraction is the retained bright pixel count divided by all image pixels, expressed as a percentage.
-3. For each retained region of area A, compute an equivalent circular diameter 2√(A/π). The reported mean is the arithmetic mean over regions. Regions intersecting the scan edge are included and may be truncated. If none survive, the mean is unavailable.
-4. Count horizontal and vertical pixel pairs with different final labels. Each shared side contributes its length once, excluding the outer scan frame. Dividing this length by the total area gives an interface density. This grid estimate is orientation dependent and can overestimate oblique interfaces. The edge overlay marks adjacent bright pixels and its pixel count differs from the length measurement.
-5. A supplied scan width in µm divided by the processed image width in pixels sets the pixel pitch. Square pixels are assumed. Without this calibration, lengths use pixels and densities use inverse pixels.
+Crop out labels, axes, color bars and scale bars. Use a linear grayscale image or a numeric grid. Each file may contain up to 8,388,608 pixels, with at most 8,192 per side and a file size up to 24 MiB.
 
-These descriptors characterize **image contrast**. A bright connected region
-can include several physical domains. Neither sign of polarization nor a true
-domain wall follows from grayscale alone. See [Piezoresponse force microscopy
-and nanoferroic phenomena](https://doi.org/10.1038/s41467-019-09650-8) and
-[Otsu's threshold criterion](https://doi.org/10.1109/TSMC.1979.4310076).
+- **Numeric grids** accept CSV, TSV, TXT or DAT with a rectangular matrix of at least 2 × 2 finite numbers. Separate values with commas, tabs or spaces. Omit headers, coordinates and units. Physics-based analysis uses single-precision matrix values. The display and grayscale methods scale each matrix linearly to 0–255.
+- **Images** accept PNG, JPG, WebP or BMP. The browser converts RGB to 8-bit gray using rounded 0.2126 R + 0.7152 G + 0.0722 B. False colors can merge or invert contrast. For a phase image, enter the angles corresponding to black and white. Built-in images use their recorded per-channel ranges to recover approximate values from 8-bit pixels.
+- **Paired measurements** require phase in degrees and optional nonnegative amplitude on the same grid. Check the scan, orientation and pixel registration yourself. The app verifies matching dimensions. For amplitude images, black must represent zero. The built-in lateral scan has signed amplitude, so its phase analysis uses unit weights.
+
+### Physics-based
+
+Use this mode for two approximately opposite phase states. Let φ denote phase and A denote amplitude. Turning amplitude off sets A = 1 everywhere, so low-amplitude pixels cannot be detected.
+
+1. **Reference.** The automatic reference is φ₀ = ½ arg Σ A exp(2iφ), expressed in [−90°, 90°). Axis strength is |Σ A exp(2iφ)| / Σ A. Values below 0.2 trigger a warning. Below 10⁻⁸, set the reference manually. The reference is estimated before filtering.
+2. **Projection.** The selected class has R = A cos(φ − φ₀) < 0. Adding 360° to a phase leaves R unchanged. Moving the reference by 180° swaps signs. Assigning absolute polarization direction requires independent calibration.
+3. **Confidence.** The score C = min(1, A / mean(A)) × |cos(φ − φ₀)| measures relative amplitude and alignment. It is a heuristic, with a default minimum of 0.10. The app excludes pixels below that limit, zero-amplitude pixels and pixels at quadrature (|cos(φ − φ₀)| < 10⁻¹²). These pixels appear gray in **Mask**. Check **Valid pixels** when comparing area fractions.
+
+### Classical
+
+All methods select gray values strictly above a threshold. A phase wrap can create apparent boundaries in a grayscale map.
+
+| Method | Decision rule |
+| --- | --- |
+| Otsu | Choose a global threshold that maximizes between-class variance. |
+| Manual | Use a fixed gray level from 0 to 255. |
+| Adaptive | Use the mean in a square of side 2 × radius + 1 pixels, clipped at the image edges, minus the gray-level offset. |
+| Gaussian Mixture | Fit two populations to the histogram by expectation maximization with a shared variance. Select the brighter component where its posterior exceeds 0.5. A uniform image cannot support this fit. |
+
+### AI-powered
+
+**These models were trained on synthetic contrast patterns only. Accuracy on experimental PFM scans has yet to be established.** Compare results with independently annotated scans before quantitative use.
+
+The browser loads the selected weights and runs inference locally on one grayscale channel. It clips and rescales intensities at the 2nd and 98th percentiles, using the full range when these coincide. Uniform images are rejected. Tiled inference uses 24 pixels of context and mirrored scan borders. Pixels at or above the score cutoff (default 0.50) enter the mask.
+
+- **U-Net** scores bright regions. Phase wrapping, contrast inversion, noise or changes in spatial scale can alter the result.
+- **Ensemble ResHedNet** averages three networks’ boundary scores. **Spread** gives their population standard deviation at each pixel. Low spread indicates agreement, even if all models make the same error. The wall pixel fraction measures the area of candidate bands. A connected trace can include several boundaries. These outputs cannot establish physical wall length or thickness.
+
+### Measurements and exports
+
+Selected pixels sharing a side form a component. Components smaller than the minimum area (default 16 pixels) are removed. The area fraction divides retained pixels by valid pixels. Excluded pixels can split regions. Enter the horizontal scan width in µm to set the pitch, assuming square pixels. Otherwise, lengths use pixels.
+
+For region masks, the mean diameter averages 2√(area/π) across retained components, including those truncated by the frame. Boundary density counts shared sides between opposite valid classes once, multiplies by pixel pitch and divides by valid area. This grid estimate can overestimate oblique lengths. The outer frame and edges next to excluded pixels contribute nothing. A scan can therefore contain retained regions with zero measured boundary density. With no valid pixels, area fraction and density are unavailable.
+
+Save the **Analysis summary** CSV with the masks. The binary PNG shows selected pixels in white. Save the separate **Validity mask** for physics-based analysis to distinguish exclusions from the other class. Confidence and score PNGs map 0–1 to black–white. Ensemble spread uses 0–0.5. These images quantize values to 8 bits.
+
+### References
+
+See [PFM interpretation](https://doi.org/10.1038/s41467-019-09650-8), [Otsu’s criterion](https://doi.org/10.1109/TSMC.1979.4310076), [U-Net](https://arxiv.org/abs/1505.04597), [Holistically-Nested Edge Detection](https://arxiv.org/abs/1504.06375) and [ensemble wall detection in PFM](https://doi.org/10.1002/advs.202203957). The Atlas uses its own compact models and training data. See [scan preparation](scripts/pfm/README.md) and [model training and evaluation](scripts/models/README.md).
 
 ## Import limits
 
@@ -72,3 +102,7 @@ Run `node --test tests/*.test.cjs` from the repository root. The spreadsheet
 test uses a local Chromium browser. Set `CHROME_BIN` to the Chrome or Chromium
 executable if it is outside the standard search paths. The browser test is
 skipped when no executable is available.
+
+To check segmentation, open the [PZT vertical phase map](https://tmm-group.github.io/Ferroelectric-Atlas/#pfm/mixed-phase) with amplitude enabled, automatic reference and a minimum area of 16 pixels. At minimum confidence 0.10, the built-in images yield 26 retained regions and 27.21% negative projection among valid pixels. At 0.00 they yield 37 regions and 26.51%. These are regression checks on the 8-bit maps. Original instrument values can give slightly different results.
+
+The numerical tests also check phase wrapping, invalid-pixel handling, each network against a PyTorch reference and tiled inference against whole-image inference. To retrain the networks, follow the [Python setup and training instructions](scripts/models/README.md) in a separate working copy. Training replaces the saved weights, reference fixture and synthetic evaluation results.

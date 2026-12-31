@@ -8,8 +8,8 @@ function guide() {
  <p>Markers show interpolated axis crossings. The higher intercept is labeled + and the lower one −. Imprint is the mean of the two coercive fields. Pₘₐₓ is the largest observed magnitude.</p>
  <p>Loop loss uses |∮ E dP|. A small gap up to 2% of each axis span is closed for integration. Large gaps and ambiguous crossings leave affected parameters blank. Recoverable energy and efficiency require consistent unipolar charge and discharge branches.</p>
  <h3>PFM Studio</h3>
- <p>Choose an experimental channel or import an unannotated image. For quantitative lengths enter the horizontal scan width. Square pixels are assumed. Images are converted to 8-bit luminance. Avoid color bars, labels and pseudocolored screenshots.</p>
- <p>Auto mode sets an Otsu threshold. Bright, four-connected regions smaller than the minimum area are discarded. Boundaries measure horizontal and vertical pixel interfaces. Diameter is the diameter of a disk of equal area. These are contrast statistics. PFM contrast alone cannot establish ferroelectricity.</p>
+ <p>Choose an experimental channel or import an unannotated image. For quantitative lengths enter the horizontal scan width. Square pixels are assumed. For a calibrated phase map, select Phase and specify its grayscale endpoints or import a matrix in degrees. Add a registered amplitude channel if available. Avoid color bars, labels and pseudocolored screenshots.</p>
+ <p>Physics-based analysis uses circular phase and amplitude. Inspect the confidence map before interpreting weak signals. Classical methods segment grayscale contrast. AI-powered models were trained on synthetic data and require experimental validation. U-Net estimates bright regions and Ensemble ResHedNet locates candidate boundaries. Choose Methods to inspect each calculation. Boundaries measure horizontal and vertical pixel interfaces. Diameter is the diameter of a disk of equal area. These are contrast statistics. PFM contrast alone cannot establish ferroelectricity.</p>
  <p>Select Local spectroscopy to explore the 60 × 60 PZT grid. Click the map or use arrow keys, then move the bias slider. Static maps were recorded separately.</p>
  <h3>Experimental Database</h3><p>Select a record to see the paper, license, measurement conditions and processing notes. A series can include several measurements on related specimens. The record count does not count independent samples.</p>
  <h3>Local data</h3><p>Imported files and calculations stay in memory in this tab. Reload to clear them. Export your results before closing the page.</p>
@@ -17,9 +17,10 @@ function guide() {
   );
 }
 function render() {
+  stopSegmentation();
   plotObserver?.disconnect();
   $('#toast').classList.remove('on');
-  const [name, id] = location.hash.slice(1).split('/');
+  const [name, id, method] = location.hash.slice(1).split('/');
   activeRoute = ['pfm', 'database', 'sources'].includes(name) ? name : 'loops';
   $$('nav a').forEach((a) => {
     if (a.dataset.tab === activeRoute) a.setAttribute('aria-current', 'page');
@@ -28,7 +29,7 @@ function render() {
   const label = $('nav [aria-current]').textContent;
   view.setAttribute('aria-label', label);
   document.title = label + ' · Ferroelectric Atlas';
-  if (activeRoute === 'pfm') renderPFM(id).catch(showErr);
+  if (activeRoute === 'pfm') renderPFM(id, method).catch(showErr);
   else if (activeRoute === 'database') renderDB(id);
   else if (activeRoute === 'sources') renderSources();
   else renderLoop(id);
@@ -38,7 +39,7 @@ async function boot() {
   $$('[data-icon]').forEach((el) => (el.outerHTML = icon(el.dataset.icon, 21)));
   $('#guide').onclick = guide;
   const [a, b, c, d, e] = await Promise.all(
-    ['loops.json', 'pfm/index.json?v=0.1.1', 'current.json', 'spectra.json', 'voltage.json'].map((s) =>
+    ['loops.json', 'pfm/index.json?v=0.2.0', 'current.json', 'spectra.json', 'voltage.json'].map((s) =>
       getData(s),
     ),
   );
